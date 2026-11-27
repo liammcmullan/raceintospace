@@ -6,7 +6,38 @@
  *   and an optional adaptive Space-Age ambient synth drone during planning & launches.
  */
 
-export type MusicTrack = 'none' | 'intro' | 'ending' | 'ambient';
+export type MusicTrack =
+  | 'none'
+  | 'intro'
+  | 'ending'
+  | 'ambient'
+  | 'usport'
+  | 'svport'
+  | 'rd'
+  | 'assembly'
+  | 'asttrng'
+  | 'future'
+  | 'history'
+  | 'intel'
+  | 'liftoff'
+  | 'success'
+  | 'unsucc';
+
+const FILE_TRACKS = new Set<MusicTrack>([
+  'intro',
+  'ending',
+  'usport',
+  'svport',
+  'rd',
+  'assembly',
+  'asttrng',
+  'future',
+  'history',
+  'intel',
+  'liftoff',
+  'success',
+  'unsucc',
+]);
 
 class AudioManager {
   private ctx: AudioContext | null = null;
@@ -62,10 +93,10 @@ class AudioManager {
 
     if (track === 'none') return;
 
-    if (track === 'intro' || track === 'ending') {
-      const src = track === 'intro' ? '/assets/audio/music/intro.mp3' : '/assets/audio/music/ending.mp3';
+    if (FILE_TRACKS.has(track)) {
+      const src = `/assets/audio/music/${track}.mp3`;
       const audio = new Audio(src);
-      audio.loop = true;
+      audio.loop = track !== 'success' && track !== 'unsucc';
       audio.volume = this.musicVolume;
       audio.muted = this.muted;
       this.musicEl = audio;

@@ -53,6 +53,34 @@ for (const [srcName, dstName] of heroTracks) {
   console.log(`[transcode-media] Normalized hero track -> ${dstName}`);
 }
 
+// 1b. Classic Stereo Soundtrack from /public/data/audio/music/
+const classicMusicDir = resolve(repoRoot, 'public/data/audio/music');
+const classicMap = {
+  'usport2.ogg': 'usport.mp3',
+  'svport2.ogg': 'svport.mp3',
+  'r&d.ogg': 'rd.mp3',
+  'assembly.ogg': 'assembly.mp3',
+  'asttrng.ogg': 'asttrng.mp3',
+  'future.ogg': 'future.mp3',
+  'history.ogg': 'history.mp3',
+  'intel.ogg': 'intel.mp3',
+  'liftoff.ogg': 'liftoff.mp3',
+  'success.ogg': 'success.mp3',
+  'unsucc.ogg': 'unsucc.mp3',
+  'victory.ogg': 'victory.mp3',
+};
+if (existsSync(classicMusicDir)) {
+  let count = 0;
+  for (const [srcName, dstName] of Object.entries(classicMap)) {
+    const src = resolve(classicMusicDir, srcName);
+    if (existsSync(src)) {
+      transcodeAudio(src, resolve(musicOut, dstName));
+      count++;
+    }
+  }
+  console.log(`[transcode-media] Transcoded & normalized ${count} soundtrack tracks from public/data/audio/music/`);
+}
+
 // 2. Ambient Spaceport & Launch SFX from /data/audio/sounds/
 const soundsDir = resolve(repoRoot, 'data/audio/sounds');
 if (existsSync(soundsDir)) {

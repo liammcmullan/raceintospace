@@ -10,7 +10,7 @@ import { RoadmapView } from './components/RoadmapView';
 import { MuseumView } from './components/MuseumView';
 import { MissionControlModal } from './components/MissionControlModal';
 import { AboutModal } from './components/AboutModal';
-import { audioManager } from './audio/audioManager';
+import { audioManager, type MusicTrack } from './audio/audioManager';
 
 const KEY_TO_TAB: Record<string, NavTab> = {
   '1': 'spaceport',
@@ -22,7 +22,23 @@ const KEY_TO_TAB: Record<string, NavTab> = {
 };
 
 export function App() {
-  const { started, activeTab, setActiveTab, lastRdToast, clearToast } = useGameStore();
+  const { started, activeTab, setActiveTab, lastRdToast, clearToast, game } = useGameStore();
+
+  // Scene-aware soundtrack switching
+  useEffect(() => {
+    if (!started || game.activeMission) return;
+    const isUS = game.settings.playerAgency === 'usa';
+    const tabMusic: Record<NavTab, MusicTrack> = {
+      spaceport: isUS ? 'usport' : 'svport',
+      rd: 'rd',
+      vab: 'assembly',
+      crew: 'asttrng',
+      missions: 'future',
+      intel: 'intel',
+      museum: 'history',
+    };
+    audioManager.playMusic(tabMusic[activeTab] ?? 'ambient');
+  }, [started, activeTab, game.settings.playerAgency, game.activeMission]);
 
   useEffect(() => {
     if (!started) return;

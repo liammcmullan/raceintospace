@@ -35,7 +35,6 @@ export function TitleScreen() {
   const handleLaunch = () => {
     audioManager.unlock();
     audioManager.playQuindar();
-    audioManager.playMusic('ambient');
     startCampaign({
       playerAgency: agency,
       agencyName: agencyName.trim() || (agency === 'usa' ? 'NASA' : 'OKB-1'),
@@ -121,7 +120,6 @@ export function TitleScreen() {
               onClick={() => {
                 audioManager.unlock();
                 audioManager.playQuindar();
-                audioManager.playMusic('ambient');
                 useGameStore.setState({ started: true });
               }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/30 font-semibold text-sm transition-colors cursor-pointer"

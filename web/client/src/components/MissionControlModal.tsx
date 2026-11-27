@@ -11,12 +11,16 @@ export function MissionControlModal() {
   const [newspaper, setNewspaper] = useState<NewspaperEdition | null>(null);
 
   useEffect(() => {
-    if (active?.status === 'awaiting_decision') {
+    if (!active) return;
+    if (active.status === 'in_flight') {
+      audioManager.playMusic('liftoff');
+    } else if (active.status === 'awaiting_decision') {
       audioManager.playAlarm();
-    } else if (active?.status === 'completed' && game.winner) {
-      audioManager.playMusic('ending');
-    } else if (active?.status === 'failed') {
+    } else if (active.status === 'completed') {
+      audioManager.playMusic(game.winner ? 'ending' : 'success');
+    } else if (active.status === 'failed') {
       audioManager.playSfxFile('vcrash');
+      audioManager.playMusic('unsucc');
     }
   }, [active?.status, game.winner]);
 
