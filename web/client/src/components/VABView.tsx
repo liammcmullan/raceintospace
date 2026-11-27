@@ -6,10 +6,12 @@ import { audioManager } from '../audio/audioManager';
 import { VABRocketBlueprint } from './VABRocketBlueprint';
 
 const CURATED_MISSION_IDS = [1, 2, 4, 6, 7, 8, 14, 15, 20, 42, 45, 48, 53];
+const MARS_MISSION_IDS = [70, 71, 72, 73];
 
 export function VABView() {
   const { game, buildPad, schedulePadMission, scrubPadMission, launchPad } = useGameStore();
-  const player = game.agencies[game.settings.playerAgency];
+  const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+  const player = game.agencies[actingId];
 
   const [padIndex, setPadIndex] = useState<0 | 1 | 2>(0);
   const [missionId, setMissionId] = useState<number>(1);
@@ -19,10 +21,13 @@ export function VABView() {
   });
   const [crewIds, setCrewIds] = useState<string[]>([]);
 
-  const curatedMissions = useMemo(
-    () => MISSIONS.filter((m) => CURATED_MISSION_IDS.includes(m.id)),
-    []
-  );
+  const curatedMissions = useMemo(() => {
+    const allowed =
+      game.settings.eraScope === 'mars_1985'
+        ? [...CURATED_MISSION_IDS, ...MARS_MISSION_IDS]
+        : CURATED_MISSION_IDS;
+    return MISSIONS.filter((m) => allowed.includes(m.id));
+  }, [game.settings.eraScope]);
   const mission = MISSIONS.find((m) => m.id === missionId) ?? MISSIONS[0];
 
   const availableHw = (cat: string) =>
@@ -287,7 +292,7 @@ export function VABView() {
               >
                 <option value="">None</option>
                 {availableHw('manned')
-                  .filter((h) => h.id.includes('lm'))
+                  .filter((h) => h.id.includes('lm') || h.id.includes('mars_lander'))
                   .map((h) => (
                     <option key={h.id} value={h.id}>
                       {h.name} ({h.safety}% • {h.unitWeight} kg)

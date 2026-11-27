@@ -101,7 +101,11 @@ function makeHw(
   };
 }
 
-export function createHardwareCatalog(agency: AgencyId, doctrineId: DoctrineId): HardwareItem[] {
+export function createHardwareCatalog(
+  agency: AgencyId,
+  doctrineId: DoctrineId,
+  eraScope: 'lunar_1977' | 'mars_1985' = 'lunar_1977'
+): HardwareItem[] {
   const doc = DOCTRINES[doctrineId];
   const isUS = agency === 'usa';
 
@@ -368,11 +372,80 @@ export function createHardwareCatalog(agency: AgencyId, doctrineId: DoctrineId):
     },
   ];
 
+  if (eraScope === 'mars_1985') {
+    items.push(
+      {
+        id: 'probe_deepspace',
+        category: 'probe',
+        name: isUS ? 'Voyager Grand Tour' : 'Venera-Vega Probe',
+        code: 'P3',
+        description: 'RTG-powered outer solar system & planetary exploration probe.',
+        initCost: 18,
+        unitCost: 6,
+        rdCost: 3,
+        unitWeight: 1200,
+        maxPayload: 0,
+        baseSafety: 26,
+        maxRD: 84,
+        maxSafety: 97,
+      },
+      {
+        id: 'manned_shuttle',
+        category: 'manned',
+        name: isUS ? 'Space Shuttle STS' : 'Buran Orbiter',
+        code: 'C3',
+        description: 'Reusable winged orbital spaceplane with massive payload bay.',
+        initCost: 48,
+        unitCost: 8,
+        rdCost: 5,
+        unitWeight: 8500,
+        maxPayload: 0,
+        baseSafety: 20,
+        maxRD: 82,
+        maxSafety: 96,
+        crewCapacity: 4,
+        durationDays: 14,
+      },
+      {
+        id: 'manned_mars_lander',
+        category: 'manned',
+        name: isUS ? 'Ares Mars Lander' : 'TMK Mars Excursion',
+        code: 'C7',
+        description: 'Deep-space heatshielded Mars descent & ascent vehicle.',
+        initCost: 54,
+        unitCost: 16,
+        rdCost: 6,
+        unitWeight: 7200,
+        maxPayload: 0,
+        baseSafety: 16,
+        maxRD: 78,
+        maxSafety: 95,
+        crewCapacity: 3,
+        durationDays: 30,
+      },
+      {
+        id: 'misc_station',
+        category: 'misc',
+        name: isUS ? 'Skylab Station Core' : 'Salyut-Mir Core',
+        code: 'M5',
+        description: 'Long-duration orbital space station habitat & research lab.',
+        initCost: 28,
+        unitCost: 10,
+        rdCost: 4,
+        unitWeight: 6200,
+        maxPayload: 0,
+        baseSafety: 25,
+        maxRD: 84,
+        maxSafety: 97,
+      }
+    );
+  }
+
   return items.map((item) => makeHw(item, doc));
 }
 
-export function createInitialMilestones(): MilestoneRecord[] {
-  return [
+export function createInitialMilestones(eraScope: 'lunar_1977' | 'mars_1985' = 'lunar_1977'): MilestoneRecord[] {
+  const list: MilestoneRecord[] = [
     {
       id: 'orbital_sat',
       name: 'First Artificial Satellite',
@@ -454,4 +527,51 @@ export function createInitialMilestones(): MilestoneRecord[] {
       seasonClaimed: null,
     },
   ];
+
+  if (eraScope === 'mars_1985') {
+    list.push(
+      {
+        id: 'space_station',
+        name: 'First Orbital Space Station',
+        firstPrestige: 20,
+        secondPrestige: 10,
+        claimedByFirst: null,
+        claimedBySecond: null,
+        yearClaimed: null,
+        seasonClaimed: null,
+      },
+      {
+        id: 'reusable_shuttle',
+        name: 'First Reusable Spaceplane',
+        firstPrestige: 22,
+        secondPrestige: 11,
+        claimedByFirst: null,
+        claimedBySecond: null,
+        yearClaimed: null,
+        seasonClaimed: null,
+      },
+      {
+        id: 'deep_space_probe',
+        name: 'Grand Tour Deep Space Probe',
+        firstPrestige: 18,
+        secondPrestige: 9,
+        claimedByFirst: null,
+        claimedBySecond: null,
+        yearClaimed: null,
+        seasonClaimed: null,
+      },
+      {
+        id: 'mars_landing',
+        name: 'First Crewed Mars Landing',
+        firstPrestige: 60,
+        secondPrestige: 25,
+        claimedByFirst: null,
+        claimedBySecond: null,
+        yearClaimed: null,
+        seasonClaimed: null,
+      }
+    );
+  }
+
+  return list;
 }

@@ -249,7 +249,10 @@ export interface MilestoneRecord {
   seasonClaimed: Season | null;
 }
 
+export type PlayMode = 'solo' | 'hotseat' | 'lan';
+
 export interface CampaignSettings {
+  playMode: PlayMode;
   playerAgency: AgencyId;
   agencyName: string;
   directorName: string;
@@ -263,6 +266,8 @@ export interface CampaignSettings {
 export interface GameState {
   version: string;
   settings: CampaignSettings;
+  activePlayer: AgencyId;
+  hotseatAwaitingHandoff: boolean;
   rngState: number;
   year: number;
   season: Season;

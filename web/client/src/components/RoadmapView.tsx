@@ -3,7 +3,8 @@ import { useGameStore } from '../store/useGameStore';
 
 export function RoadmapView() {
   const { game } = useGameStore();
-  const player = game.agencies[game.settings.playerAgency];
+  const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+  const player = game.agencies[actingId];
 
   return (
     <div className="space-y-6">

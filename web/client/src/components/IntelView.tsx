@@ -11,7 +11,8 @@ const POSTURES: Array<{ id: IntelPosture; label: string; desc: string }> = [
 
 export function IntelView() {
   const { game, updateIntelPolicy, runCovertOp } = useGameStore();
-  const player = game.agencies[game.settings.playerAgency];
+  const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+  const player = game.agencies[actingId];
   const agencyLabel = player.id === 'usa' ? 'CIA Directorate of Science & Tech' : 'KGB First Chief Directorate';
   const reports = game.intelReports ?? [];
 

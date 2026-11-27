@@ -1,13 +1,32 @@
-import { useState } from 'react';
-import { History, Newspaper, TrendingUp } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { History, Newspaper, TrendingUp, Trophy } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { NewspaperModal, type NewspaperEdition } from './NewspaperModal';
 import { MissionPatchSvg } from './MissionPatchSvg';
 import { audioManager } from '../audio/audioManager';
 
+interface HofEntry {
+  id: string;
+  agencyName: string;
+  directorName: string;
+  agency: 'usa' | 'ussr';
+  prestige: number;
+  year: number;
+  season: string;
+  endReason: string;
+}
+
 export function MuseumView() {
   const { game } = useGameStore();
   const [edition, setEdition] = useState<NewspaperEdition | null>(null);
+  const [hof, setHof] = useState<HofEntry[]>([]);
+
+  useEffect(() => {
+    fetch('/api/hall-of-fame')
+      .then((r) => (r.ok ? r.json() : { entries: [] }))
+      .then((d: { entries?: HofEntry[] }) => setHof(d.entries ?? []))
+      .catch(() => {});
+  }, []);
 
   const usaHist = game.agencies.usa.prestigeHistory;
   const ussrHist = game.agencies.ussr.prestigeHistory;
@@ -157,6 +176,36 @@ export function MuseumView() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* HomeLab Hall of Fame Leaderboard */}
+      <div className="console-panel rounded-2xl p-5">
+        <h2 className="font-display font-bold text-base uppercase tracking-wider text-white flex items-center gap-2 mb-3">
+          <Trophy className="w-4 h-4 text-amber-400" />
+          HomeLab Hall of Fame Leaderboard
+        </h2>
+        {hof.length === 0 ? (
+          <p className="text-xs text-slate-400">
+            No completed campaigns recorded yet. Land on the Moon (or Mars!) to enshrine your agency on devbox3.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {hof.slice(0, 6).map((entry, idx) => (
+              <div key={entry.id} className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <div className="text-[10px] font-mono-tabular text-amber-400">
+                    #{idx + 1} • {entry.season.toUpperCase()} {entry.year}
+                  </div>
+                  <div className="font-display font-bold text-sm text-white">
+                    {entry.agencyName} ({entry.directorName})
+                  </div>
+                  <div className="text-[11px] text-slate-400 truncate max-w-52">{entry.endReason}</div>
+                </div>
+                <div className="font-mono-tabular text-sm font-bold text-emerald-400">{entry.prestige} PR</div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <NewspaperModal edition={edition} onClose={() => setEdition(null)} />

@@ -23,7 +23,70 @@ import missionsRaw from './data/missions.json' with { type: 'json' };
 import rosterRaw from './data/roster.json' with { type: 'json' };
 import eventsRaw from './data/events.json' with { type: 'json' };
 
-export const MISSIONS: MissionDefinition[] = missionsRaw as MissionDefinition[];
+const EXPANSION_MISSIONS: MissionDefinition[] = [
+  {
+    id: 70,
+    name: 'ORBITAL SPACE STATION',
+    abbr: 'SPACE STATION',
+    code: 'STN',
+    days: 30,
+    duration: 4,
+    docking: 1,
+    eva: 0,
+    lm: 0,
+    joint: 0,
+    lunar: 0,
+    minCrew: 2,
+    prestigeCategories: [],
+  },
+  {
+    id: 71,
+    name: 'REUSABLE SPACEPLANE FLIGHT',
+    abbr: 'SHUTTLE STS',
+    code: 'STS',
+    days: 14,
+    duration: 3,
+    docking: 0,
+    eva: 1,
+    lm: 0,
+    joint: 0,
+    lunar: 0,
+    minCrew: 3,
+    prestigeCategories: [],
+  },
+  {
+    id: 72,
+    name: 'GRAND TOUR DEEP SPACE PROBE',
+    abbr: 'GRAND TOUR',
+    code: 'VOY',
+    days: 0,
+    duration: 0,
+    docking: 0,
+    eva: 0,
+    lm: 0,
+    joint: 0,
+    lunar: 1,
+    minCrew: 0,
+    prestigeCategories: [],
+  },
+  {
+    id: 73,
+    name: 'CREWED MARS LANDING',
+    abbr: 'MARS LANDING',
+    code: 'MRS',
+    days: 30,
+    duration: 6,
+    docking: 1,
+    eva: 1,
+    lm: 1,
+    joint: 0,
+    lunar: 1,
+    minCrew: 3,
+    prestigeCategories: [],
+  },
+];
+
+export const MISSIONS: MissionDefinition[] = [...(missionsRaw as MissionDefinition[]), ...EXPANSION_MISSIONS];
 
 interface RawRosterGroup {
   group: number;
@@ -68,9 +131,10 @@ function createAgencyState(
   id: AgencyId,
   name: string,
   directorName: string,
-  doctrine: CampaignSettings['doctrine']
+  doctrine: CampaignSettings['doctrine'],
+  eraScope: CampaignSettings['eraScope']
 ): AgencyState {
-  const hardware = createHardwareCatalog(id, doctrine);
+  const hardware = createHardwareCatalog(id, doctrine, eraScope);
   // Give each superpower their starter satellite & 1-stage rocket program unlocked with 1 unit ready
   const starterProbe = hardware.find((h) => h.id === 'probe_orbital');
   const starterRocket = hardware.find((h) => h.id === 'rocket_1stage');
@@ -108,7 +172,9 @@ function createAgencyState(
 
 export function createNewCampaign(partial?: Partial<CampaignSettings>): GameState {
   const playerAgency: AgencyId = partial?.playerAgency ?? 'usa';
+  const playMode = partial?.playMode ?? 'solo';
   const settings: CampaignSettings = {
+    playMode,
     playerAgency,
     agencyName: partial?.agencyName ?? (playerAgency === 'usa' ? 'NASA' : 'OKB-1'),
     directorName: partial?.directorName ?? (playerAgency === 'usa' ? 'Flight Director' : 'Chief Designer'),
@@ -123,24 +189,28 @@ export function createNewCampaign(partial?: Partial<CampaignSettings>): GameStat
     'usa',
     playerAgency === 'usa' ? settings.agencyName : 'NASA',
     playerAgency === 'usa' ? settings.directorName : 'James Webb',
-    playerAgency === 'usa' ? settings.doctrine : 'balanced'
+    playerAgency === 'usa' ? settings.doctrine : 'balanced',
+    settings.eraScope
   );
   const ussr = createAgencyState(
     'ussr',
     playerAgency === 'ussr' ? settings.agencyName : 'OKB-1',
     playerAgency === 'ussr' ? settings.directorName : 'Sergei Korolev',
-    playerAgency === 'ussr' ? settings.doctrine : 'balanced'
+    playerAgency === 'ussr' ? settings.doctrine : 'balanced',
+    settings.eraScope
   );
 
   return {
-    version: '0.1.0',
+    version: '1.0.0',
     settings,
+    activePlayer: playMode === 'hotseat' ? 'usa' : playerAgency,
+    hotseatAwaitingHandoff: false,
     rngState: settings.seed,
     year: 1957,
     season: 'spring',
     turnNumber: 1,
     agencies: { usa, ussr },
-    milestones: createInitialMilestones(),
+    milestones: createInitialMilestones(settings.eraScope),
     activeMission: null,
     history: [],
     news: [
@@ -573,8 +643,16 @@ function finalizeMission(next: GameState, outcome: 'success' | 'partial' | 'abor
       checkMilestone('manned_orbital', mission.minCrew > 0 && mission.id >= 4);
       checkMilestone('eva', mission.eva > 0);
       checkMilestone('docking', mission.docking > 0);
-      checkMilestone('lunar_orbit', mission.lunar > 0 && mission.minCrew > 0);
-      checkMilestone('lunar_landing', mission.lm > 0 && mission.lunar > 0 && mission.minCrew > 0);
+      checkMilestone('lunar_orbit', mission.lunar > 0 && mission.minCrew > 0 && mission.id < 70);
+      checkMilestone('lunar_landing', mission.lm > 0 && mission.lunar > 0 && mission.minCrew > 0 && mission.id < 70);
+      checkMilestone('space_station', mission.id === 70);
+      checkMilestone('reusable_shuttle', mission.id === 71);
+      checkMilestone('deep_space_probe', mission.id === 72);
+      checkMilestone('mars_landing', mission.id === 73);
+      if (mission.id === 73 && !next.winner) {
+        next.winner = active.agency;
+        next.endReason = `${agency.name} achieved the First Crewed Mars Landing in ${next.season.toUpperCase()} ${next.year}!`;
+      }
     }
   } else if (outcome === 'catastrophe') {
     prestigeDelta -= active.crewIds.length > 0 ? 10 : 4;
@@ -904,12 +982,31 @@ export function executeCovertOp(
   return { state: next, message, success };
 }
 
+export function confirmHotseatHandoff(state: GameState): GameState {
+  if (!state.hotseatAwaitingHandoff) return state;
+  const next = cloneState(state);
+  next.hotseatAwaitingHandoff = false;
+  return next;
+}
+
 export function advanceSeason(state: GameState): GameState {
   let next = cloneState(state);
 
-  // Full Personality-Driven Rival AI turn
+  // Hotseat 2P flow: USA finishes -> handoff to USSR -> USSR finishes -> advance season & handoff back to USA
+  if (next.settings.playMode === 'hotseat' && next.activePlayer === 'usa') {
+    next.activePlayer = 'ussr';
+    next.hotseatAwaitingHandoff = true;
+    return next;
+  }
+
+  // Full Personality-Driven Rival AI turn (solo mode only)
   const aiAgencyId: AgencyId = next.settings.playerAgency === 'usa' ? 'ussr' : 'usa';
-  next = runRivalAiTurn(next, aiAgencyId, investRD);
+  if (next.settings.playMode === 'solo') {
+    next = runRivalAiTurn(next, aiAgencyId, investRD);
+  } else if (next.settings.playMode === 'hotseat') {
+    next.activePlayer = 'usa';
+    next.hotseatAwaitingHandoff = true;
+  }
 
   // Deduct player's seasonal Intel budget & generate Recon briefing
   const playerId = next.settings.playerAgency;

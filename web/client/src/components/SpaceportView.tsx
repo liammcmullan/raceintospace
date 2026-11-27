@@ -4,7 +4,8 @@ import { audioManager } from '../audio/audioManager';
 
 export function SpaceportView() {
   const { game, setActiveTab, launchPad } = useGameStore();
-  const player = game.agencies[game.settings.playerAgency];
+  const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+  const player = game.agencies[actingId];
   const isUS = player.id === 'usa';
 
   const unlockedCount = player.hardware.filter((h) => h.unlocked).length;

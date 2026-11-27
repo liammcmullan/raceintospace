@@ -11,6 +11,7 @@ type SceneMode =
   | 'orbit'
   | 'tli'
   | 'lunar_descent'
+  | 'mars_descent'
   | 'reentry'
   | 'anomaly'
   | 'catastrophe'
@@ -24,7 +25,11 @@ function detectSceneMode(active: ActiveMissionState): SceneMode {
   const current = active.steps[active.currentStepIndex] ?? active.steps[active.steps.length - 1];
   const label = (current?.label ?? '').toLowerCase();
   if (label.includes('liftoff') || label.includes('booster')) return 'liftoff';
-  if (label.includes('lunar descent') || label.includes('lunar surface')) return 'lunar_descent';
+  if (label.includes('lunar descent') || label.includes('lunar surface')) {
+    return active.missionId === 73 || active.missionName.toLowerCase().includes('mars')
+      ? 'mars_descent'
+      : 'lunar_descent';
+  }
   if (label.includes('trans-lunar') || label.includes('lunar orbit')) return 'tli';
   if (label.includes('re-entry') || label.includes('splashdown')) return 'reentry';
   return 'orbit';
@@ -177,9 +182,18 @@ export function FlightVisualizerCanvas({ active, agency }: Props) {
         ctx.setLineDash([]);
       }
 
-      if (mode === 'lunar_descent') {
-        // Cratered Lunar Surface
-        ctx.fillStyle = '#475569';
+      if (mode === 'lunar_descent' || mode === 'mars_descent') {
+        const isMars = mode === 'mars_descent';
+        if (isMars) {
+          const marsSky = ctx.createLinearGradient(0, 0, 0, h);
+          marsSky.addColorStop(0, '#1a0a06');
+          marsSky.addColorStop(0.65, '#5c2012');
+          marsSky.addColorStop(1, '#9a3412');
+          ctx.fillStyle = marsSky;
+          ctx.fillRect(0, 0, w, h);
+        }
+        // Cratered Lunar or Martian Surface
+        ctx.fillStyle = isMars ? '#b45309' : '#475569';
         ctx.beginPath();
         ctx.moveTo(0, h - 42);
         ctx.quadraticCurveTo(w * 0.25, h - 58, w * 0.5, h - 40);
@@ -189,7 +203,7 @@ export function FlightVisualizerCanvas({ active, agency }: Props) {
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = isMars ? '#7c2d12' : '#334155';
         ctx.beginPath();
         ctx.ellipse(220, h - 22, 42, 9, 0, 0, Math.PI * 2);
         ctx.ellipse(580, h - 20, 56, 11, 0, 0, Math.PI * 2);
@@ -253,7 +267,7 @@ export function FlightVisualizerCanvas({ active, agency }: Props) {
         ctx.closePath();
         ctx.fill();
         ctx.restore();
-      } else if (mode === 'lunar_descent') {
+      } else if (mode === 'lunar_descent' || mode === 'mars_descent') {
         const hover = Math.sin(frame * 0.06) * 6;
         const lx = w * 0.5;
         const ly = h * 0.48 + hover;
@@ -266,7 +280,7 @@ export function FlightVisualizerCanvas({ active, agency }: Props) {
             (Math.random() - 0.5) * 3.5,
             -0.5 - Math.random() * 0.8,
             3 + Math.random() * 4,
-            '#94a3b8',
+            mode === 'mars_descent' ? '#ea580c' : '#94a3b8',
             32
           );
         }

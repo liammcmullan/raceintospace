@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Rocket, Volume2, VolumeX, Info, Play, Shield, Sparkles } from 'lucide-react';
-import { DOCTRINES, type AgencyId, type DoctrineId } from '@ris/engine';
+import { Rocket, Volume2, VolumeX, Info, Play, Shield, Sparkles, Wifi } from 'lucide-react';
+import { DOCTRINES, type AgencyId, type DoctrineId, type PlayMode } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
 
 export function TitleScreen() {
   const { startCampaign, setAboutOpen, game } = useGameStore();
+  const [playMode, setPlayMode] = useState<PlayMode>('solo');
+  const [roomCode, setRoomCode] = useState('MOON');
   const [agency, setAgency] = useState<AgencyId>('usa');
   const [agencyName, setAgencyName] = useState('NASA');
   const [directorName, setDirectorName] = useState('Liam');
@@ -36,16 +38,20 @@ export function TitleScreen() {
   const handleLaunch = () => {
     audioManager.unlock();
     audioManager.playQuindar();
-    startCampaign({
-      playerAgency: agency,
-      agencyName: agencyName.trim() || (agency === 'usa' ? 'NASA' : 'OKB-1'),
-      directorName: directorName.trim() || 'Flight Director',
-      doctrine,
-      flightDirectorMode,
-      eraScope,
-      aiPersonality,
-      seed: Math.floor(Date.now() % 10000000),
-    });
+    startCampaign(
+      {
+        playMode,
+        playerAgency: agency,
+        agencyName: agencyName.trim() || (agency === 'usa' ? 'NASA' : 'OKB-1'),
+        directorName: directorName.trim() || 'Flight Director',
+        doctrine,
+        flightDirectorMode,
+        eraScope,
+        aiPersonality,
+        seed: Math.floor(Date.now() % 10000000),
+      },
+      playMode === 'lan' ? roomCode : undefined
+    );
   };
 
   const bgPhoto = agency === 'usa' ? '/assets/photos/lunar_eva.jpg' : '/assets/photos/lunar_eva_soyuz.jpg';
@@ -140,6 +146,48 @@ export function TitleScreen() {
             </h2>
             <span className="font-mono-tabular text-xs text-sky-400">SPRING 1957 • 60 MB GRANT</span>
           </div>
+
+          {/* Play Mode Selector (Solo / Hotseat 2P / LAN Multiplayer) */}
+          <div className="grid grid-cols-3 gap-2">
+            {(
+              [
+                ['solo', 'Solo vs AI'],
+                ['hotseat', 'Hotseat 2P'],
+                ['lan', 'LAN PvP (:3006)'],
+              ] as Array<[PlayMode, string]>
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                onClick={() => {
+                  audioManager.playClick();
+                  setPlayMode(mode);
+                }}
+                className={`py-2 px-3 rounded-lg border text-xs font-display font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  playMode === mode
+                    ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+                    : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {playMode === 'lan' && (
+            <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-400/40 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs text-sky-200">
+                <Wifi className="w-4 h-4 text-sky-400" />
+                <span>Join or host a shared HomeLab LAN Room (pick USA on one screen, USSR on the other):</span>
+              </div>
+              <input
+                value={roomCode}
+                onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+                maxLength={8}
+                placeholder="ROOM CODE"
+                className="w-28 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-sky-400/50 text-center font-mono-tabular font-bold text-xs text-white uppercase"
+              />
+            </div>
+          )}
 
           {/* Superpower Selector */}
           <div className="grid grid-cols-2 gap-3">

@@ -9,6 +9,7 @@ import {
   stepActiveMission,
   resolveFlightDirectorDecision,
   advanceSeason,
+  confirmHotseatHandoff,
   setIntelPolicy,
   executeCovertOp,
   MISSIONS,
@@ -114,5 +115,27 @@ describe('@ris/engine core simulation', () => {
     const aiFlights = state.history.filter((h) => h.agency === 'ussr');
     expect(aiFlights.length).toBeGreaterThanOrEqual(1);
     expect(state.intelReports.some((r) => r.category === 'recon' && r.rivalNextObjective)).toBe(true);
+  });
+
+  it('supports Mars 1985+ expansion hardware/milestones and Hotseat 2P handoff', () => {
+    let state = createNewCampaign({ playMode: 'hotseat', eraScope: 'mars_1985', seed: 1985 });
+    expect(state.agencies.usa.hardware.some((h) => h.id === 'manned_mars_lander')).toBe(true);
+    expect(state.milestones.some((m) => m.id === 'mars_landing')).toBe(true);
+    expect(state.activePlayer).toBe('usa');
+
+    // End USA turn -> handoff to USSR in same season
+    state = advanceSeason(state);
+    expect(state.activePlayer).toBe('ussr');
+    expect(state.hotseatAwaitingHandoff).toBe(true);
+    expect(state.season).toBe('spring');
+
+    state = confirmHotseatHandoff(state);
+    expect(state.hotseatAwaitingHandoff).toBe(false);
+
+    // End USSR turn -> advances season to Fall 1957 and hands back to USA
+    state = advanceSeason(state);
+    expect(state.activePlayer).toBe('usa');
+    expect(state.season).toBe('fall');
+    expect(state.hotseatAwaitingHandoff).toBe(true);
   });
 });

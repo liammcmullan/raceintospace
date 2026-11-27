@@ -33,6 +33,9 @@ export function TopBar() {
     setAboutOpen,
     setSaveModalOpen,
     returnToTitle,
+    lanRoomCode,
+    lanConnected,
+    lanPeers,
   } = useGameStore();
 
   const [muted, setMuted] = useState(audioManager.isMuted());
@@ -40,8 +43,9 @@ export function TopBar() {
   const [musicVol, setMusicVol] = useState(Math.round(audioManager.getVolumes().music * 100));
   const [sfxVol, setSfxVol] = useState(Math.round(audioManager.getVolumes().sfx * 100));
 
-  const player = game.agencies[game.settings.playerAgency];
-  const rivalId = game.settings.playerAgency === 'usa' ? 'ussr' : 'usa';
+  const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+  const player = game.agencies[actingId];
+  const rivalId = actingId === 'usa' ? 'ussr' : 'usa';
   const rival = game.agencies[rivalId];
   const isUS = player.id === 'usa';
 
@@ -80,6 +84,20 @@ export function TopBar() {
                 {game.season.toUpperCase()} {game.year}
               </span>
               <span>TURN #{game.turnNumber}</span>
+              {lanRoomCode && (
+                <span
+                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                    lanConnected ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                  }`}
+                >
+                  LAN {lanRoomCode} • {lanPeers.length} Online
+                </span>
+              )}
+              {game.settings.playMode === 'hotseat' && (
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">
+                  HOTSEAT 2P
+                </span>
+              )}
             </div>
           </div>
         </div>

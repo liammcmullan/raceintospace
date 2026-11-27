@@ -10,6 +10,7 @@ import { RoadmapView } from './components/RoadmapView';
 import { IntelView } from './components/IntelView';
 import { MuseumView } from './components/MuseumView';
 import { MissionControlModal } from './components/MissionControlModal';
+import { HotseatHandoffModal } from './components/HotseatHandoffModal';
 import { AboutModal } from './components/AboutModal';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { audioManager, type MusicTrack } from './audio/audioManager';
@@ -30,7 +31,8 @@ export function App() {
   // Scene-aware soundtrack switching
   useEffect(() => {
     if (!started || game.activeMission) return;
-    const isUS = game.settings.playerAgency === 'usa';
+    const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+    const isUS = actingId === 'usa';
     const tabMusic: Record<NavTab, MusicTrack> = {
       spaceport: isUS ? 'usport' : 'svport',
       rd: 'rd',
@@ -41,7 +43,7 @@ export function App() {
       museum: 'history',
     };
     audioManager.playMusic(tabMusic[activeTab] ?? 'ambient');
-  }, [started, activeTab, game.settings.playerAgency, game.activeMission]);
+  }, [started, activeTab, game.settings.playerAgency, game.settings.playMode, game.activePlayer, game.activeMission]);
 
   useEffect(() => {
     if (!started) return;
@@ -93,6 +95,7 @@ export function App() {
           )}
 
           <MissionControlModal />
+          <HotseatHandoffModal />
         </div>
       )}
 

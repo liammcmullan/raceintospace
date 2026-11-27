@@ -16,7 +16,8 @@ export function RDLabView() {
   const [cat, setCat] = useState<HardwareCategory>('probe');
   const [teamsByHw, setTeamsByHw] = useState<Record<string, number>>({});
 
-  const player = game.agencies[game.settings.playerAgency];
+  const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
+  const player = game.agencies[actingId];
   const doc = DOCTRINES[player.doctrine];
   const items = player.hardware.filter((h) => h.category === cat);
 
