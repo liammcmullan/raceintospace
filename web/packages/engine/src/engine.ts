@@ -84,6 +84,51 @@ const EXPANSION_MISSIONS: MissionDefinition[] = [
     minCrew: 3,
     prestigeCategories: [],
   },
+  {
+    id: 74,
+    name: 'ORBITAL SPACE TELESCOPE',
+    abbr: 'TELESCOPE',
+    code: 'HST',
+    days: 0,
+    duration: 0,
+    docking: 0,
+    eva: 0,
+    lm: 0,
+    joint: 0,
+    lunar: 0,
+    minCrew: 0,
+    prestigeCategories: [],
+  },
+  {
+    id: 75,
+    name: 'LUNAR ROVER EXPEDITION',
+    abbr: 'LUNAR ROVER',
+    code: 'LRV',
+    days: 14,
+    duration: 4,
+    docking: 1,
+    eva: 1,
+    lm: 1,
+    joint: 0,
+    lunar: 1,
+    minCrew: 3,
+    prestigeCategories: [],
+  },
+  {
+    id: 76,
+    name: 'MARS SAMPLE RETURN PROBE',
+    abbr: 'MARS SAMPLE',
+    code: 'MSR',
+    days: 0,
+    duration: 0,
+    docking: 0,
+    eva: 0,
+    lm: 0,
+    joint: 0,
+    lunar: 1,
+    minCrew: 0,
+    prestigeCategories: [],
+  },
 ];
 
 export const MISSIONS: MissionDefinition[] = [...(missionsRaw as MissionDefinition[]), ...EXPANSION_MISSIONS];
@@ -421,7 +466,14 @@ export function calculateMissionOdds(
   const avgSkill = (skill: SkillKey): number => {
     if (crewMembers.length === 0) return 0;
     const sum = crewMembers.reduce((acc, a) => acc + a.skills[skill], 0);
-    return Math.round((sum / crewMembers.length) * 2); // Up to +8% bonus
+    let bonus = Math.round((sum / crewMembers.length) * 2); // Up to +8% bonus
+    if ((skill === 'eva' || skill === 'docking') && crewMembers.some((a) => a.perks.includes('Orbital Ace'))) {
+      bonus += 4;
+    }
+    if (skill === 'lunar' && crewMembers.some((a) => a.perks.includes('Moonwalker'))) {
+      bonus += 5;
+    }
+    return bonus;
   };
 
   // Milestone penalty if skipping Orbital Satellite before manned flight
@@ -658,8 +710,9 @@ function finalizeMission(next: GameState, outcome: 'success' | 'partial' | 'abor
     prestigeDelta -= active.crewIds.length > 0 ? 10 : 4;
   }
 
-  // Update crew statuses
+  // Update crew statuses & award Veteran Perks
   const crewNames: string[] = [];
+  let heroPrestigeBonus = 0;
   for (const astroId of active.crewIds) {
     const astro = agency.astronauts.find((a) => a.id === astroId);
     if (!astro) continue;
@@ -671,9 +724,27 @@ function finalizeMission(next: GameState, outcome: 'success' | 'partial' | 'abor
       astro.status = 'active';
       astro.missionsFlown += 1;
       astro.morale = Math.min(100, astro.morale + (outcome === 'success' ? 8 : 2));
+      if (astro.perks.includes('National Hero') && outcome === 'success') {
+        heroPrestigeBonus += 2;
+      }
+      if (!astro.perks.includes('Steely-Eyed Missile Man')) {
+        astro.perks.push('Steely-Eyed Missile Man');
+      }
+      if (outcome === 'success' && mission) {
+        if ((mission.eva > 0 || mission.docking > 0) && !astro.perks.includes('Orbital Ace')) {
+          astro.perks.push('Orbital Ace');
+        }
+        if (milestonesClaimed.length > 0 && !astro.perks.includes('National Hero')) {
+          astro.perks.push('National Hero');
+        }
+        if (mission.lm > 0 && mission.lunar > 0 && !astro.perks.includes('Moonwalker')) {
+          astro.perks.push('Moonwalker');
+        }
+      }
     }
   }
 
+  prestigeDelta += heroPrestigeBonus;
   agency.prestige = Math.max(-50, agency.prestige + prestigeDelta);
   active.prestigeEarned = prestigeDelta;
   active.milestonesClaimed = milestonesClaimed;
@@ -763,7 +834,10 @@ export function stepActiveMission(state: GameState): GameState {
   }
 
   // Interactive Flight Director Anomaly Triage!
-  const overrideChance = Math.min(85, Math.max(35, 45 + step.crewBonus * 4));
+  const hasVeteran = active.crewIds.some((id) =>
+    agency.astronauts.find((a) => a.id === id)?.perks.includes('Steely-Eyed Missile Man')
+  );
+  const overrideChance = Math.min(90, Math.max(35, 45 + step.crewBonus * 4 + (hasVeteran ? 6 : 0)));
   const abortChance = Math.min(96, agency.doctrine === 'safety_first' ? 94 : 84);
   const options: FlightDirectorOption[] = [
     {

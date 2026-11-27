@@ -104,3 +104,50 @@ if (existsSync(photosDir)) {
   }
   console.log(`[transcode-media] Copied ${photos.length} custom photos from photos/`);
 }
+
+// 4. Archival Mission Video Clips (Theora OGG -> H.264 MP4 for Mission Control CRT PiP)
+const videoOut = resolve(publicAssets, 'video/mission');
+mkdirSync(videoOut, { recursive: true });
+const archivalClips = {
+  'atbl_07.ogg': 'liftoff_usa.mp4',
+  'n1la_01.ogg': 'liftoff_ussr.mp4',
+  'burn_01.ogg': 'burn.mp4',
+  'caps_01.ogg': 'orbit.mp4',
+  'apol_01.ogg': 'lunar.mp4',
+  'alas_02.ogg': 'lunar_surface.mp4',
+  'reco_01.ogg': 'recovery.mp4',
+  'blow_02.ogg': 'failure.mp4',
+};
+const videoSrcDir = resolve(repoRoot, 'data/video/mission');
+let vidCount = 0;
+for (const [srcName, dstName] of Object.entries(archivalClips)) {
+  const src = resolve(videoSrcDir, srcName);
+  const dst = resolve(videoOut, dstName);
+  if (!existsSync(src)) continue;
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-hide_banner',
+      '-loglevel',
+      'error',
+      '-i',
+      src,
+      '-an',
+      '-c:v',
+      'libx264',
+      '-preset',
+      'fast',
+      '-crf',
+      '24',
+      '-pix_fmt',
+      'yuv420p',
+      '-movflags',
+      '+faststart',
+      dst,
+    ],
+    { stdio: 'inherit' }
+  );
+  vidCount++;
+}
+console.log(`[transcode-media] Transcoded ${vidCount} archival mission video clips to MP4`);

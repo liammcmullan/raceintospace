@@ -1,4 +1,4 @@
-import { UserPlus, GraduationCap } from 'lucide-react';
+import { UserPlus, GraduationCap, Award } from 'lucide-react';
 import type { SkillKey } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
@@ -65,6 +65,30 @@ export function CrewView() {
                 {a.status}
               </span>
             </div>
+
+            {/* Veteran Perks */}
+            {a.perks.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {a.perks.map((perk) => (
+                  <span
+                    key={perk}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[10px] font-semibold"
+                    title={
+                      perk === 'Steely-Eyed Missile Man'
+                        ? '+6% Manual Override chance during anomalies'
+                        : perk === 'Orbital Ace'
+                          ? '+4% EVA & Docking step safety'
+                          : perk === 'National Hero'
+                            ? '+2 bonus Prestige on successful flights'
+                            : '+5% Lunar Descent & Ascent safety'
+                    }
+                  >
+                    <Award className="w-3 h-3 text-amber-400" />
+                    {perk}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* 5 Skill Bars */}
             <div className="space-y-1.5 font-mono-tabular text-xs">

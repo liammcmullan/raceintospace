@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy, Newspaper } from 'lucide-react';
+import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy, Newspaper, Tv } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
 import { FlightVisualizerCanvas } from './FlightVisualizerCanvas';
@@ -9,6 +9,7 @@ export function MissionControlModal() {
   const { game, stepMission, decideAnomaly, closeMissionControl } = useGameStore();
   const active = game.activeMission;
   const [newspaper, setNewspaper] = useState<NewspaperEdition | null>(null);
+  const [showArchivalPip, setShowArchivalPip] = useState(true);
 
   useEffect(() => {
     if (!active) return;
@@ -48,21 +49,83 @@ export function MissionControlModal() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 font-mono-tabular text-xs">
-            <Radio
-              className={`w-3.5 h-3.5 ${
-                active.status === 'awaiting_decision'
-                  ? 'text-rose-400 animate-ping'
-                  : 'text-emerald-400 animate-pulse'
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => {
+                audioManager.playClick();
+                setShowArchivalPip((v) => !v);
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono-tabular text-[11px] cursor-pointer ${
+                showArchivalPip
+                  ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                  : 'bg-slate-900 border-slate-700 text-slate-400'
               }`}
-            />
-            {active.status.replace('_', ' ').toUpperCase()}
-          </span>
+              title="Toggle Archival CRT Footage Picture-in-Picture"
+            >
+              <Tv className="w-3.5 h-3.5" />
+              CRT PiP {showArchivalPip ? 'ON' : 'OFF'}
+            </button>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 font-mono-tabular text-xs">
+              <Radio
+                className={`w-3.5 h-3.5 ${
+                  active.status === 'awaiting_decision'
+                    ? 'text-rose-400 animate-ping'
+                    : 'text-emerald-400 animate-pulse'
+                }`}
+              />
+              {active.status.replace('_', ' ').toUpperCase()}
+            </span>
+          </div>
         </div>
 
-        {/* Live 2D Canvas Flight Stage + Orbital Trajectory Visualizer */}
+        {/* Live 2D Canvas Flight Stage + Archival CRT PiP + Orbital Trajectory Visualizer */}
         <div className="p-5 blueprint-grid border-b border-slate-800 space-y-4">
-          <FlightVisualizerCanvas active={active} agency={active.agency} />
+          <div className="relative">
+            <FlightVisualizerCanvas active={active} agency={active.agency} />
+
+            {showArchivalPip && (
+              <div className="hidden sm:block absolute top-3 right-3 w-44 rounded-lg overflow-hidden border-2 border-emerald-400/50 bg-black shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+                <div className="px-2 py-0.5 bg-slate-950/90 text-[9px] font-mono-tabular text-emerald-300 flex items-center justify-between border-b border-emerald-500/30">
+                  <span>ARCHIVAL FEED</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+                <div className="relative">
+                  <video
+                    key={
+                      active.status === 'failed'
+                        ? 'failure'
+                        : active.currentStepIndex === 0
+                          ? `liftoff_${active.agency}`
+                          : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('lunar')
+                            ? 'lunar_surface'
+                            : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('re-entry')
+                              ? 'recovery'
+                              : 'orbit'
+                    }
+                    src={`/assets/video/mission/${
+                      active.status === 'failed'
+                        ? 'failure.mp4'
+                        : active.currentStepIndex === 0
+                          ? active.agency === 'usa'
+                            ? 'liftoff_usa.mp4'
+                            : 'liftoff_ussr.mp4'
+                          : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('lunar')
+                            ? 'lunar_surface.mp4'
+                            : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('re-entry')
+                              ? 'recovery.mp4'
+                              : 'orbit.mp4'
+                    }`}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-24 object-cover block contrast-110"
+                  />
+                  <div className="absolute inset-0 crt-scanlines pointer-events-none" />
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="relative h-24 rounded-xl bg-[#07101f] border border-slate-800 px-6 flex items-center justify-between overflow-hidden">
             {/* Orbital Line */}

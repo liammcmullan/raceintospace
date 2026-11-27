@@ -60,18 +60,24 @@ export function SpaceportView() {
             </defs>
             <rect width="900" height="430" fill="url(#sky)" />
 
-            {/* Seasonal Atmospheric Clouds / Sunset Band */}
+            {/* Seasonal Atmospheric Clouds / Sunset Band (Drifting) */}
             {isFall ? (
-              <g opacity="0.32">
+              <g opacity="0.34" className="animate-cloud-slow">
                 <ellipse cx="240" cy="215" rx="140" ry="18" fill="#fb923c" />
                 <ellipse cx="640" cy="235" rx="180" ry="22" fill="#f97316" />
               </g>
             ) : (
-              <g opacity="0.18">
+              <g opacity="0.2" className="animate-cloud-slow">
                 <ellipse cx="290" cy="180" rx="120" ry="14" fill="#bae6fd" />
                 <ellipse cx="660" cy="195" rx="150" ry="16" fill="#7dd3fc" />
               </g>
             )}
+
+            {/* High-Altitude Recon Jet / Satellite Flyby */}
+            <g className="animate-jet">
+              <line x1="0" y1="118" x2="36" y2="118" stroke="#e2e8f0" strokeOpacity="0.4" strokeWidth="1.5" />
+              <polygon points="36,115 46,118 36,121" fill="#f8fafc" />
+            </g>
 
             {/* Starfield */}
             {[
@@ -90,17 +96,26 @@ export function SpaceportView() {
             <rect y="270" width="900" height="160" fill="url(#ground)" />
             <line x1="0" y1="270" x2="900" y2="270" stroke={isFall ? '#fb923c' : '#38bdf8'} strokeOpacity="0.35" strokeWidth="1.5" />
 
-            {/* Crawlerway Road */}
+            {/* Crawlerway Road + Animated Crawler-Transporter */}
             <path d="M 210 350 L 660 295" stroke="#475569" strokeWidth="14" strokeLinecap="round" opacity="0.5" />
             <path d="M 210 350 L 660 295" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="8 8" opacity="0.45" />
+            {scheduledPads.length > 0 && (
+              <g className="animate-crawler">
+                <rect x="255" y="330" width="28" height="10" rx="2" fill="#f59e0b" stroke="#0f172a" strokeWidth="1" />
+                <circle cx="261" cy="342" r="3" fill="#1e293b" />
+                <circle cx="277" cy="342" r="3" fill="#1e293b" />
+              </g>
+            )}
 
-            {/* VAB Building Silhouette */}
+            {/* VAB Building Silhouette + Blinking Roof Beacon */}
             <g transform="translate(105, 215)">
               <rect x="0" y="0" width="115" height="125" rx="4" fill="#1e293b" stroke="#38bdf8" strokeOpacity="0.45" strokeWidth="1.5" />
               <rect x="14" y="18" width="22" height="92" fill="#0f172a" stroke="#334155" />
               <rect x="46" y="18" width="22" height="92" fill="#0f172a" stroke="#334155" />
               <rect x="78" y="18" width="22" height="92" fill="#0f172a" stroke="#334155" />
               <rect x="0" y="0" width="115" height="10" fill={isUS ? '#0284c7' : '#059669'} opacity="0.8" />
+              <line x1="102" y1="0" x2="102" y2="-16" stroke="#94a3b8" strokeWidth="1.5" />
+              <circle cx="102" cy="-16" r="3" fill="#ef4444" className="animate-pulse" />
             </g>
 
             {/* R&D Lab Dome */}
@@ -132,12 +147,15 @@ export function SpaceportView() {
                   <line x1="20" y1="20" x2="34" y2="20" stroke="#64748b" />
                   <line x1="20" y1="40" x2="34" y2="40" stroke="#64748b" />
                   <line x1="20" y1="60" x2="34" y2="60" stroke="#64748b" />
-                  {/* Rocket on Pad if scheduled */}
+                  {/* Rocket on Pad if scheduled + LOX Vent Steam */}
                   {hasRocket && (
                     <g>
+                      <circle cx="18" cy="48" r="5" fill="#e2e8f0" className="animate-steam" />
+                      <circle cx="2" cy="60" r="4" fill="#bae6fd" className="animate-steam" />
                       <rect x="4" y="16" width="10" height="60" rx="2" fill="#f8fafc" />
                       <polygon points="4,16 9,2 14,16" fill="#ef4444" />
                       <circle cx="9" cy="76" r="6" fill="#f59e0b" opacity="0.7" />
+                      <circle cx="27" cy="-2" r="2.5" fill="#ef4444" className="animate-pulse" />
                     </g>
                   )}
                 </g>

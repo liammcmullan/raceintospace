@@ -53,3 +53,81 @@
 .animate-radar {
   animation: radar-sweep 8s linear infinite;
 }
+
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(-40px);
+  }
+  50% {
+    transform: translateX(40px);
+  }
+  100% {
+    transform: translateX(-40px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift 28s ease-in-out infinite;
+}
+
+@keyframes crawler-roll {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(180px, -22px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.animate-crawler {
+  animation: crawler-roll 18s ease-in-out infinite;
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0.65;
+    transform: translateY(0px) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.7);
+  }
+}
+
+.animate-steam {
+  animation: steam-rise 2.4s ease-out infinite;
+}
+
+@keyframes jet-flyby {
+  0% {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(980px);
+    opacity: 0;
+  }
+}
+
+.animate-jet {
+  animation: jet-flyby 19s linear infinite;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.25) 0px,
+    rgba(0, 0, 0, 0.25) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}

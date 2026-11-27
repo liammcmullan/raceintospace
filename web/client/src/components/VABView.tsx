@@ -5,8 +5,7 @@ import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
 import { VABRocketBlueprint } from './VABRocketBlueprint';
 
-const CURATED_MISSION_IDS = [1, 2, 4, 6, 7, 8, 14, 15, 20, 42, 45, 48, 53];
-const MARS_MISSION_IDS = [70, 71, 72, 73];
+type MissionFilter = 'all' | 'unmanned' | 'orbital' | 'eva_dock' | 'lunar' | 'deep_space';
 
 export function VABView() {
   const { game, buildPad, schedulePadMission, scrubPadMission, launchPad } = useGameStore();
@@ -14,6 +13,7 @@ export function VABView() {
   const player = game.agencies[actingId];
 
   const [padIndex, setPadIndex] = useState<0 | 1 | 2>(0);
+  const [missionFilter, setMissionFilter] = useState<MissionFilter>('all');
   const [missionId, setMissionId] = useState<number>(1);
   const [vehicle, setVehicle] = useState<VehicleStack>({
     probeId: 'probe_orbital',
@@ -22,12 +22,14 @@ export function VABView() {
   const [crewIds, setCrewIds] = useState<string[]>([]);
 
   const curatedMissions = useMemo(() => {
-    const allowed =
-      game.settings.eraScope === 'mars_1985'
-        ? [...CURATED_MISSION_IDS, ...MARS_MISSION_IDS]
-        : CURATED_MISSION_IDS;
-    return MISSIONS.filter((m) => allowed.includes(m.id));
-  }, [game.settings.eraScope]);
+    const pool = MISSIONS.filter((m) => (game.settings.eraScope === 'mars_1985' ? true : m.id < 70 || m.id >= 74));
+    if (missionFilter === 'unmanned') return pool.filter((m) => m.minCrew === 0);
+    if (missionFilter === 'orbital') return pool.filter((m) => m.minCrew > 0 && m.lunar === 0 && m.eva === 0 && m.docking === 0);
+    if (missionFilter === 'eva_dock') return pool.filter((m) => m.eva > 0 || m.docking > 0);
+    if (missionFilter === 'lunar') return pool.filter((m) => m.lunar > 0 && m.id < 70);
+    if (missionFilter === 'deep_space') return pool.filter((m) => m.id >= 70);
+    return pool;
+  }, [game.settings.eraScope, missionFilter]);
   const mission = MISSIONS.find((m) => m.id === missionId) ?? MISSIONS[0];
 
   const availableHw = (cat: string) =>
@@ -186,6 +188,35 @@ export function VABView() {
               <Sparkles className="w-3.5 h-3.5" />
               Auto-Assemble
             </button>
+          </div>
+
+          {/* Mission Category Filter Pills */}
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['all', `All (${MISSIONS.length})`],
+                ['unmanned', 'Unmanned'],
+                ['orbital', 'Manned Orbital'],
+                ['eva_dock', 'EVA & Docking'],
+                ['lunar', 'Lunar'],
+                ['deep_space', 'Bonus & Mars'],
+              ] as Array<[MissionFilter, string]>
+            ).map(([fId, label]) => (
+              <button
+                key={fId}
+                onClick={() => {
+                  audioManager.playClick();
+                  setMissionFilter(fId);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                  missionFilter === fId
+                    ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
           {/* Mission Profile Selector */}
