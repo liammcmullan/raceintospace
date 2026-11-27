@@ -1,7 +1,10 @@
 build
 build_*
 .DS_Store
+._*
 *.swp
+*.download
+*.download/
 
 /vsbuild/.vs/raceintospace/v16
 CMakeUserPresets.json
@@ -9,3 +12,14 @@ CMakeUserPresets.json
 vcpkg_installed
 .cache
 /data/audio/music/
+
+# Web app build artifacts & generated media
+web/node_modules/
+web/**/node_modules/
+web/**/dist/
+web/server/saves/
+web/client/public/assets/
+
+# Large raw video archives (kept locally on devbox3)
+video/
+*.tsbuildinfo

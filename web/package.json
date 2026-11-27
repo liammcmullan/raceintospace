@@ -1,0 +1,20 @@
+{
+  "name": "raceintospace-web",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/engine",
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "assets:data": "node scripts/normalize-data.mjs",
+    "assets:media": "node scripts/transcode-media.mjs",
+    "assets": "npm run assets:data && npm run assets:media",
+    "test": "npm --workspace=@ris/engine test",
+    "build:engine": "npm --workspace=@ris/engine run build",
+    "build:client": "npm --workspace=@ris/client run build",
+    "build:server": "npm --workspace=@ris/server run build",
+    "build": "npm run build:engine && npm run build:client && npm run build:server"
+  }
+}

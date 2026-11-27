@@ -1,0 +1,884 @@
+import { DOCTRINES, createHardwareCatalog, createInitialMilestones } from './catalog.js';
+import { nextInt, rollPercent } from './rng.js';
+import type {
+  ActiveMissionState,
+  AgencyId,
+  AgencyState,
+  Astronaut,
+  CampaignSettings,
+  FlightDirectorChoiceId,
+  FlightDirectorOption,
+  GameState,
+  HardwareItem,
+  MissionDefinition,
+  MissionOddsSummary,
+  MissionStepOdds,
+  SkillKey,
+  VehicleStack,
+} from './types.js';
+
+import missionsRaw from './data/missions.json' with { type: 'json' };
+import rosterRaw from './data/roster.json' with { type: 'json' };
+import eventsRaw from './data/events.json' with { type: 'json' };
+
+export const MISSIONS: MissionDefinition[] = missionsRaw as MissionDefinition[];
+
+interface RawRosterGroup {
+  group: number;
+  entries: Array<{
+    id: string;
+    name: string;
+    sex: number;
+    capsule: number;
+    lunar: number;
+    eva: number;
+    docking: number;
+    endurance: number;
+  }>;
+}
+
+const ROSTER = rosterRaw as { usa: RawRosterGroup[]; ussr: RawRosterGroup[] };
+const EVENTS = eventsRaw as Array<{ id: number; text: string }>;
+
+function buildInitialAstronauts(agency: AgencyId): Astronaut[] {
+  const firstGroup = ROSTER[agency]?.[0]?.entries ?? [];
+  return firstGroup.slice(0, 7).map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    group: 1,
+    status: 'active',
+    trainingSeasonsLeft: 0,
+    trainingFocus: null,
+    morale: 82,
+    missionsFlown: 0,
+    skills: {
+      capsule: entry.capsule,
+      lunar: entry.lunar,
+      eva: entry.eva,
+      docking: entry.docking,
+      endurance: entry.endurance,
+    },
+    perks: [],
+  }));
+}
+
+function createAgencyState(
+  id: AgencyId,
+  name: string,
+  directorName: string,
+  doctrine: CampaignSettings['doctrine']
+): AgencyState {
+  const hardware = createHardwareCatalog(id, doctrine);
+  // Give each superpower their starter satellite & 1-stage rocket program unlocked with 1 unit ready
+  const starterProbe = hardware.find((h) => h.id === 'probe_orbital');
+  const starterRocket = hardware.find((h) => h.id === 'rocket_1stage');
+  if (starterProbe) {
+    starterProbe.unlocked = true;
+    starterProbe.inventory = 1;
+  }
+  if (starterRocket) {
+    starterRocket.unlocked = true;
+    starterRocket.inventory = 1;
+  }
+
+  return {
+    id,
+    name,
+    directorName,
+    doctrine,
+    budget: 60,
+    prestige: 0,
+    prestigeHistory: [0],
+    hardware,
+    astronauts: buildInitialAstronauts(id),
+    nextRecruitGroup: 2,
+    pads: [
+      { index: 0, name: 'Pad A', built: true, buildCost: 0, damaged: false, scheduledMission: null },
+      { index: 1, name: 'Pad B', built: false, buildCost: 20, damaged: false, scheduledMission: null },
+      { index: 2, name: 'Pad C', built: false, buildCost: 25, damaged: false, scheduledMission: null },
+    ],
+    intelBudget: 0,
+    completedMissionIds: [],
+  };
+}
+
+export function createNewCampaign(partial?: Partial<CampaignSettings>): GameState {
+  const playerAgency: AgencyId = partial?.playerAgency ?? 'usa';
+  const settings: CampaignSettings = {
+    playerAgency,
+    agencyName: partial?.agencyName ?? (playerAgency === 'usa' ? 'NASA' : 'OKB-1'),
+    directorName: partial?.directorName ?? (playerAgency === 'usa' ? 'Flight Director' : 'Chief Designer'),
+    doctrine: partial?.doctrine ?? 'balanced',
+    flightDirectorMode: partial?.flightDirectorMode ?? 'interactive',
+    eraScope: partial?.eraScope ?? 'lunar_1977',
+    aiPersonality: partial?.aiPersonality ?? 'historical',
+    seed: partial?.seed ?? 19570401,
+  };
+
+  const usa = createAgencyState(
+    'usa',
+    playerAgency === 'usa' ? settings.agencyName : 'NASA',
+    playerAgency === 'usa' ? settings.directorName : 'James Webb',
+    playerAgency === 'usa' ? settings.doctrine : 'balanced'
+  );
+  const ussr = createAgencyState(
+    'ussr',
+    playerAgency === 'ussr' ? settings.agencyName : 'OKB-1',
+    playerAgency === 'ussr' ? settings.directorName : 'Sergei Korolev',
+    playerAgency === 'ussr' ? settings.doctrine : 'balanced'
+  );
+
+  return {
+    version: '0.1.0',
+    settings,
+    rngState: settings.seed,
+    year: 1957,
+    season: 'spring',
+    turnNumber: 1,
+    agencies: { usa, ussr },
+    milestones: createInitialMilestones(),
+    activeMission: null,
+    history: [],
+    news: [
+      {
+        id: 'news-1957-spring',
+        year: 1957,
+        season: 'spring',
+        headline: 'INTERNATIONAL GEOPHYSICAL YEAR BEGINS',
+        body: 'Both Washington and Moscow announce ambitious orbital satellite programs. Congress and the Politburo approve initial 60 MB launch budgets.',
+        tone: 'historic',
+      },
+    ],
+    winner: null,
+    endReason: null,
+  };
+}
+
+function cloneState(state: GameState): GameState {
+  return structuredClone(state);
+}
+
+export function purchaseHardware(state: GameState, agencyId: AgencyId, hwId: string): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const hw = agency.hardware.find((h) => h.id === hwId);
+  if (!hw) return state;
+
+  if (!hw.unlocked) {
+    if (agency.budget < hw.initCost) return state;
+    agency.budget -= hw.initCost;
+    hw.unlocked = true;
+    hw.inventory += 1;
+    return next;
+  }
+
+  if (agency.budget < hw.unitCost) return state;
+  agency.budget -= hw.unitCost;
+  hw.inventory += 1;
+  return next;
+}
+
+export function investRD(
+  state: GameState,
+  agencyId: AgencyId,
+  hwId: string,
+  teams: number
+): { state: GameState; gain: number } {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const hw = agency.hardware.find((h) => h.id === hwId);
+  const doc = DOCTRINES[agency.doctrine];
+
+  if (!hw || !hw.unlocked || teams <= 0) return { state, gain: 0 };
+  const allowedTeams = Math.min(teams, doc.maxRdTeams - hw.rdTeamsThisSeason);
+  if (allowedTeams <= 0) return { state, gain: 0 };
+
+  const totalCost = allowedTeams * hw.rdCost;
+  if (agency.budget < totalCost) return { state, gain: 0 };
+
+  agency.budget -= totalCost;
+  hw.rdTeamsThisSeason += allowedTeams;
+
+  let rng = next.rngState;
+  let totalGain = 0;
+  const maxPerDie = Math.max(2, 5 + doc.rdMaxRollMod);
+  for (let i = 0; i < allowedTeams; i++) {
+    const roll = nextInt(rng, 1, maxPerDie);
+    rng = roll.nextState;
+    totalGain += roll.value;
+  }
+
+  const prevSafety = hw.safety;
+  hw.safety = Math.min(hw.maxRD, hw.safety + totalGain);
+  hw.safetyHistory.push(hw.safety);
+  next.rngState = rng;
+
+  return { state: next, gain: hw.safety - prevSafety };
+}
+
+export function buildLaunchPad(state: GameState, agencyId: AgencyId, padIndex: 0 | 1 | 2): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const pad = agency.pads[padIndex];
+  if (!pad || pad.built || agency.budget < pad.buildCost) return state;
+  agency.budget -= pad.buildCost;
+  pad.built = true;
+  return next;
+}
+
+export function recruitAstronautGroup(state: GameState, agencyId: AgencyId): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const recruitCost = 5;
+  if (agency.budget < recruitCost) return state;
+
+  const groupData = ROSTER[agencyId]?.[agency.nextRecruitGroup - 1];
+  if (!groupData) return state;
+
+  agency.budget -= recruitCost;
+  const recruits: Astronaut[] = groupData.entries.slice(0, 7).map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    group: agency.nextRecruitGroup,
+    status: 'training',
+    trainingSeasonsLeft: 1,
+    trainingFocus: null,
+    morale: 80,
+    missionsFlown: 0,
+    skills: {
+      capsule: entry.capsule,
+      lunar: entry.lunar,
+      eva: entry.eva,
+      docking: entry.docking,
+      endurance: entry.endurance,
+    },
+    perks: [],
+  }));
+  agency.astronauts.push(...recruits);
+  agency.nextRecruitGroup += 1;
+  return next;
+}
+
+export function trainAstronaut(
+  state: GameState,
+  agencyId: AgencyId,
+  astroId: string,
+  focus: SkillKey
+): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const astro = agency.astronauts.find((a) => a.id === astroId);
+  if (!astro || astro.status !== 'active' || agency.budget < 3) return state;
+  agency.budget -= 3;
+  astro.status = 'training';
+  astro.trainingSeasonsLeft = 1;
+  astro.trainingFocus = focus;
+  return next;
+}
+
+export function getMissionById(missionId: number): MissionDefinition | undefined {
+  return MISSIONS.find((m) => m.id === missionId);
+}
+
+export function calculateMissionOdds(
+  agency: AgencyState,
+  missionId: number,
+  vehicle: VehicleStack,
+  crewIds: string[]
+): MissionOddsSummary {
+  const mission = getMissionById(missionId);
+  const warnings: string[] = [];
+  if (!mission) {
+    return {
+      steps: [],
+      fullSuccessChance: 0,
+      payloadWeight: 0,
+      rocketCapacity: 0,
+      weightValid: false,
+      warnings: ['Unknown mission profile'],
+    };
+  }
+
+  const byId = (id?: string): HardwareItem | undefined =>
+    id ? agency.hardware.find((h) => h.id === id) : undefined;
+
+  const rocket = byId(vehicle.rocketId);
+  const booster = byId(vehicle.boosterId);
+  const probe = byId(vehicle.probeId);
+  const capsule = byId(vehicle.capsuleId);
+  const lm = byId(vehicle.lmId);
+  const kicker = byId(vehicle.kickerId);
+  const evaSuit = byId(vehicle.evaSuitId);
+  const docking = byId(vehicle.dockingId);
+
+  const payloadParts = [probe, capsule, lm, kicker, evaSuit, docking].filter(Boolean) as HardwareItem[];
+  const payloadWeight = payloadParts.reduce((sum, p) => sum + p.unitWeight, 0);
+  const rocketCapacity = (rocket?.maxPayload ?? 0) + (booster?.maxPayload ?? 0);
+  const weightValid = rocket !== undefined && rocketCapacity >= payloadWeight;
+
+  if (!rocket) warnings.push('Select a launch rocket.');
+  if (rocket && !weightValid) {
+    warnings.push(`Payload (${payloadWeight} kg) exceeds rocket thrust (${rocketCapacity} kg).`);
+  }
+  if (mission.minCrew > 0 && !capsule) warnings.push('Manned mission requires a spacecraft capsule.');
+  if (mission.minCrew > 0 && crewIds.length < mission.minCrew) {
+    warnings.push(`Requires at least ${mission.minCrew} assigned crew.`);
+  }
+  if (mission.eva > 0 && !evaSuit) warnings.push('EVA mission requires pressurized EVA suits.');
+  if (mission.docking > 0 && !docking) warnings.push('Docking mission requires a Docking System.');
+  if (mission.lm > 0 && !lm) warnings.push('Lunar landing mission requires a Lunar Module.');
+
+  const crewMembers = crewIds
+    .map((id) => agency.astronauts.find((a) => a.id === id))
+    .filter(Boolean) as Astronaut[];
+
+  const avgSkill = (skill: SkillKey): number => {
+    if (crewMembers.length === 0) return 0;
+    const sum = crewMembers.reduce((acc, a) => acc + a.skills[skill], 0);
+    return Math.round((sum / crewMembers.length) * 2); // Up to +8% bonus
+  };
+
+  // Milestone penalty if skipping Orbital Satellite before manned flight
+  const hasOrbital = agency.completedMissionIds.length > 0;
+  const milestonePenalty = mission.minCrew > 0 && !hasOrbital ? 8 : 0;
+  if (milestonePenalty > 0) {
+    warnings.push(`Milestone Penalty (-${milestonePenalty}%): Fly an unmanned satellite first.`);
+  }
+
+  const steps: MissionStepOdds[] = [];
+  const addStep = (label: string, hw: HardwareItem | undefined, skill?: SkillKey, extraPenalty = 0) => {
+    if (!hw) return;
+    const crewBonus = skill ? avgSkill(skill) : 0;
+    const penalties = milestonePenalty + extraPenalty;
+    const effectiveSafety = Math.max(5, Math.min(99, hw.safety + crewBonus - penalties));
+    steps.push({
+      index: steps.length,
+      label,
+      hardwareId: hw.id,
+      hardwareName: hw.name,
+      baseSafety: hw.safety,
+      penalties,
+      crewBonus,
+      effectiveSafety,
+      skillTested: skill,
+    });
+  };
+
+  addStep('Liftoff & Ascent', rocket, undefined, 0);
+  if (booster) addStep('Booster Separation', booster, undefined, 0);
+  if (probe) addStep('Orbital Insertion & Telemetry', probe, undefined, 0);
+  if (capsule) addStep('Orbital Operations', capsule, 'capsule', 0);
+  if (kicker) addStep('Trans-Lunar Injection Burn', kicker, 'capsule', 0);
+  if (mission.docking > 0 && docking) addStep('Orbital Rendezvous & Docking', docking, 'docking', 0);
+  if (mission.eva > 0 && evaSuit) addStep('Extravehicular Spacewalk', evaSuit, 'eva', 0);
+  if (mission.lunar > 0 && capsule) addStep('Lunar Orbit Insertion', capsule, 'capsule', 2);
+  if (mission.lm > 0 && lm) {
+    addStep('Powered Lunar Descent & Touchdown', lm, 'lunar', 3);
+    addStep('Lunar Surface Ascent', lm, 'lunar', 2);
+  }
+  if (capsule) addStep('Atmospheric Re-Entry & Splashdown', capsule, 'endurance', 0);
+
+  const fullSuccessChance =
+    steps.length === 0
+      ? 0
+      : Math.round(steps.reduce((prod, s) => prod * (s.effectiveSafety / 100), 1) * 100);
+
+  return {
+    steps,
+    fullSuccessChance,
+    payloadWeight,
+    rocketCapacity,
+    weightValid,
+    warnings,
+  };
+}
+
+export function scheduleMission(
+  state: GameState,
+  agencyId: AgencyId,
+  padIndex: 0 | 1 | 2,
+  missionId: number,
+  vehicle: VehicleStack,
+  crewIds: string[]
+): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const pad = agency.pads[padIndex];
+  const mission = getMissionById(missionId);
+  if (!pad || !pad.built || pad.scheduledMission || !mission) return state;
+
+  const odds = calculateMissionOdds(agency, missionId, vehicle, crewIds);
+  if (!odds.weightValid || (mission.minCrew > 0 && crewIds.length < mission.minCrew)) return state;
+
+  // Verify inventory for each selected hardware item
+  const hwIds = Object.values(vehicle).filter(Boolean) as string[];
+  for (const id of hwIds) {
+    const hw = agency.hardware.find((h) => h.id === id);
+    if (!hw || hw.inventory - hw.allocated < 1) return state;
+  }
+  for (const id of hwIds) {
+    const hw = agency.hardware.find((h) => h.id === id)!;
+    hw.allocated += 1;
+  }
+
+  for (const astroId of crewIds) {
+    const astro = agency.astronauts.find((a) => a.id === astroId);
+    if (astro) astro.status = 'assigned';
+  }
+
+  pad.scheduledMission = {
+    id: `mis-${next.year}-${next.season}-p${padIndex}`,
+    missionId,
+    missionName: mission.name,
+    padIndex,
+    vehicle,
+    crewIds,
+    rushed: false,
+  };
+
+  return next;
+}
+
+export function scrubMission(state: GameState, agencyId: AgencyId, padIndex: 0 | 1 | 2): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const pad = agency.pads[padIndex];
+  if (!pad || !pad.scheduledMission) return state;
+
+  const hwIds = Object.values(pad.scheduledMission.vehicle).filter(Boolean) as string[];
+  for (const id of hwIds) {
+    const hw = agency.hardware.find((h) => h.id === id);
+    if (hw && hw.allocated > 0) hw.allocated -= 1;
+  }
+  for (const astroId of pad.scheduledMission.crewIds) {
+    const astro = agency.astronauts.find((a) => a.id === astroId);
+    if (astro && astro.status === 'assigned') astro.status = 'active';
+  }
+
+  pad.scheduledMission = null;
+  return next;
+}
+
+export function beginPadLaunch(state: GameState, agencyId: AgencyId, padIndex: 0 | 1 | 2): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const pad = agency.pads[padIndex];
+  if (!pad?.scheduledMission) return state;
+
+  const sched = pad.scheduledMission;
+  const odds = calculateMissionOdds(agency, sched.missionId, sched.vehicle, sched.crewIds);
+
+  // Consume allocated hardware upon launch
+  const hwIds = Object.values(sched.vehicle).filter(Boolean) as string[];
+  for (const id of hwIds) {
+    const hw = agency.hardware.find((h) => h.id === id);
+    if (hw) {
+      hw.inventory = Math.max(0, hw.inventory - 1);
+      hw.allocated = Math.max(0, hw.allocated - 1);
+      hw.usedCount += 1;
+    }
+  }
+  pad.scheduledMission = null;
+
+  next.activeMission = {
+    agency: agencyId,
+    padIndex,
+    missionId: sched.missionId,
+    missionName: sched.missionName,
+    vehicle: sched.vehicle,
+    crewIds: sched.crewIds,
+    steps: odds.steps,
+    currentStepIndex: 0,
+    results: [],
+    status: 'in_flight',
+    pendingAnomaly: null,
+    prestigeEarned: 0,
+    milestonesClaimed: [],
+    crewLost: [],
+  };
+  return next;
+}
+
+function finalizeMission(next: GameState, outcome: 'success' | 'partial' | 'aborted' | 'catastrophe'): void {
+  const active = next.activeMission;
+  if (!active) return;
+
+  const agency = next.agencies[active.agency];
+  const mission = getMissionById(active.missionId);
+  const doc = DOCTRINES[agency.doctrine];
+
+  let prestigeDelta = 0;
+  const milestonesClaimed: string[] = [];
+
+  if (outcome === 'success' || outcome === 'partial') {
+    const basePrestige = mission ? Math.max(2, Math.round(mission.id / 6) + (mission.lunar > 0 ? 10 : 2)) : 3;
+    prestigeDelta += outcome === 'success' ? basePrestige : Math.ceil(basePrestige / 2);
+
+    if (outcome === 'success' && mission) {
+      if (!agency.completedMissionIds.includes(mission.id)) {
+        agency.completedMissionIds.push(mission.id);
+      }
+
+      // Award flight experience safety boost (+2% up to maxSafety)
+      const hwIds = Object.values(active.vehicle).filter(Boolean) as string[];
+      for (const id of hwIds) {
+        const hw = agency.hardware.find((h) => h.id === id);
+        if (hw) {
+          hw.safety = Math.min(hw.maxSafety, hw.safety + 2);
+          hw.safetyHistory.push(hw.safety);
+        }
+      }
+
+      // Check key milestones
+      const checkMilestone = (id: string, condition: boolean) => {
+        if (!condition) return;
+        const m = next.milestones.find((ms) => ms.id === id);
+        if (!m) return;
+        if (!m.claimedByFirst) {
+          m.claimedByFirst = active.agency;
+          m.yearClaimed = next.year;
+          m.seasonClaimed = next.season;
+          prestigeDelta += m.firstPrestige + doc.firstPrestigeBonus;
+          milestonesClaimed.push(`${m.name} (1st)`);
+          if (id === 'lunar_landing' && next.settings.eraScope === 'lunar_1977') {
+            next.winner = active.agency;
+            next.endReason = `${agency.name} achieved the First Crewed Lunar Landing in ${next.season.toUpperCase()} ${next.year}!`;
+          }
+        } else if (m.claimedByFirst !== active.agency && !m.claimedBySecond) {
+          m.claimedBySecond = active.agency;
+          prestigeDelta += m.secondPrestige;
+          milestonesClaimed.push(`${m.name} (2nd)`);
+        }
+      };
+
+      checkMilestone('orbital_sat', mission.id === 1);
+      checkMilestone('lunar_flyby', mission.id === 7 || mission.id === 8);
+      checkMilestone('manned_suborbital', mission.id === 2);
+      checkMilestone('manned_orbital', mission.minCrew > 0 && mission.id >= 4);
+      checkMilestone('eva', mission.eva > 0);
+      checkMilestone('docking', mission.docking > 0);
+      checkMilestone('lunar_orbit', mission.lunar > 0 && mission.minCrew > 0);
+      checkMilestone('lunar_landing', mission.lm > 0 && mission.lunar > 0 && mission.minCrew > 0);
+    }
+  } else if (outcome === 'catastrophe') {
+    prestigeDelta -= active.crewIds.length > 0 ? 10 : 4;
+  }
+
+  // Update crew statuses
+  const crewNames: string[] = [];
+  for (const astroId of active.crewIds) {
+    const astro = agency.astronauts.find((a) => a.id === astroId);
+    if (!astro) continue;
+    crewNames.push(astro.name);
+    if (outcome === 'catastrophe') {
+      astro.status = 'deceased';
+      active.crewLost.push(astro.name);
+    } else {
+      astro.status = 'active';
+      astro.missionsFlown += 1;
+      astro.morale = Math.min(100, astro.morale + (outcome === 'success' ? 8 : 2));
+    }
+  }
+
+  agency.prestige = Math.max(-50, agency.prestige + prestigeDelta);
+  active.prestigeEarned = prestigeDelta;
+  active.milestonesClaimed = milestonesClaimed;
+  active.status = outcome === 'success' || outcome === 'partial' ? 'completed' : 'failed';
+
+  next.history.unshift({
+    id: `hist-${next.turnNumber}-${active.missionId}-${next.history.length}`,
+    year: next.year,
+    season: next.season,
+    agency: active.agency,
+    missionId: active.missionId,
+    missionName: active.missionName,
+    outcome,
+    prestigeDelta,
+    milestonesClaimed,
+    crewNames,
+  });
+
+  if (milestonesClaimed.length > 0 || outcome === 'catastrophe') {
+    next.news.unshift({
+      id: `news-mis-${next.turnNumber}-${next.news.length}`,
+      year: next.year,
+      season: next.season,
+      headline:
+        outcome === 'catastrophe'
+          ? `TRAGEDY ON ${active.missionName.toUpperCase()}`
+          : `${agency.name} CLAIMS ${milestonesClaimed[0].toUpperCase()}!`,
+      body:
+        outcome === 'catastrophe'
+          ? `${agency.name} suffered a catastrophic failure during ${active.missionName}. Inquiry underway.`
+          : `${agency.name} successfully completed ${active.missionName}, earning +${prestigeDelta} Prestige.`,
+      tone: outcome === 'catastrophe' ? 'negative' : 'historic',
+    });
+  }
+}
+
+export function stepActiveMission(state: GameState): GameState {
+  const next = cloneState(state);
+  const active = next.activeMission;
+  if (!active || active.status !== 'in_flight') return state;
+
+  const step = active.steps[active.currentStepIndex];
+  if (!step) {
+    finalizeMission(next, 'success');
+    return next;
+  }
+
+  const rollRes = rollPercent(next.rngState);
+  next.rngState = rollRes.nextState;
+  const roll = rollRes.value;
+
+  if (roll <= step.effectiveSafety) {
+    active.results.push({
+      stepIndex: step.index,
+      label: step.label,
+      hardwareName: step.hardwareName,
+      targetSafety: step.effectiveSafety,
+      roll,
+      outcome: 'success',
+      note: 'Telemetry nominal. All systems green.',
+    });
+    active.currentStepIndex += 1;
+    if (active.currentStepIndex >= active.steps.length) {
+      finalizeMission(next, 'success');
+    }
+    return next;
+  }
+
+  // Step failed! Record hardware failure counter
+  const agency = next.agencies[active.agency];
+  const hw = agency.hardware.find((h) => h.id === step.hardwareId);
+  if (hw) hw.failures += 1;
+
+  // Classic Purist mode resolves immediately without Flight Director modal
+  if (next.settings.flightDirectorMode === 'classic' || roll > step.effectiveSafety + 30) {
+    active.results.push({
+      stepIndex: step.index,
+      label: step.label,
+      hardwareName: step.hardwareName,
+      targetSafety: step.effectiveSafety,
+      roll,
+      outcome: 'catastrophe',
+      note: `Critical ${step.hardwareName} failure (rolled ${roll} vs ${step.effectiveSafety}%).`,
+    });
+    finalizeMission(next, 'catastrophe');
+    return next;
+  }
+
+  // Interactive Flight Director Anomaly Triage!
+  const overrideChance = Math.min(85, Math.max(35, 45 + step.crewBonus * 4));
+  const abortChance = Math.min(96, agency.doctrine === 'safety_first' ? 94 : 84);
+  const options: FlightDirectorOption[] = [
+    {
+      id: 'manual_override',
+      label: 'Manual Override',
+      description: 'Hand control to flight crew / ground guidance to recover the step.',
+      successChance: overrideChance,
+      riskLabel: 'Moderate',
+    },
+    {
+      id: 'push_through',
+      label: 'Push Through on Backup',
+      description: 'Engage redundant circuits to keep full mission objectives alive.',
+      successChance: Math.max(25, step.effectiveSafety - 20),
+      riskLabel: 'High',
+    },
+    {
+      id: 'downgrade',
+      label: 'Downgrade Mission',
+      description: 'Skip remaining high-risk objectives and bring the craft home safely.',
+      successChance: 82,
+      riskLabel: 'Low',
+    },
+    {
+      id: 'abort',
+      label: 'Emergency Abort',
+      description: 'Trigger escape / immediate return to maximize crew survival.',
+      successChance: abortChance,
+      riskLabel: 'Low',
+    },
+  ];
+
+  active.status = 'awaiting_decision';
+  active.pendingAnomaly = {
+    step,
+    roll,
+    headline: `ANOMALY: ${step.hardwareName.toUpperCase()} — ${step.label.toUpperCase()}`,
+    options,
+  };
+  return next;
+}
+
+export function resolveFlightDirectorDecision(
+  state: GameState,
+  choice: FlightDirectorChoiceId
+): GameState {
+  const next = cloneState(state);
+  const active = next.activeMission;
+  if (!active || active.status !== 'awaiting_decision' || !active.pendingAnomaly) return state;
+
+  const { step, options } = active.pendingAnomaly;
+  const chosen = options.find((o) => o.id === choice);
+  if (!chosen) return state;
+
+  const rollRes = rollPercent(next.rngState);
+  next.rngState = rollRes.nextState;
+  const passed = rollRes.value <= chosen.successChance;
+
+  active.pendingAnomaly = null;
+
+  if (choice === 'manual_override' || choice === 'push_through') {
+    if (passed) {
+      active.results.push({
+        stepIndex: step.index,
+        label: step.label,
+        hardwareName: step.hardwareName,
+        targetSafety: chosen.successChance,
+        roll: rollRes.value,
+        outcome: 'recovered',
+        note: `Flight Director call (${chosen.label}) succeeded! Mission continues.`,
+      });
+      active.currentStepIndex += 1;
+      active.status = 'in_flight';
+      if (active.currentStepIndex >= active.steps.length) {
+        finalizeMission(next, 'success');
+      }
+      return next;
+    }
+    active.results.push({
+      stepIndex: step.index,
+      label: step.label,
+      hardwareName: step.hardwareName,
+      targetSafety: chosen.successChance,
+      roll: rollRes.value,
+      outcome: 'catastrophe',
+      note: `${chosen.label} failed (${rollRes.value} vs ${chosen.successChance}%). Loss of vehicle.`,
+    });
+    finalizeMission(next, 'catastrophe');
+    return next;
+  }
+
+  if (choice === 'downgrade') {
+    active.results.push({
+      stepIndex: step.index,
+      label: step.label,
+      hardwareName: step.hardwareName,
+      targetSafety: chosen.successChance,
+      roll: rollRes.value,
+      outcome: passed ? 'downgraded' : 'catastrophe',
+      note: passed
+        ? 'Mission downgraded mid-flight. Partial telemetry salvaged.'
+        : 'Downgrade burn failed catastrophically.',
+    });
+    finalizeMission(next, passed ? 'partial' : 'catastrophe');
+    return next;
+  }
+
+  // Emergency abort
+  active.results.push({
+    stepIndex: step.index,
+    label: step.label,
+    hardwareName: step.hardwareName,
+    targetSafety: chosen.successChance,
+    roll: rollRes.value,
+    outcome: passed ? 'aborted' : 'catastrophe',
+    note: passed ? 'Emergency abort nominal — crew recovered safely.' : 'Abort sequence failed.',
+  });
+  finalizeMission(next, passed ? 'aborted' : 'catastrophe');
+  return next;
+}
+
+export function clearActiveMission(state: GameState): GameState {
+  if (!state.activeMission) return state;
+  const next = cloneState(state);
+  next.activeMission = null;
+  return next;
+}
+
+export function advanceSeason(state: GameState): GameState {
+  let next = cloneState(state);
+
+  // Simple AI opponent progress on non-player agency
+  const aiAgencyId: AgencyId = next.settings.playerAgency === 'usa' ? 'ussr' : 'usa';
+  const aiAgency = next.agencies[aiAgencyId];
+  const aiProbe = aiAgency.hardware.find((h) => h.id === 'probe_orbital');
+  const aiRocket = aiAgency.hardware.find((h) => h.id === 'rocket_1stage');
+  if (aiProbe && aiProbe.safety < aiProbe.maxRD && aiAgency.budget >= aiProbe.rdCost * 2) {
+    const res = investRD(next, aiAgencyId, aiProbe.id, 2);
+    next = res.state;
+  }
+  if (aiRocket && aiRocket.safety < aiRocket.maxRD && next.agencies[aiAgencyId].budget >= aiRocket.rdCost * 2) {
+    const res = investRD(next, aiAgencyId, aiRocket.id, 2);
+    next = res.state;
+  }
+
+  // Advance calendar
+  if (next.season === 'spring') {
+    next.season = 'fall';
+  } else {
+    next.season = 'spring';
+    next.year += 1;
+  }
+  next.turnNumber += 1;
+
+  // Per-agency seasonal updates (training, R&D reset, annual budget in Spring)
+  for (const id of ['usa', 'ussr'] as AgencyId[]) {
+    const ag = next.agencies[id];
+    const doc = DOCTRINES[ag.doctrine];
+
+    for (const hw of ag.hardware) {
+      hw.rdTeamsThisSeason = 0;
+    }
+
+    for (const astro of ag.astronauts) {
+      if (astro.status === 'training') {
+        astro.trainingSeasonsLeft -= 1;
+        if (astro.trainingSeasonsLeft <= 0) {
+          astro.status = 'active';
+          if (astro.trainingFocus) {
+            astro.skills[astro.trainingFocus] = Math.min(4, astro.skills[astro.trainingFocus] + 1);
+            astro.trainingFocus = null;
+          }
+        }
+      }
+    }
+
+    if (next.season === 'spring') {
+      const baseGrant = 42;
+      const prestigeBonus = Math.round(Math.max(0, ag.prestige) * 0.65 * doc.prestigeBudgetMultiplier);
+      ag.budget = Math.min(180, ag.budget + baseGrant + prestigeBonus);
+    }
+    ag.prestigeHistory.push(ag.prestige);
+  }
+
+  // Pull a seasonal news event from normalized events.json
+  if (EVENTS.length > 0) {
+    const evRoll = nextInt(next.rngState, 0, EVENTS.length - 1);
+    next.rngState = evRoll.nextState;
+    const ev = EVENTS[evRoll.value];
+    if (ev && ev.text) {
+      next.news.unshift({
+        id: `news-${next.year}-${next.season}`,
+        year: next.year,
+        season: next.season,
+        headline: `${next.season.toUpperCase()} ${next.year} BRIEFING`,
+        body: ev.text,
+        tone: 'neutral',
+      });
+    }
+  }
+
+  // Check end-of-era cap
+  const maxYear = next.settings.eraScope === 'mars_1985' ? 1985 : 1977;
+  if (!next.winner && next.year > maxYear) {
+    const usaP = next.agencies.usa.prestige;
+    const ussrP = next.agencies.ussr.prestige;
+    next.winner = usaP >= ussrP ? 'usa' : 'ussr';
+    next.endReason = `Era concluded in ${maxYear}. ${next.agencies[next.winner].name} wins on Prestige (${Math.max(usaP, ussrP)} to ${Math.min(usaP, ussrP)}).`;
+  }
+
+  return next;
+}

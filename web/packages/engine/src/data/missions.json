@@ -1,0 +1,1113 @@
+[
+  {
+    "id": 1,
+    "name": "ORBITAL SATELLITE",
+    "abbr": "ORBITAL SATELLITE",
+    "code": "ABC!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      0
+    ]
+  },
+  {
+    "id": 2,
+    "name": "MANNED SUBORBITAL",
+    "abbr": "SUBORBITAL",
+    "code": "ADE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27
+    ]
+  },
+  {
+    "id": 3,
+    "name": "UNMANNED SUBORBITAL",
+    "abbr": "U. SUBORBITAL",
+    "code": "ADE!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 1,
+    "prestigeCategories": []
+  },
+  {
+    "id": 4,
+    "name": "MANNED EARTH ORBITAL",
+    "abbr": "EARTH ORBITAL",
+    "code": "ABFGDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 5,
+    "name": "UNMANNED EARTH ORBITAL",
+    "abbr": "U. EARTH ORBITAL",
+    "code": "ABF!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 1,
+    "prestigeCategories": []
+  },
+  {
+    "id": 6,
+    "name": "MANNED ORBITAL EVA",
+    "abbr": "ORBITAL-E",
+    "code": "ABFHGDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 0,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 7,
+    "name": "LUNAR FLYBY",
+    "abbr": "LUNAR FLYBY",
+    "code": "ABJeW!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      1
+    ]
+  },
+  {
+    "id": 8,
+    "name": "LUNAR PROBE LANDING",
+    "abbr": "LUNAR PROBE LANDING",
+    "code": "ABJeRUS!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      7
+    ]
+  },
+  {
+    "id": 9,
+    "name": "VENUS FLYBY",
+    "abbr": "VENUS FLYBY",
+    "code": "ABZVW!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      3
+    ]
+  },
+  {
+    "id": 10,
+    "name": "MARS FLYBY",
+    "abbr": "MARS FLYBY",
+    "code": "ABZ~1eVW!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      4
+    ]
+  },
+  {
+    "id": 11,
+    "name": "MERCURY FLYBY",
+    "abbr": "MERCURY FLYBY",
+    "code": "ABZVW!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      2
+    ]
+  },
+  {
+    "id": 12,
+    "name": "JUPITER FLYBY",
+    "abbr": "JUPITER FLYBY",
+    "code": "ABZ~6eVW!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      5
+    ]
+  },
+  {
+    "id": 13,
+    "name": "SATURN FLYBY",
+    "abbr": "SATURN FLYBY",
+    "code": "ABZ~6eVW!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      6
+    ]
+  },
+  {
+    "id": 14,
+    "name": "MANNED ORBITAL DOCKING",
+    "abbr": "ORBITAL-D",
+    "code": "ABFCIGDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 15,
+    "name": "UNMANNED ORBITAL DOCKING",
+    "abbr": "U. ORBITAL-D",
+    "code": "ABFCIGDE!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 1,
+    "prestigeCategories": []
+  },
+  {
+    "id": 16,
+    "name": "JT MANNED ORBITAL DOCKING",
+    "abbr": "JT ORBITAL-D",
+    "code": "+1ABC+2ABF+1I+2GDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 17,
+    "name": "MANNED ORBITAL DOCKING (ORBIT)",
+    "abbr": "ORBITAL-O",
+    "code": "ABFCIGDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 18,
+    "name": "JT UNMANNED ORBITAL DOCKING",
+    "abbr": "JT U. ORBITAL-D",
+    "code": "+1ABC+2ABF+1I!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 5,
+    "prestigeCategories": []
+  },
+  {
+    "id": 19,
+    "name": "JT MANNED ORBITALS DOCKING",
+    "abbr": "JT ORBITALS-D",
+    "code": "+1ABF+2ABF+1I+1GDE+2GDE!+1GDE+2ABFd+2GDE+1GDEd|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 20,
+    "name": "MANNED ORBITAL DOCKING EVA",
+    "abbr": "ORBITAL-DE",
+    "code": "ABFHCIGDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 21,
+    "name": "JT MANNED ORBITAL DOCKING EVA",
+    "abbr": "JT ORBITAL-DE",
+    "code": "+1ABC+2ABFH+1I+2GDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 22,
+    "name": "JT MANNED ORBITALS DOCKING EVA",
+    "abbr": "JT ORBITALS-DE",
+    "code": "+1ABF+2ABFHI+1GDE+2GDE!+1GDE+2ABFHd+2GDE+1GDEd|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 23,
+    "name": "JT MANNED ORBITALS DOCKING JT EVA",
+    "abbr": "JT ORBITALS-D2E",
+    "code": "+1ABF+2ABF+1H+2HI+1GDE+2GDE!+1GDE+2ABFHd+2GDE+1HGDEd+2GDEd|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 24,
+    "name": "MANNED ORBITAL DOCKING (ORBIT) EVA",
+    "abbr": "ORBITAL-OE",
+    "code": "ABFHCIGDE!|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 25,
+    "name": "MANNED ORBITAL DURATION",
+    "abbr": "ORBITAL-X",
+    "code": "ABF@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 26,
+    "name": "MANNED ORBITAL EVA DURATION",
+    "abbr": "ORBITAL-EX",
+    "code": "ABFH@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 0,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 27,
+    "name": "MANNED ORBITAL DOCKING DURATION",
+    "abbr": "ORBITAL-DX",
+    "code": "ABFCI@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 28,
+    "name": "MANNED ORBITAL DOCKING (ORBIT) DURATION",
+    "abbr": "ORBITAL-OX",
+    "code": "ABFCI@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 29,
+    "name": "MANNED ORBITAL DOCKING (ORBIT) EVA DURATION",
+    "abbr": "ORBITAL-OEX",
+    "code": "ABFHCI@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 30,
+    "name": "JT MANNED ORBITALS DOCKING EVA DURATION",
+    "abbr": "JT ORBITALS-DEX",
+    "code": "+1ABF+2ABF+1HI+1GDE+2@FGDE!+1GDE+2ABFdGDE+1HGDEd|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 31,
+    "name": "JT MANNED ORBITAL DOCKING DURATION",
+    "abbr": "JT ORBITAL-DX",
+    "code": "+1ABC+2ABF+1I+2@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 32,
+    "name": "JT MANNED ORBITING LAB",
+    "abbr": "JT ORBITING LAB",
+    "code": "+1ABF+2ABF+1I%F+1GDE+2GDE!+1GDE+2ABF@Fd+2GDE+1F@FGDEd|",
+    "days": 3,
+    "duration": 1,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 33,
+    "name": "MANNED ORBITAL DOCKING EVA DURATION",
+    "abbr": "ORBITAL-DEX",
+    "code": "ABFHCI@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 34,
+    "name": "JT MANNED ORBITAL DOCKING EVA DURATION",
+    "abbr": "JT ORBITAL-DEX",
+    "code": "+1ABC+2ABFH+1I+2@FGDE!|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 35,
+    "name": "JT MANNED ORBITALS DOCKING EVA DURATION",
+    "abbr": "JT ORBITALS-DEX",
+    "code": "+1ABF+2ABFH+1IGDE+2@FGDE!+1GDE+2ABFHdGDE+1GDEd|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 36,
+    "name": "JT MANNED ORBITING LAB EVA",
+    "abbr": "JT ORBITING LAB-E",
+    "code": "+1ABF+2ABFH+1I%F+1GDE+2GDE!+1GDE+2ABFH@FdGDE+1@FGDEd|",
+    "days": 3,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 37,
+    "name": "JT MANNED ORBITALS DOCKING DURATION",
+    "abbr": "JT ORBITALS-DX",
+    "code": "+1ABF+2ABF+1IGDE+2@FGDE!+1GDE+2ABFI@Fd+2GDE+1GDEd|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 4,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 38,
+    "name": "MANNED EARTH ORBITAL LM TEST",
+    "abbr": "EARTH ORBITAL-L",
+    "code": "ABFICQaIGDE!Hd|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 1,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 39,
+    "name": "JT MANNED EARTH ORBITAL LM TEST",
+    "abbr": "JT EARTH ORBITAL-L",
+    "code": "+1ABC+2ABF+1IQaI+2GDE!+2Hd|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 40,
+    "name": "MANNED EARTH ORBITAL LM TEST EVA DURATION",
+    "abbr": "EARTH ORBITAL-LEX",
+    "code": "ABFHICQaI@FGDE!Hd|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 41,
+    "name": "JT MANNED EARTH ORBITAL LM TEST EVA DURATION",
+    "abbr": "JT EARTH ORBITAL-LEX",
+    "code": "+1ABC+2ABFH+1IQaI+2@FGDE!+2Hd|",
+    "days": 2,
+    "duration": 1,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 0,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18
+    ]
+  },
+  {
+    "id": 42,
+    "name": "UNMANNED LUNAR PASS",
+    "abbr": "U. LUNAR PASS",
+    "code": "ABJOKNgDE!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 1,
+    "prestigeCategories": []
+  },
+  {
+    "id": 43,
+    "name": "MANNED LUNAR PASS",
+    "abbr": "LUNAR PASS",
+    "code": "ABJOKNgDE!|",
+    "days": 3,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18,
+      19
+    ]
+  },
+  {
+    "id": 44,
+    "name": "JT MANNED LUNAR PASS: EOR ",
+    "abbr": "JT LUNAR PASS: EOR",
+    "code": "+1ABC+2ABF+1I+2JOKNg+2DE!|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19
+    ]
+  },
+  {
+    "id": 45,
+    "name": "UNMANNED LUNAR ORBITAL",
+    "abbr": "U. LUNAR ORBITAL",
+    "code": "ABJOLMKNgDE!|",
+    "days": 0,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 1,
+    "prestigeCategories": []
+  },
+  {
+    "id": 46,
+    "name": "MANNED LUNAR ORBITAL",
+    "abbr": "LUNAR ORBITAL",
+    "code": "ABJOLMKNgDE!Ld|",
+    "days": 4,
+    "duration": 0,
+    "docking": 0,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 47,
+    "name": "JT MANNED LUNAR ORBITAL: EOR ",
+    "abbr": "JT LUNAR ORBITAL: EOR",
+    "code": "+1ABC+2ABF+1I+2JOLMKNg+2DE!Ld|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 48,
+    "name": "MANNED LUNAR ORBITAL LM TEST",
+    "abbr": "LUNAR ORBITAL-L",
+    "code": "ABJOILMCQaIKNgDE!OLdHd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 1,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 49,
+    "name": "JT MANNED LUNAR ORBITAL LM TEST: LOR ",
+    "abbr": "JT LUNAR ORB: LOR-L",
+    "code": "+1ABJCL+2ABJOL+1I+2M+1CQaI+2KNgDE!OLd+2Hd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 50,
+    "name": "MANNED LUNAR ORBITAL LM TEST EVA",
+    "abbr": "LUNAR ORBITAL-LE",
+    "code": "ABJOILMHCQaIKNgDE!OLdHd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 51,
+    "name": "JT MANNED LUNAR ORBITAL LM TEST: LOR EVA ",
+    "abbr": "JT LUN ORB: LOR EVA-L",
+    "code": "+1ABJCL+2ABJOLH+1I+2M+1CQaI+2KNgDE!OLd+2Hd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 52,
+    "name": "JT MANNED LUNAR ORBITAL LM TEST: EOR     ",
+    "abbr": "JT LUN ORB: EOR-L   ",
+    "code": "+1ABC+2ABF+1I+2JOL+2M+1QaI+2KNg+2DE!OLd+2Hd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "id": 53,
+    "name": "HISTORICAL MANNED LUNAR LANDING",
+    "abbr": "HISTORICAL L.L.",
+    "code": "ABJOCILRUSQPTMIKNgDE!OLdHd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20,
+      22
+    ]
+  },
+  {
+    "id": 54,
+    "name": "DIRECT ASCENT LUNAR LANDING",
+    "abbr": "DIRECT ASCENT L.L.",
+    "code": "ABJOLRUSQPTMKNgDE!OLd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 0,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 2,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20,
+      22
+    ]
+  },
+  {
+    "id": 55,
+    "name": "JT LUNAR LANDING: EOR ",
+    "abbr": "JT LUNAR LANDING: EOR",
+    "code": "+1ABC+2ABF+1I+2JOL+1RUSQPT+2M+1I+2KNg+2DE!OLd+2Hd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20,
+      22
+    ]
+  },
+  {
+    "id": 56,
+    "name": "JT LUNAR LANDING: LOR ",
+    "abbr": "JT LUNAR LANDING: LOR",
+    "code": "+1ABJCL+2ABJOL+1IRUSQPT+2M+1I+2KNgDE!OLd+2Hd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20,
+      22
+    ]
+  },
+  {
+    "id": 57,
+    "name": "SOYUZ LUNAR LANDING",
+    "abbr": "SOYUZ LUNAR LANDING",
+    "code": "+1ABJCL+2ABJOL+1IRUSQPT+2KNgDE!OLd+2HdMd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 0,
+    "joint": 1,
+    "lunar": 1,
+    "minCrew": 3,
+    "prestigeCategories": [
+      27,
+      18,
+      19,
+      20,
+      22
+    ]
+  },
+  {
+    "id": 58,
+    "name": "RESCUE IN EARTH ORBIT",
+    "abbr": "RES IN EARTH ORBIT",
+    "code": "ABFX+4F+1I+1GDE!+4Hd|",
+    "days": 1,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 0,
+    "minCrew": 0,
+    "prestigeCategories": [
+      27,
+      18,
+      21
+    ]
+  },
+  {
+    "id": 59,
+    "name": "RESCUE IN LUNAR ORBIT",
+    "abbr": "RES IN LUNAR ORBIT",
+    "code": "ABJOLMY+4M+1I+1KNgDE!OLd+4Hd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 0,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 0,
+    "prestigeCategories": [
+      27,
+      18,
+      20,
+      21
+    ]
+  },
+  {
+    "id": 60,
+    "name": "RESCUE HISTORICAL LUNAR LANDING",
+    "abbr": "RES HISTORICAL L.L.",
+    "code": "ABJOICLRUS+2Q+1QPTMIKNgDE!OLdHdIMdHMd|",
+    "days": 4,
+    "duration": 0,
+    "docking": 1,
+    "eva": 1,
+    "lm": 1,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 0,
+    "prestigeCategories": [
+      27,
+      18,
+      20,
+      21,
+      22
+    ]
+  },
+  {
+    "id": 61,
+    "name": "RESCUE DIRECT ASCENT LUNAR LANDING",
+    "abbr": "RES DRCT ASCENT L.L.",
+    "code": "ABJOLRUS+2Q+1QPTMKNgDE!|",
+    "days": 4,
+    "duration": 0,
+    "docking": 0,
+    "eva": 1,
+    "lm": 0,
+    "joint": 0,
+    "lunar": 1,
+    "minCrew": 0,
+    "prestigeCategories": [
+      27,
+      18,
+      20,
+      21,
+      22
+    ]
+  }
+]

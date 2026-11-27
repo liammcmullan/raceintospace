@@ -1,0 +1,215 @@
+/**
+ * Hybrid Web Audio Manager for Race Into Space: Mission Control.
+ * - Plays Liam's custom Intro & Ending MP3 tracks (/assets/audio/music/intro.mp3 & ending.mp3)
+ * - Plays remastered spaceport/launch SFX (/assets/audio/sfx/*.mp3)
+ * - Synthesizes crisp 1960s console UI clicks, Quindar radio beeps, anomaly klaxons,
+ *   and an optional adaptive Space-Age ambient synth drone during planning & launches.
+ */
+
+export type MusicTrack = 'none' | 'intro' | 'ending' | 'ambient';
+
+class AudioManager {
+  private ctx: AudioContext | null = null;
+  private musicEl: HTMLAudioElement | null = null;
+  private currentTrack: MusicTrack = 'none';
+  private muted = false;
+  private musicVolume = 0.55;
+  private sfxVolume = 0.7;
+  private ambientInterval: number | null = null;
+
+  private ensureContext(): AudioContext | null {
+    if (typeof window === 'undefined') return null;
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      void this.ctx.resume();
+    }
+    return this.ctx;
+  }
+
+  public isMuted(): boolean {
+    return this.muted;
+  }
+
+  public getVolumes(): { music: number; sfx: number } {
+    return { music: this.musicVolume, sfx: this.sfxVolume };
+  }
+
+  public setMuted(mute: boolean): void {
+    this.muted = mute;
+    if (this.musicEl) {
+      this.musicEl.muted = mute;
+    }
+  }
+
+  public setMusicVolume(v: number): void {
+    this.musicVolume = Math.max(0, Math.min(1, v));
+    if (this.musicEl) {
+      this.musicEl.volume = this.musicVolume;
+    }
+  }
+
+  public setSfxVolume(v: number): void {
+    this.sfxVolume = Math.max(0, Math.min(1, v));
+  }
+
+  public playMusic(track: MusicTrack): void {
+    if (this.currentTrack === track) return;
+    this.stopMusic();
+    this.currentTrack = track;
+
+    if (track === 'none') return;
+
+    if (track === 'intro' || track === 'ending') {
+      const src = track === 'intro' ? '/assets/audio/music/intro.mp3' : '/assets/audio/music/ending.mp3';
+      const audio = new Audio(src);
+      audio.loop = true;
+      audio.volume = this.musicVolume;
+      audio.muted = this.muted;
+      this.musicEl = audio;
+      void audio.play().catch(() => {
+        // Browser autoplay blocked until first user click — will retry on unlock()
+      });
+      return;
+    }
+
+    if (track === 'ambient') {
+      this.startProceduralAmbient();
+    }
+  }
+
+  public unlock(): void {
+    this.ensureContext();
+    if (this.musicEl && this.musicEl.paused && !this.muted) {
+      void this.musicEl.play().catch(() => {});
+    }
+  }
+
+  public stopMusic(): void {
+    if (this.musicEl) {
+      this.musicEl.pause();
+      this.musicEl.src = '';
+      this.musicEl = null;
+    }
+    if (this.ambientInterval !== null) {
+      window.clearInterval(this.ambientInterval);
+      this.ambientInterval = null;
+    }
+    this.currentTrack = 'none';
+  }
+
+  private startProceduralAmbient(): void {
+    const playPadChord = () => {
+      if (this.muted || this.musicVolume <= 0.01) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const chords = [
+        [130.81, 196.0, 246.94, 293.66], // Cmaj9
+        [110.0, 164.81, 220.0, 261.63],  // Am7
+        [146.83, 220.0, 261.63, 329.63], // Dm9
+        [98.0, 146.83, 196.0, 246.94],   // G6
+      ];
+      const chord = chords[Math.floor(Math.random() * chords.length)];
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(520, now);
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.04 * this.musicVolume, now + 1.8);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 6.5);
+
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      for (const freq of chord) {
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(filter);
+        osc.start(now);
+        osc.stop(now + 6.6);
+      }
+    };
+
+    playPadChord();
+    this.ambientInterval = window.setInterval(playPadChord, 6400);
+  }
+
+  public playClick(): void {
+    if (this.muted || this.sfxVolume <= 0.01) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(920, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.035);
+    gain.gain.setValueAtTime(0.06 * this.sfxVolume, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  /** Iconic Apollo 2525 Hz Quindar radio tone */
+  public playQuindar(): void {
+    if (this.muted || this.sfxVolume <= 0.01) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(2525, now);
+    gain.gain.setValueAtTime(0.07 * this.sfxVolume, now);
+    gain.gain.setValueAtTime(0.0001, now + 0.18);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.2);
+  }
+
+  public playAlarm(): void {
+    if (this.muted || this.sfxVolume <= 0.01) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    for (let i = 0; i < 2; i++) {
+      const start = now + i * 0.22;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(660, start);
+      osc.frequency.linearRampToValueAtTime(440, start + 0.16);
+      gain.gain.setValueAtTime(0.09 * this.sfxVolume, start);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.19);
+    }
+  }
+
+  public playSfxFile(name: 'vthrust' | 'vcrash' | 'radar_us' | 'radar_sv' | 'crawler'): void {
+    if (this.muted || this.sfxVolume <= 0.01) return;
+    const fileMap: Record<typeof name, string> = {
+      vthrust: 'vthrust.mp3',
+      vcrash: 'vcrash.mp3',
+      radar_us: 'radarus.mp3',
+      radar_sv: 'radarsv.mp3',
+      crawler: 'crawler.mp3',
+    };
+    const audio = new Audio(`/assets/audio/sfx/${fileMap[name]}`);
+    audio.volume = this.sfxVolume;
+    void audio.play().catch(() => {});
+  }
+}
+
+export const audioManager = new AudioManager();

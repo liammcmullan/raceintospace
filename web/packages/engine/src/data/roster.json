@@ -1,0 +1,2295 @@
+{
+  "usa": [
+    {
+      "group": 1,
+      "entries": [
+        {
+          "id": "usa-g1-0",
+          "name": "GRISSOM",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-1",
+          "name": "SHEPARD",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g1-2",
+          "name": "GLENN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-3",
+          "name": "CARPENTER",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g1-4",
+          "name": "SCHIRRA",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-5",
+          "name": "COOPER",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g1-6",
+          "name": "SLAYTON",
+          "sex": 0,
+          "capsule": 4,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-7",
+          "name": "KINCHELOE",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g1-8",
+          "name": "WALKER",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 0,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-9",
+          "name": "WOOD",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-10",
+          "name": "ROGERS",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g1-11",
+          "name": "HART",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 3,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g1-12",
+          "name": "CAGLE",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g1-13",
+          "name": "COBB",
+          "sex": 1,
+          "capsule": 3,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "entries": [
+        {
+          "id": "usa-g2-0",
+          "name": "YOUNG",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 4,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g2-1",
+          "name": "MCDIVITT",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g2-2",
+          "name": "E.WHITE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 4,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g2-3",
+          "name": "CONRAD",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-4",
+          "name": "STAFFORD",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 3,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g2-5",
+          "name": "BORMAN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g2-6",
+          "name": "LOVELL",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 4
+        },
+        {
+          "id": "usa-g2-7",
+          "name": "ARMSTRONG",
+          "sex": 0,
+          "capsule": 4,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g2-8",
+          "name": "SEE",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-9",
+          "name": "KNIGHT",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g2-10",
+          "name": "CREWS",
+          "sex": 0,
+          "capsule": 4,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g2-11",
+          "name": "GIVENS",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g2-12",
+          "name": "A.WHITE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-13",
+          "name": "R.WHITE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-14",
+          "name": "CROSSFIELD",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-15",
+          "name": "LOUSMA",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-16",
+          "name": "RUSHWORTH",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-17",
+          "name": "PETERSEN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g2-18",
+          "name": "J.DIETRICH",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g2-19",
+          "name": "M.DIETRICH",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g2-20",
+          "name": "HIXSON",
+          "sex": 1,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 2
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "entries": [
+        {
+          "id": "usa-g3-0",
+          "name": "GRAVELINE",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-1",
+          "name": "CERNAN",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-2",
+          "name": "BASSETT",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-3",
+          "name": "DWIGHT",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-4",
+          "name": "COLLINS",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-5",
+          "name": "CHAFFEE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-6",
+          "name": "GORDON",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-7",
+          "name": "ALDRIN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 3,
+          "eva": 2,
+          "docking": 4,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-8",
+          "name": "EISELE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-9",
+          "name": "CUNNINGHAM",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-10",
+          "name": "ANDERS",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-11",
+          "name": "SCHWEICKART",
+          "capsule": 1,
+          "lunar": 3,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 0
+        },
+        {
+          "id": "usa-g3-12",
+          "name": "WILLIAMS",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-13",
+          "name": "MCCANDLESS",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-14",
+          "name": "SWIGERT",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-15",
+          "name": "HAISE",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-16",
+          "name": "ROOSA",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-17",
+          "name": "MITCHELL",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-18",
+          "name": "WORDEN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-19",
+          "name": "IRWIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-20",
+          "name": "STEADMAN",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g3-21",
+          "name": "LEVERTON",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g3-22",
+          "name": "HURRLE",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "entries": [
+        {
+          "id": "usa-g4-0",
+          "name": "BRAND",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-1",
+          "name": "BEAN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g4-2",
+          "name": "BULL",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g4-3",
+          "name": "CARR",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 4
+        },
+        {
+          "id": "usa-g4-4",
+          "name": "DUKE",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-5",
+          "name": "ENGLE",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g4-6",
+          "name": "EVANS",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-7",
+          "name": "FREEMAN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-8",
+          "name": "SCOTT",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-9",
+          "name": "KERWIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g4-10",
+          "name": "GIBSON",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-11",
+          "name": "GARRIOTT",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g4-12",
+          "name": "MATTINGLY",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-13",
+          "name": "ENGLAND",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g4-14",
+          "name": "POGUE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g4-15",
+          "name": "SCHMITT",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-16",
+          "name": "WEITZ",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-17",
+          "name": "MICHEL",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 0,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g4-18",
+          "name": "LIND",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 1,
+          "eva": 4,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-19",
+          "name": "LLEWELLYN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-20",
+          "name": "CRIPPEN",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g4-21",
+          "name": "FULLERTON",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-22",
+          "name": "HARTSFIELD",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 0,
+          "eva": 0,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-23",
+          "name": "OVERMYER",
+          "sex": 0,
+          "capsule": 4,
+          "lunar": 3,
+          "eva": 0,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g4-24",
+          "name": "PETERSON",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 0
+        },
+        {
+          "id": "usa-g4-25",
+          "name": "TRULY",
+          "sex": 0,
+          "capsule": 4,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-26",
+          "name": "MCKAY",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-27",
+          "name": "HENIZE",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-28",
+          "name": "STUMBOUGH",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-29",
+          "name": "GORELICK",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g4-30",
+          "name": "SLOAN",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "entries": [
+        {
+          "id": "usa-g5-0",
+          "name": "ADAMS",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-1",
+          "name": "FINLEY",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "usa-g5-2",
+          "name": "ABRAHAMSON",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-3",
+          "name": "LAWYER",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-4",
+          "name": "LAWRENCE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 0,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g5-5",
+          "name": "MACLEAY",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-6",
+          "name": "ALLEN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-7",
+          "name": "NEUBECK",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-8",
+          "name": "BOBKO",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-9",
+          "name": "HERRES",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 3,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-10",
+          "name": "TAYLOR",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-11",
+          "name": "HOLMQUEST",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-12",
+          "name": "O'LEARY",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-13",
+          "name": "LENOIR",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-14",
+          "name": "THORNTON",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-15",
+          "name": "MUSGRAVE",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "usa-g5-16",
+          "name": "PARKER",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 3,
+          "eva": 0,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "usa-g5-17",
+          "name": "DANA",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-18",
+          "name": "THOMPSON",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "usa-g5-19",
+          "name": "CHAPMAN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "usa-g5-20",
+          "name": "FUNK",
+          "sex": 1,
+          "capsule": 3,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 0,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g5-21",
+          "name": "LUCID",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "usa-g5-22",
+          "name": "SEDDON",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 1
+        }
+      ]
+    }
+  ],
+  "ussr": [
+    {
+      "group": 1,
+      "entries": [
+        {
+          "id": "ussr-g1-0",
+          "name": "NELYUBOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g1-1",
+          "name": "GAGARIN",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g1-2",
+          "name": "TITOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g1-3",
+          "name": "NIKOLAYEV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g1-4",
+          "name": "P.POPOVICH",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g1-5",
+          "name": "BYKOVSKY",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g1-6",
+          "name": "KOMAROV",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g1-7",
+          "name": "BONDARENKO",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g1-8",
+          "name": "FILATYEV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g1-9",
+          "name": "RAFIKOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g1-10",
+          "name": "ANIKEYEV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g1-11",
+          "name": "PONOMARYOVA",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g1-12",
+          "name": "KVASOVA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g1-13",
+          "name": "KUZNETSOVA",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "entries": [
+        {
+          "id": "ussr-g2-0",
+          "name": "YEGOROV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 3,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g2-1",
+          "name": "FEOKTISTOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 4,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g2-2",
+          "name": "BELYAYEV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g2-3",
+          "name": "LEONOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 4,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-4",
+          "name": "BEREGOVOY",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g2-5",
+          "name": "SHATALOV",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 4,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-6",
+          "name": "VOLYNOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g2-7",
+          "name": "YELISEYEV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 3,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-8",
+          "name": "KHRUNOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g2-9",
+          "name": "SARAFANOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-10",
+          "name": "GUBAREV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-11",
+          "name": "AKSYONOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-12",
+          "name": "GLAZKOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g2-13",
+          "name": "RYUMIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 4
+        },
+        {
+          "id": "ussr-g2-14",
+          "name": "DZHANIBEKOV",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g2-15",
+          "name": "LYAKHOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 4
+        },
+        {
+          "id": "ussr-g2-16",
+          "name": "POPOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g2-17",
+          "name": "KIZIM",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 4,
+          "docking": 2,
+          "endurance": 4
+        },
+        {
+          "id": "ussr-g2-18",
+          "name": "TERESHKOVA",
+          "sex": 1,
+          "capsule": 0,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g2-19",
+          "name": "SOLOVYOVA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g2-20",
+          "name": "SOKOLOVA",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "entries": [
+        {
+          "id": "ussr-g3-0",
+          "name": "SHONIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g3-1",
+          "name": "KUBASOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g3-2",
+          "name": "VOLKOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-3",
+          "name": "FILIPCHENKO",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-4",
+          "name": "GORBATKO",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-5",
+          "name": "SEVASTYANOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g3-6",
+          "name": "RUKAVISHNIKOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-7",
+          "name": "DOBROVOLSKY",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g3-8",
+          "name": "PATSAYEV",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g3-9",
+          "name": "LAZAREV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-10",
+          "name": "MAKAROV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-11",
+          "name": "KLIMUK",
+          "sex": 0,
+          "capsule": 4,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-12",
+          "name": "KOZELSKIY",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g3-13",
+          "name": "ARTYUKHIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 3,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-14",
+          "name": "GRECHKO",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-15",
+          "name": "ZHOLOBOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g3-16",
+          "name": "KOVALYANOK",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 0,
+          "endurance": 4
+        },
+        {
+          "id": "ussr-g3-17",
+          "name": "IVANCHENKOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g3-18",
+          "name": "MALYSHEV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g3-19",
+          "name": "ALEXANDROV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g3-20",
+          "name": "YORKINA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-21",
+          "name": "BORZENKOVA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g3-22",
+          "name": "YEFREMOVA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 1
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "entries": [
+        {
+          "id": "ussr-g4-0",
+          "name": "ANDREYEV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g4-1",
+          "name": "ANOKHIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g4-2",
+          "name": "BUGROV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g4-3",
+          "name": "ILLARIANOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g4-4",
+          "name": "SOLOVYOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-5",
+          "name": "LYEBEDEV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-6",
+          "name": "SEREBROV",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g4-7",
+          "name": "BEREZOVOY",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-8",
+          "name": "GURRAGCHAA",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g4-9",
+          "name": "SAVINYKH",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-10",
+          "name": "STREKALOV",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g4-11",
+          "name": "VIKTORENKO",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-12",
+          "name": "ATKOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g4-13",
+          "name": "VOLK",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-14",
+          "name": "IVANOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-15",
+          "name": "REMEK",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g4-16",
+          "name": "VASYUTIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-17",
+          "name": "LAVEYKIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-18",
+          "name": "JAEHN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-19",
+          "name": "TUAN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g4-20",
+          "name": "VOLOSHIN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 3,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-21",
+          "name": "KOLESNIKOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 0,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g4-22",
+          "name": "BELOUSOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-23",
+          "name": "VORONOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-24",
+          "name": "YAZDOVSKY",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g4-25",
+          "name": "KUKLIN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g4-26",
+          "name": "MATINCHENKO",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 0,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-27",
+          "name": "ZAIKIN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 1,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g4-28",
+          "name": "M.POPOVICH",
+          "sex": 1,
+          "capsule": 4,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g4-29",
+          "name": "MOROZYCHEVA",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 3,
+          "docking": 0,
+          "endurance": 4
+        },
+        {
+          "id": "ussr-g4-30",
+          "name": "PRONINA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 2
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "entries": [
+        {
+          "id": "ussr-g5-0",
+          "name": "VARLAMOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g5-1",
+          "name": "KARTASHOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g5-2",
+          "name": "FASTOVYETS",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g5-3",
+          "name": "SHCHUKIN",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 3,
+          "eva": 3,
+          "docking": 4,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-4",
+          "name": "BORODAI",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g5-5",
+          "name": "BACHURIN",
+          "sex": 0,
+          "capsule": 3,
+          "lunar": 3,
+          "eva": 3,
+          "docking": 2,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g5-6",
+          "name": "STANKAVICHYUS",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 4,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g5-7",
+          "name": "KONONENKO",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-8",
+          "name": "GULYAYEV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g5-9",
+          "name": "ZUDOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g5-10",
+          "name": "ROZHDESTVENSKY",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g5-11",
+          "name": "DYOMIN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-12",
+          "name": "LISUN",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-13",
+          "name": "PREOBRAZHENSKY",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 2,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g5-14",
+          "name": "SHCHEGLOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 1,
+          "eva": 3,
+          "docking": 1,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g5-15",
+          "name": "KHLUDEYEV",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 1,
+          "eva": 2,
+          "docking": 3,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-16",
+          "name": "FYODOROV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 0,
+          "docking": 2,
+          "endurance": 3
+        },
+        {
+          "id": "ussr-g5-17",
+          "name": "ROMANOV",
+          "sex": 0,
+          "capsule": 2,
+          "lunar": 0,
+          "eva": 0,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-18",
+          "name": "STYEPANOV",
+          "sex": 0,
+          "capsule": 1,
+          "lunar": 0,
+          "eva": 2,
+          "docking": 2,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-19",
+          "name": "PETRUSHENKO",
+          "sex": 0,
+          "capsule": 0,
+          "lunar": 1,
+          "eva": 0,
+          "docking": 3,
+          "endurance": 2
+        },
+        {
+          "id": "ussr-g5-20",
+          "name": "SAVITSKAYA",
+          "sex": 1,
+          "capsule": 3,
+          "lunar": 2,
+          "eva": 4,
+          "docking": 2,
+          "endurance": 0
+        },
+        {
+          "id": "ussr-g5-21",
+          "name": "IVANOVA",
+          "sex": 1,
+          "capsule": 2,
+          "lunar": 2,
+          "eva": 2,
+          "docking": 1,
+          "endurance": 1
+        },
+        {
+          "id": "ussr-g5-22",
+          "name": "DOBROKVASHINA",
+          "sex": 1,
+          "capsule": 1,
+          "lunar": 1,
+          "eva": 1,
+          "docking": 2,
+          "endurance": 2
+        }
+      ]
+    }
+  ]
+}

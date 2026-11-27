@@ -1,0 +1,129 @@
+
+This is the complete roster of Astronaut & Cosmonaut skills.  Female 'nauts
+are marked with (F).  Where names are separated by a slash, the first is 
+from the Historical Recruitment Mod and RIS after v.1.1, and the second 
+is from the original BARIS roster.
+
+CA--Capsule    LM--Lunar Module    EV--EVA    DO--Docking    EN--Endurance
+
+
+ASTRONAUTS				COSMONAUTS
+
+GROUP I	           CA LM EV DO EN	GROUP I	                  CA LM EV DO EN
+Grissom	            3  1  1  1  1	Nelyubov/Gulyayev          2  0  1  2  2
+Shepard	            1  1  1  1  2	Gagarin                    3  1  1  1  1
+Glenn               1  1  1  0  1	Titov                      2  1  1  1  1
+Carpenter           1  0  1  0  2	Nikolayev                  2  1  1  1  3
+Schirra             2  1  1  1  1	Popovich                   2  1  1  2  3
+Cooper              2  1  1  1  3	Bykovsky                   2  2  2  2  3
+Slayton	            4  1  1  0  1	Komarov/Komorov            3  1  1  1  1
+Kincheloe/Cox       3  1  0  2  2	Bondarenko                 1  0  2  1  3
+Walker              3  0  0  1  1	Filatyev/Denim             1  0  0  1  1
+Wood                2  1  1  0  1	Rafikov/Zudov              1  1  2  0  2
+Rogers              1  1  0  2  2	Anikeyev/Rozhdestvensky    1  0  1  1  1
+Hurrle/Allison (F)  2  1  0  1  2	Ponomaryova/Ponomarera (F) 2  2  1  1  2
+Cagle (F)           2  2  1  2  3	Kvasova/Beligrovo (F)      1  0  1  0  2
+Cobb (F)            3  0  1  1  2	Kuznetsova/Kuzinetsova (F) 2  0  1  1  2
+
+GROUP II           CA LM EV DO EN	GROUP II      		  CA LM EV DO EN
+Young               2  4  1  3  1	Yegorov/Yegrov             1  3  1  1  1
+McDivitt            1  2  1  0  2	Feoktistov/Feokistov       1  4  1  1  1
+E.White/White       1  1  4  1  2	Belyayev                   2  1  2  1  1
+Conrad              2  1  1  3  3	Leonov                     2  2  4  2  2
+Stafford            1  3  1  3  1	Beregovoy/Beregovi         2  1  1  2  0
+Borman              2  1  1  1  1	Shatalov                   3  1  1  4  2
+Lovell              2  2  1  2  4	Volynov                    2  1  1  3  1
+Armstrong           4  2  1  2  1	Yeliseyev                  1  3  3  1  2
+See                 2  2  2  2  3	Khrunov                    1  1  3  1  1
+Knight              2  1  1  1  1	Sarafanov                  1  0  1  1  2
+Crews               4  1  0  2  2	Gubaryev/Guberev           2  1  2  1  2
+Givens              2  0  1  2  2	Aksyonov                   2  0  2  1  2
+A.White/Kelly       1  2  2  1  3	Glazkov/Giazkov            2  1  1  2  2
+R.White/Joyce       1  2  2  1  3	Ryumin                     1  1  1  1  4
+Crossfield/Matthews 1  2  2  1  3	Dzhanibekov                3  1  1  3  3
+Lousma              1  2  2  1  3	Lyakhov                    2  0  1  1  4
+Rushworth/Verrne    1  2  2  1  3	Popov                      2  1  2  2  3
+Petersen/Peters     1  2  2  1  3	Kizim                      2  0  4  2  4
+J.Dietrich (F)      2  2  1  0  2	Tereshkova (F)             0  1  1  0  1
+M.Dietrich (F)      2  1  2  1  2	Solovyova/Volkinski (F)    1  1  1  1  3
+Hart (F)            1  2  1  2  1	Sokolova/Renkomorov (F)    2  0  1  1  2
+
+GROUP III          CA LM EV DO EN	GROUP III                 CA LM EV DO EN
+Graveline           0  1  2  2  2	Shonin                     1  1  1  3  1
+Cernan              3  2  3  2  2	Kubasov                    1  2  2  1  1
+Bassett/Basset      2  1  2  3  2	Volkov                     1  1  1  3  2
+Dwight/Scott        2  0  1  1  2	Filipchenko                1  2  2  1  2
+Collins             1  2  3  2  1	Gorbatko                   1  1  1  2  2
+Chaffee             1  2  2  2  2	Sevastyanov                1  2  2  1  3
+Gordon              1  1  3  2  1	Rukavishnikov/Rukaishnikov 1  2  2  1  2
+Aldrin              2  3  2  4  1	Dobrovolsky                0  1  1  2  1
+Eisele              1  1  1  0  2	Patsayev                   0  2  1  1  1
+Cunningham          1  1  1  0  2	Lazarev                    1  1  1  1  2
+Anders              1  1  1  1  1	Makarov                    1  1  3  2  2
+Schweickart         1  3  2  2  0	Klimuk                     4  1  2  2  2
+Williams            1  1  2  2  1	Kozelskiy/Lebedev          1  1  2  1  1
+McCandless/Covert   1  2  0  1  2	Artyukhin/Artyukin         1  3  2  1  2
+Swigert             1  1  1  1  1	Grechko                    2  2  1  3  2
+Haise               3  1  2  1  1	Zholobov                   1  1  1  1  3
+Roosa               1  1  1  1  1	Kovalyonok                 2  0  2  0  4
+Mitchell            1  2  2  1  1	Ivanchenkov                2  1  1  2  3
+Worden              1  1  1  1  1	Malyshev                   1  1  1  2  1
+Irwin               1  1  2  1  1	Alexandrov                 2  0  1  1  3
+Stumbough/Beeson(F) 1  2  1  1  2	Yorkina/Ivanova (F)        1  1  1  1  2
+Gorelick/Moore (F)  2  1  1  0  2	Savitskaya (F)             1  1  3  1  2
+Funk/Roland (F)     3  0  2  0  3	Yefremova/Pilmov (F)       1  2  1  0  1
+
+GROUP IV           CA LM EV DO EN	GROUP IV       		      CA LM EV DO EN
+Brand               2  1  1  2  2	Andreyev                   1  0  1  0  3
+Bean                2  2  2  1  1	Anokhin/Anokhni            1  2  0  2  0
+Bull                1  1  1  3  1	Bugrov/Giazkov             1  1  0  2  1
+Carr                1  0  2  2  4	Illarionov                 2  1  1  2  1
+Duke                2  2  1  1  2	Solovyov/Solovyev          2  0  1  2  2
+Engle               3  2  1  2  1	Lyebedev/Lebedev           2  2  2  2  2
+Evans               2  0  1  1  2	Serebrov                   3  1  2  3  1
+Freeman             2  1  1  1  2	Berezovoy/Berezovoi        2  2  3  2  2
+Scott/Ellis         3  1  1  1  2	Gurragchaa/Gurragacha      2  1  1  2  3
+Kerwin              1  0  3  2  3	Savinykh                   2  1  2  1  2
+Gibson              1  0  3  1  2	Strekalov/Steekalov        3  2  1  2  1
+Garriott/Garriot    1  0  2  2  3	Viktorenko                 1  1  3  1  2
+Mattingly           1  1  1  2  2	Atkov                      2  2  2  1  3
+England             1  1  1  2  1	Volk                       1  1  2  3  2
+Pogue               1  1  0  1  3	Ivanov                     2  2  2  2  2
+Schmitt             0  2  0  2  2	Remek/Remekou              1  1  3  2  3
+Weitz               2  2  1  1  2	Vasyutin                   1  2  1  3  2
+Michel              1  2  0  0  3	Laveykin/Leveikin          1  1  2  1  2
+Lind                0  1  4  1  2	Jaehn                      2  1  1  1  2
+Llewellyn/James     1  0  3  1  2	Tuan                       1  0  1  0  3
+Crippen             3  2  1  3  1	Voloshin/Voloshiw          2  3  1  1  2
+Fullerton           2  1  2  1  2	Kolesnikov/Kolessniicov    1  1  1  0  1
+Hartsfield          3  0  0  0  2	Belousov                   2  0  1  1  2
+Overmyer/Overmeyer  4  3  0  0  1	Voronov                    1  1  2  2  2
+Peterson            3  2  1  0  0	Yazdovsky                  1  1  1  1  1
+Truly               4  1  1  2  2	Zykov/Kuklin               2  1  0  2  3
+McKay               3  2  1  1  2	Matinchenko                0  0  3  1  2
+Henize/Gentry       2  2  0  0  2	Zaikin                     2  1  1  1  2
+
+GROUP V            CA LM EV DO EN	GROUP V        	          CA LM EV DO EN
+Adams               2  2  1  1  1	Varlamov/Varlarmov         1  1  1  2  2
+Finley              2  1  3  1  0	Kartashov                  1  0  2  1  0
+Abrahamson          3  1  1  0  2	Fastovyets/Fastovets       3  2  1  2  2
+Lawyer              1  2  0  2  2	Shchukin                   2  3  3  4  1
+Lawrence            1  1  2  0  3	Borodai/Boroday            3  2  0  1  3
+MacLeay             2  0  2  1  2	Bachurin                   3  3  3  2  2
+Allen/Henderson     2  1  2  0  1	Stankavichyus              2  4  0  1  3
+Neubeck             2  1  1  1  2	Kononenko                  2  1  2  3  1
+Bobko               1  2  0  2  1	Gulyayev/Nelyubv           1  0  2  1  0
+Herres              2  3  0  1  2	Zudov/Rafikov              1  0  3  1  0
+Taylor              3  1  2  1  2	Rozhdestvensky/Anikeyev    2  0  1  2  0
+Holmquest/Anderson  2  2  1  1  2	Dyomin/Filateev            1  0  0  1  1
+O'Leary/Rogue       1  2  0  3  1	Lisun/Butenko              1  1  2  1  1
+Lenoir/Buchard      2  2  0  1  2	Preobrazhensky/Muraviov    1  2  0  2  3
+Thornton/Kowato     1  2  1  3  1	Shcheglov/Ozoga            2  1  3  1  0
+Musgrave            1  2  1  1  0	Khludeyev/Lazovich         0  1  2  3  1
+Parker/Rushworth    2  3  0  3  2	Fyodorov/Dobrynin          1  0  0  2  3
+Dana                2  2  1  2  1	Romanov                    2  0  0  1  1
+Thompson            3  1  1  2  1	Styepanov/Bekelov          1  0  2  2  1
+Chapman/Kincheloe   2  2  2  1  0	Petrushenko/Yurimanko      0  1  0  3  1
+
+
+Modified September 4, 2019

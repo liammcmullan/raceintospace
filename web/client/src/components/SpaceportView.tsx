@@ -1,0 +1,282 @@
+import { FlaskConical, Rocket, Users, Map, Newspaper, Radio, Play } from 'lucide-react';
+import { useGameStore } from '../store/useGameStore';
+import { audioManager } from '../audio/audioManager';
+
+export function SpaceportView() {
+  const { game, setActiveTab, launchPad } = useGameStore();
+  const player = game.agencies[game.settings.playerAgency];
+  const isUS = player.id === 'usa';
+
+  const unlockedCount = player.hardware.filter((h) => h.unlocked).length;
+  const activeCrew = player.astronauts.filter((a) => a.status === 'active').length;
+  const scheduledPads = player.pads.filter((p) => p.scheduledMission !== null);
+
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      {/* Main Widescreen Interactive Spaceport Canvas/SVG */}
+      <div className="xl:col-span-8 console-panel rounded-2xl overflow-hidden flex flex-col">
+        <div className="px-5 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <h2 className="font-display font-bold text-white tracking-wider uppercase text-sm">
+              {isUS ? 'Cape Canaveral Launch Complex' : 'Baikonur Cosmodrome — Site 1'}
+            </h2>
+            <p className="text-xs text-slate-400">
+              Select any facility to enter, or launch scheduled rockets directly from active pads.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono-tabular text-emerald-400">
+            <Radio className="w-3.5 h-3.5 animate-pulse" />
+            TELEMETRY NOMINAL
+          </span>
+        </div>
+
+        {/* Illustrated Vector Spaceport Scene */}
+        <div className="relative h-[430px] w-full bg-gradient-to-b from-[#0a1628] via-[#10203a] to-[#1a2634] overflow-hidden select-none">
+          {/* Stars & Moon */}
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={isUS ? '#071226' : '#0b1020'} />
+                <stop offset="65%" stopColor={isUS ? '#122946' : '#1b2638'} />
+                <stop offset="100%" stopColor={isUS ? '#1f3b4d' : '#2b323b'} />
+              </linearGradient>
+              <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={isUS ? '#1b2b34' : '#262520'} />
+                <stop offset="100%" stopColor="#0d131c" />
+              </linearGradient>
+            </defs>
+            <rect width="900" height="430" fill="url(#sky)" />
+
+            {/* Starfield */}
+            {[
+              [80, 42], [160, 28], [240, 68], [320, 35], [470, 52],
+              [590, 24], [710, 60], [820, 38], [640, 88], [130, 96],
+            ].map(([cx, cy], i) => (
+              <circle key={i} cx={cx} cy={cy} r={i % 3 === 0 ? 1.6 : 1.1} fill="#e2e8f0" opacity="0.7" />
+            ))}
+
+            {/* Glowing Moon */}
+            <circle cx="775" cy="82" r="34" fill="#f8fafc" opacity="0.92" />
+            <circle cx="765" cy="74" r="7" fill="#cbd5e1" opacity="0.55" />
+            <circle cx="786" cy="92" r="9" fill="#cbd5e1" opacity="0.45" />
+
+            {/* Distant Horizon & Ocean / Steppe */}
+            <rect y="270" width="900" height="160" fill="url(#ground)" />
+            <line x1="0" y1="270" x2="900" y2="270" stroke="#38bdf8" strokeOpacity="0.22" strokeWidth="1" />
+
+            {/* Crawlerway Road */}
+            <path d="M 210 350 L 660 295" stroke="#475569" strokeWidth="14" strokeLinecap="round" opacity="0.5" />
+            <path d="M 210 350 L 660 295" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="8 8" opacity="0.45" />
+
+            {/* VAB Building Silhouette */}
+            <g transform="translate(105, 215)">
+              <rect x="0" y="0" width="115" height="125" rx="4" fill="#1e293b" stroke="#38bdf8" strokeOpacity="0.45" strokeWidth="1.5" />
+              <rect x="14" y="18" width="22" height="92" fill="#0f172a" stroke="#334155" />
+              <rect x="46" y="18" width="22" height="92" fill="#0f172a" stroke="#334155" />
+              <rect x="78" y="18" width="22" height="92" fill="#0f172a" stroke="#334155" />
+              <rect x="0" y="0" width="115" height="10" fill={isUS ? '#0284c7' : '#059669'} opacity="0.8" />
+            </g>
+
+            {/* R&D Lab Dome */}
+            <g transform="translate(275, 290)">
+              <rect x="0" y="25" width="120" height="52" rx="4" fill="#1e293b" stroke="#94a3b8" strokeOpacity="0.35" />
+              <path d="M 18 25 A 42 32 0 0 1 102 25 Z" fill="#0f172a" stroke="#38bdf8" strokeOpacity="0.5" />
+              <rect x="16" y="42" width="18" height="10" fill="#38bdf8" opacity="0.65" />
+              <rect x="44" y="42" width="18" height="10" fill="#38bdf8" opacity="0.65" />
+              <rect x="72" y="42" width="18" height="10" fill="#f59e0b" opacity="0.7" />
+            </g>
+
+            {/* Astronaut Training Complex */}
+            <g transform="translate(450, 315)">
+              <rect x="0" y="12" width="110" height="46" rx="4" fill="#1e293b" stroke="#94a3b8" strokeOpacity="0.35" />
+              <circle cx="88" cy="12" r="16" fill="#0f172a" stroke="#34d399" strokeOpacity="0.55" />
+            </g>
+
+            {/* Launch Pads A, B, C */}
+            {player.pads.map((pad, idx) => {
+              const x = 620 + idx * 82;
+              const y = 215 + idx * 14;
+              const hasRocket = pad.scheduledMission !== null;
+              return (
+                <g key={pad.index} transform={`translate(${x}, ${y})`} opacity={pad.built ? 1 : 0.35}>
+                  {/* Concrete Pad */}
+                  <polygon points="-24,78 44,78 54,92 -34,92" fill="#334155" stroke="#64748b" />
+                  {/* Gantry Tower */}
+                  <rect x="20" y="0" width="14" height="78" fill="none" stroke={hasRocket ? '#f59e0b' : '#64748b'} strokeWidth="2" />
+                  <line x1="20" y1="20" x2="34" y2="20" stroke="#64748b" />
+                  <line x1="20" y1="40" x2="34" y2="40" stroke="#64748b" />
+                  <line x1="20" y1="60" x2="34" y2="60" stroke="#64748b" />
+                  {/* Rocket on Pad if scheduled */}
+                  {hasRocket && (
+                    <g>
+                      <rect x="4" y="16" width="10" height="60" rx="2" fill="#f8fafc" />
+                      <polygon points="4,16 9,2 14,16" fill="#ef4444" />
+                      <circle cx="9" cy="76" r="6" fill="#f59e0b" opacity="0.7" />
+                    </g>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+
+          {/* Animated Radar Sweep Indicator */}
+          <div className="absolute top-4 left-4 w-16 h-16 rounded-full border border-emerald-400/35 bg-emerald-950/40 overflow-hidden flex items-center justify-center">
+            <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-emerald-400/60 to-emerald-300 animate-radar" />
+            <div className="absolute w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          </div>
+
+          {/* Interactive Floating Facility Pills */}
+          <button
+            onClick={() => {
+              audioManager.playClick();
+              setActiveTab('vab');
+            }}
+            className="absolute left-[10%] top-[44%] px-3 py-2 rounded-xl bg-slate-950/90 border border-sky-400/50 hover:border-sky-300 hover:scale-105 transition-all text-left shadow-xl cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5 text-sky-300 text-xs font-display font-bold uppercase">
+              <Rocket className="w-3.5 h-3.5" />
+              VAB &amp; Pads
+            </div>
+            <div className="text-[11px] font-mono-tabular text-slate-300">
+              {scheduledPads.length} Ready to Launch
+            </div>
+          </button>
+
+          <button
+            onClick={() => {
+              audioManager.playClick();
+              setActiveTab('rd');
+            }}
+            className="absolute left-[31%] top-[62%] px-3 py-2 rounded-xl bg-slate-950/90 border border-amber-400/50 hover:border-amber-300 hover:scale-105 transition-all text-left shadow-xl cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5 text-amber-300 text-xs font-display font-bold uppercase">
+              <FlaskConical className="w-3.5 h-3.5" />
+              R&amp;D Lab
+            </div>
+            <div className="text-[11px] font-mono-tabular text-slate-300">
+              {unlockedCount} Active Programs
+            </div>
+          </button>
+
+          <button
+            onClick={() => {
+              audioManager.playClick();
+              setActiveTab('crew');
+            }}
+            className="absolute left-[50%] top-[71%] px-3 py-2 rounded-xl bg-slate-950/90 border border-emerald-400/50 hover:border-emerald-300 hover:scale-105 transition-all text-left shadow-xl cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5 text-emerald-300 text-xs font-display font-bold uppercase">
+              <Users className="w-3.5 h-3.5" />
+              Astronaut Complex
+            </div>
+            <div className="text-[11px] font-mono-tabular text-slate-300">
+              {activeCrew} Flight-Ready
+            </div>
+          </button>
+
+          <button
+            onClick={() => {
+              audioManager.playClick();
+              setActiveTab('missions');
+            }}
+            className="absolute right-[5%] top-[14%] px-3 py-2 rounded-xl bg-slate-950/90 border border-cyan-400/50 hover:border-cyan-300 hover:scale-105 transition-all text-left shadow-xl cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5 text-cyan-300 text-xs font-display font-bold uppercase">
+              <Map className="w-3.5 h-3.5" />
+              Lunar Roadmap
+            </div>
+            <div className="text-[11px] font-mono-tabular text-slate-300">
+              {game.milestones.filter((m) => m.claimedByFirst === player.id).length} Firsts Claimed
+            </div>
+          </button>
+        </div>
+      </div>
+
+      {/* Right Column: Launch Queue & Seasonal Briefing */}
+      <div className="xl:col-span-4 space-y-5">
+        {/* Scheduled Launches Card */}
+        <div className="console-panel rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-display font-bold text-sm uppercase tracking-wider text-white">
+              Active Launch Pads
+            </h3>
+            <button
+              onClick={() => {
+                audioManager.playClick();
+                setActiveTab('vab');
+              }}
+              className="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+            >
+              Configure VAB →
+            </button>
+          </div>
+
+          <div className="space-y-2.5">
+            {player.pads.map((pad) => (
+              <div
+                key={pad.index}
+                className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3"
+              >
+                <div>
+                  <div className="text-xs font-mono-tabular text-slate-400">{pad.name}</div>
+                  {!pad.built ? (
+                    <div className="text-xs text-slate-500">Unbuilt ({pad.buildCost} MB)</div>
+                  ) : pad.scheduledMission ? (
+                    <div className="text-sm font-semibold text-amber-300">
+                      {pad.scheduledMission.missionName}
+                    </div>
+                  ) : (
+                    <div className="text-xs text-slate-400">Standby — No rocket assigned</div>
+                  )}
+                </div>
+
+                {pad.scheduledMission && (
+                  <button
+                    onClick={() => {
+                      audioManager.playSfxFile('vthrust');
+                      launchPad(pad.index);
+                    }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs uppercase cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    Launch
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Latest News Briefing */}
+        <div className="console-panel rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-display font-bold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+              <Newspaper className="w-4 h-4 text-amber-400" />
+              Latest Wire Briefing
+            </h3>
+            <button
+              onClick={() => {
+                audioManager.playClick();
+                setActiveTab('museum');
+              }}
+              className="text-xs text-sky-400 hover:text-sky-300 cursor-pointer"
+            >
+              Archive →
+            </button>
+          </div>
+          <div className="space-y-3 max-h-56 overflow-y-auto pr-1">
+            {game.news.slice(0, 4).map((item) => (
+              <div key={item.id} className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+                <div className="text-[10px] font-mono-tabular text-amber-400 uppercase">
+                  {item.season} {item.year}
+                </div>
+                <div className="font-editorial font-bold text-sm text-white mt-0.5">{item.headline}</div>
+                <p className="text-xs text-slate-300 mt-1 leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

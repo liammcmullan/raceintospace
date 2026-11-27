@@ -1,0 +1,237 @@
+import { useEffect } from 'react';
+import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy } from 'lucide-react';
+import { useGameStore } from '../store/useGameStore';
+import { audioManager } from '../audio/audioManager';
+
+export function MissionControlModal() {
+  const { game, stepMission, decideAnomaly, closeMissionControl } = useGameStore();
+  const active = game.activeMission;
+
+  useEffect(() => {
+    if (active?.status === 'awaiting_decision') {
+      audioManager.playAlarm();
+    } else if (active?.status === 'completed' && game.winner) {
+      audioManager.playMusic('ending');
+    } else if (active?.status === 'failed') {
+      audioManager.playSfxFile('vcrash');
+    }
+  }, [active?.status, game.winner]);
+
+  if (!active) return null;
+
+  const progressPct =
+    active.steps.length > 0
+      ? Math.round((active.results.length / active.steps.length) * 100)
+      : 0;
+
+  return (
+    <div className="fixed inset-0 z-50 bg-[#050811]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div className="console-panel w-full max-w-5xl rounded-2xl overflow-hidden border border-sky-500/30">
+        {/* Header */}
+        <div className="px-6 py-4 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Rocket className="w-6 h-6 text-sky-400" />
+            <div>
+              <div className="text-[11px] font-mono-tabular uppercase tracking-widest text-amber-400">
+                Mission Control Center — Live Flight Telemetry
+              </div>
+              <h2 className="font-display font-bold text-xl text-white uppercase">
+                {active.missionName}
+              </h2>
+            </div>
+          </div>
+
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 font-mono-tabular text-xs">
+            <Radio
+              className={`w-3.5 h-3.5 ${
+                active.status === 'awaiting_decision'
+                  ? 'text-rose-400 animate-ping'
+                  : 'text-emerald-400 animate-pulse'
+              }`}
+            />
+            {active.status.replace('_', ' ').toUpperCase()}
+          </span>
+        </div>
+
+        {/* Live Orbital Trajectory Visualizer */}
+        <div className="p-6 blueprint-grid border-b border-slate-800">
+          <div className="relative h-32 rounded-xl bg-[#07101f] border border-slate-800 px-6 flex items-center justify-between overflow-hidden">
+            {/* Orbital Line */}
+            <div className="absolute left-12 right-12 top-1/2 h-0.5 bg-slate-800" />
+            <div
+              className="absolute left-12 top-1/2 h-0.5 bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
+              style={{ width: `calc(${progressPct}% - 3rem)` }}
+            />
+
+            {active.steps.map((step, idx) => {
+              const res = active.results[idx];
+              const isCurrent = idx === active.currentStepIndex && active.status === 'in_flight';
+              return (
+                <div key={step.index} className="relative z-10 flex flex-col items-center gap-1.5">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center border-2 font-mono-tabular text-xs font-bold transition-all ${
+                      res?.outcome === 'success' || res?.outcome === 'recovered'
+                        ? 'bg-emerald-500 border-emerald-300 text-slate-950'
+                        : res?.outcome === 'catastrophe'
+                          ? 'bg-rose-500 border-rose-300 text-white'
+                          : isCurrent
+                            ? 'bg-sky-500 border-white text-slate-950 scale-110 shadow-[0_0_20px_rgba(56,189,248,0.8)]'
+                            : 'bg-slate-900 border-slate-700 text-slate-400'
+                    }`}
+                  >
+                    {idx + 1}
+                  </div>
+                  <span className="text-[10px] font-mono-tabular text-slate-300 max-w-24 text-center truncate">
+                    {step.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Main Body: Telemetry Log & Flight Director Call */}
+        <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Telemetry Log */}
+          <div className="lg:col-span-7 space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            {active.results.length === 0 && (
+              <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-sm text-slate-300 font-mono-tabular">
+                T-00:00 — Ignition sequence ready. Click <strong>Execute Next Flight Step</strong> to begin telemetry checks.
+              </div>
+            )}
+            {active.results.map((r) => (
+              <div
+                key={r.stepIndex}
+                className={`p-3 rounded-xl border font-mono-tabular text-xs flex items-start justify-between gap-3 ${
+                  r.outcome === 'success' || r.outcome === 'recovered'
+                    ? 'bg-emerald-950/30 border-emerald-500/30'
+                    : r.outcome === 'catastrophe'
+                      ? 'bg-rose-950/40 border-rose-500/40'
+                      : 'bg-amber-950/30 border-amber-500/30'
+                }`}
+              >
+                <div>
+                  <div className="font-bold text-white">
+                    STEP 0{r.stepIndex + 1}: {r.label} ({r.hardwareName})
+                  </div>
+                  <div className="text-slate-300 mt-0.5">{r.note}</div>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="text-slate-400">Roll {r.roll} / {r.targetSafety}%</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Right Action Console */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            {active.status === 'in_flight' && (
+              <div className="p-5 rounded-xl bg-slate-950/85 border border-sky-500/30 space-y-4">
+                <div className="text-xs font-mono-tabular text-sky-400 uppercase">
+                  Next Telemetry Check
+                </div>
+                <div className="font-display font-bold text-lg text-white">
+                  {active.steps[active.currentStepIndex]?.label}
+                </div>
+                <div className="text-xs font-mono-tabular text-slate-300">
+                  Hardware: <strong>{active.steps[active.currentStepIndex]?.hardwareName}</strong> • Target Safety:{' '}
+                  <strong className="text-emerald-400">
+                    {active.steps[active.currentStepIndex]?.effectiveSafety}%
+                  </strong>
+                </div>
+                <button
+                  onClick={() => {
+                    audioManager.playQuindar();
+                    stepMission();
+                  }}
+                  className="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-display font-bold text-sm uppercase tracking-wider cursor-pointer"
+                >
+                  Execute Flight Step
+                </button>
+              </div>
+            )}
+
+            {active.status === 'awaiting_decision' && active.pendingAnomaly && (
+              <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/60 space-y-3">
+                <div className="flex items-center gap-2 text-rose-300 font-display font-bold text-sm uppercase">
+                  <AlertOctagon className="w-5 h-5 animate-pulse" />
+                  {active.pendingAnomaly.headline}
+                </div>
+                <p className="text-xs text-slate-200 font-mono-tabular">
+                  Rolled {active.pendingAnomaly.roll} vs {active.pendingAnomaly.step.effectiveSafety}%. Flight Director — make the call:
+                </p>
+                <div className="space-y-2">
+                  {active.pendingAnomaly.options.map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => {
+                        audioManager.playClick();
+                        decideAnomaly(opt.id);
+                      }}
+                      className="w-full p-2.5 rounded-lg bg-slate-950/90 hover:bg-slate-900 border border-slate-700 hover:border-amber-400 text-left transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-white">
+                        <span>{opt.label}</span>
+                        <span className="font-mono-tabular text-amber-300">{opt.successChance}%</span>
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">{opt.description}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(active.status === 'completed' || active.status === 'failed') && (
+              <div
+                className={`p-5 rounded-xl border space-y-3 ${
+                  active.status === 'completed'
+                    ? 'bg-emerald-950/30 border-emerald-400/40'
+                    : 'bg-rose-950/30 border-rose-400/40'
+                }`}
+              >
+                <div className="flex items-center gap-2 font-display font-bold text-lg text-white">
+                  {active.status === 'completed' ? (
+                    <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+                  ) : (
+                    <XCircle className="w-6 h-6 text-rose-400" />
+                  )}
+                  {active.status === 'completed' ? 'MISSION ACCOMPLISHED' : 'MISSION FAILED'}
+                </div>
+
+                <div className="font-mono-tabular text-sm text-slate-200">
+                  Prestige Impact:{' '}
+                  <strong className={active.prestigeEarned >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                    {active.prestigeEarned >= 0 ? `+${active.prestigeEarned}` : active.prestigeEarned} PR
+                  </strong>
+                </div>
+
+                {active.milestonesClaimed.length > 0 && (
+                  <div className="p-2.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center gap-2">
+                    <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
+                    <span>{active.milestonesClaimed.join(' • ')}</span>
+                  </div>
+                )}
+
+                {game.winner && (
+                  <div className="p-3 rounded-lg bg-sky-500/20 border border-sky-400 text-sky-100 text-xs font-semibold">
+                    {game.endReason}
+                  </div>
+                )}
+
+                <button
+                  onClick={() => {
+                    audioManager.playClick();
+                    closeMissionControl();
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-display font-bold text-sm uppercase tracking-wider cursor-pointer"
+                >
+                  Return to Spaceport
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
