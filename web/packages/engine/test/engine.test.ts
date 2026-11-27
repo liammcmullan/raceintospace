@@ -9,6 +9,8 @@ import {
   stepActiveMission,
   resolveFlightDirectorDecision,
   advanceSeason,
+  setIntelPolicy,
+  executeCovertOp,
   MISSIONS,
 } from '../src/index.js';
 
@@ -94,5 +96,23 @@ describe('@ris/engine core simulation', () => {
     expect(nextSpring.season).toBe('spring');
     expect(nextSpring.year).toBe(1958);
     expect(nextSpring.agencies.ussr.budget).toBeGreaterThan(fall.agencies.ussr.budget);
+  });
+
+  it('runs personality-driven Rival AI launches and CIA/KGB Espionage ops', () => {
+    let state = createNewCampaign({ playerAgency: 'usa', aiPersonality: 'lunar_rush', seed: 12345 });
+    state = setIntelPolicy(state, 'usa', 4, 'recon');
+
+    const op = executeCovertOp(state, 'usa', 'tech_theft');
+    expect(op.state.agencies.usa.covertUsedThisSeason).toBe(true);
+    expect(op.state.intelReports.length).toBeGreaterThan(state.intelReports.length);
+
+    state = op.state;
+    // Advance 4 seasons so Lunar Rush AI conducts R&D and launches at least one mission
+    for (let i = 0; i < 4; i++) {
+      state = advanceSeason(state);
+    }
+    const aiFlights = state.history.filter((h) => h.agency === 'ussr');
+    expect(aiFlights.length).toBeGreaterThanOrEqual(1);
+    expect(state.intelReports.some((r) => r.category === 'recon' && r.rivalNextObjective)).toBe(true);
   });
 });

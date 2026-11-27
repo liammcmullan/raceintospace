@@ -7,9 +7,11 @@ import { RDLabView } from './components/RDLabView';
 import { VABView } from './components/VABView';
 import { CrewView } from './components/CrewView';
 import { RoadmapView } from './components/RoadmapView';
+import { IntelView } from './components/IntelView';
 import { MuseumView } from './components/MuseumView';
 import { MissionControlModal } from './components/MissionControlModal';
 import { AboutModal } from './components/AboutModal';
+import { SaveLoadModal } from './components/SaveLoadModal';
 import { audioManager, type MusicTrack } from './audio/audioManager';
 
 const KEY_TO_TAB: Record<string, NavTab> = {
@@ -18,11 +20,12 @@ const KEY_TO_TAB: Record<string, NavTab> = {
   '3': 'vab',
   '4': 'crew',
   '5': 'missions',
-  '6': 'museum',
+  '6': 'intel',
+  '7': 'museum',
 };
 
 export function App() {
-  const { started, activeTab, setActiveTab, lastRdToast, clearToast, game } = useGameStore();
+  const { started, activeTab, setActiveTab, lastRdToast, clearToast, game, saveModalOpen, setSaveModalOpen } = useGameStore();
 
   // Scene-aware soundtrack switching
   useEffect(() => {
@@ -74,6 +77,7 @@ export function App() {
             {activeTab === 'vab' && <VABView />}
             {activeTab === 'crew' && <CrewView />}
             {activeTab === 'missions' && <RoadmapView />}
+            {activeTab === 'intel' && <IntelView />}
             {activeTab === 'museum' && <MuseumView />}
           </main>
 
@@ -93,6 +97,7 @@ export function App() {
       )}
 
       <AboutModal />
+      <SaveLoadModal open={saveModalOpen} onClose={() => setSaveModalOpen(false)} />
     </>
   );
 }

@@ -18,7 +18,8 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; keyHint: string }> = [
   { id: 'vab', label: 'VAB & Pads', keyHint: '3' },
   { id: 'crew', label: 'Astronauts', keyHint: '4' },
   { id: 'missions', label: 'Lunar Roadmap', keyHint: '5' },
-  { id: 'museum', label: 'Museum & News', keyHint: '6' },
+  { id: 'intel', label: 'Intel Desk', keyHint: '6' },
+  { id: 'museum', label: 'Museum & News', keyHint: '7' },
 ];
 
 export function TopBar() {
@@ -30,12 +31,14 @@ export function TopBar() {
     undo,
     endSeason,
     setAboutOpen,
+    setSaveModalOpen,
     returnToTitle,
-    saveToServer,
   } = useGameStore();
 
   const [muted, setMuted] = useState(audioManager.isMuted());
-  const [savedPing, setSavedPing] = useState(false);
+  const [mixerOpen, setMixerOpen] = useState(false);
+  const [musicVol, setMusicVol] = useState(Math.round(audioManager.getVolumes().music * 100));
+  const [sfxVol, setSfxVol] = useState(Math.round(audioManager.getVolumes().sfx * 100));
 
   const player = game.agencies[game.settings.playerAgency];
   const rivalId = game.settings.playerAgency === 'usa' ? 'ussr' : 'usa';
@@ -43,15 +46,6 @@ export function TopBar() {
   const isUS = player.id === 'usa';
 
   const scheduledPads = player.pads.filter((p) => p.scheduledMission !== null).length;
-
-  const handleSave = async () => {
-    audioManager.playClick();
-    const ok = await saveToServer('homelab-slot-1');
-    if (ok) {
-      setSavedPing(true);
-      window.setTimeout(() => setSavedPing(false), 1800);
-    }
-  };
 
   return (
     <header className="sticky top-0 z-30 bg-[#080d17]/95 backdrop-blur-md border-b border-slate-800/90">
@@ -124,23 +118,79 @@ export function TopBar() {
             <Undo2 className="w-4 h-4" />
           </button>
           <button
-            onClick={handleSave}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-sky-300 cursor-pointer"
-            title="Save campaign to HomeLab server"
-          >
-            <Save className={`w-4 h-4 ${savedPing ? 'text-emerald-400' : ''}`} />
-          </button>
-          <button
             onClick={() => {
-              const next = !muted;
-              audioManager.setMuted(next);
-              setMuted(next);
+              audioManager.playClick();
+              setSaveModalOpen(true);
             }}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white cursor-pointer"
-            title={muted ? 'Unmute audio' : 'Mute audio'}
+            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-sky-300 cursor-pointer"
+            title="Save / Load Campaign Slots"
           >
-            {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
+            <Save className="w-4 h-4" />
           </button>
+          <div className="relative">
+            <button
+              onClick={() => setMixerOpen((v) => !v)}
+              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white cursor-pointer"
+              title="Audio Mixer"
+            >
+              {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
+            </button>
+            {mixerOpen && (
+              <div className="absolute right-0 mt-2 w-56 p-3.5 rounded-xl console-panel z-50 space-y-3 text-xs">
+                <div className="flex items-center justify-between font-display font-bold uppercase text-white">
+                  <span>Audio Mixer</span>
+                  <button
+                    onClick={() => {
+                      const next = !muted;
+                      audioManager.setMuted(next);
+                      setMuted(next);
+                    }}
+                    className={`px-2 py-0.5 rounded text-[10px] cursor-pointer ${
+                      muted ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'
+                    }`}
+                  >
+                    {muted ? 'MUTED' : 'LIVE'}
+                  </button>
+                </div>
+                <label className="block space-y-1">
+                  <div className="flex justify-between font-mono-tabular text-[11px] text-slate-400">
+                    <span>Music</span>
+                    <span>{musicVol}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={musicVol}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setMusicVol(val);
+                      audioManager.setMusicVolume(val / 100);
+                    }}
+                    className="w-full accent-sky-400 cursor-pointer"
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <div className="flex justify-between font-mono-tabular text-[11px] text-slate-400">
+                    <span>SFX &amp; Radio</span>
+                    <span>{sfxVol}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={sfxVol}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setSfxVol(val);
+                      audioManager.setSfxVolume(val / 100);
+                    }}
+                    className="w-full accent-amber-400 cursor-pointer"
+                  />
+                </label>
+              </div>
+            )}
+          </div>
           <button
             onClick={() => {
               audioManager.playClick();

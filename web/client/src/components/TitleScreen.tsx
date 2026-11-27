@@ -12,6 +12,7 @@ export function TitleScreen() {
   const [doctrine, setDoctrine] = useState<DoctrineId>('balanced');
   const [flightDirectorMode, setFlightDirectorMode] = useState<'interactive' | 'classic'>('interactive');
   const [eraScope, setEraScope] = useState<'lunar_1977' | 'mars_1985'>('lunar_1977');
+  const [aiPersonality, setAiPersonality] = useState<'historical' | 'lunar_rush' | 'methodical' | 'opportunistic'>('historical');
   const [muted, setMuted] = useState(audioManager.isMuted());
 
   useEffect(() => {
@@ -42,6 +43,7 @@ export function TitleScreen() {
       doctrine,
       flightDirectorMode,
       eraScope,
+      aiPersonality,
       seed: Math.floor(Date.now() % 10000000),
     });
   };
@@ -241,7 +243,7 @@ export function TitleScreen() {
           </div>
 
           {/* Ruleset Toggles */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
               <span className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">
                 Mission Resolution
@@ -260,7 +262,7 @@ export function TitleScreen() {
                         : 'bg-slate-900 text-slate-400 hover:text-white'
                     }`}
                   >
-                    {mode === 'interactive' ? 'Flight Director' : 'Classic Dice'}
+                    {mode === 'interactive' ? 'Flight Dir' : 'Classic'}
                   </button>
                 ))}
               </div>
@@ -284,10 +286,26 @@ export function TitleScreen() {
                         : 'bg-slate-900 text-slate-400 hover:text-white'
                     }`}
                   >
-                    {era === 'lunar_1977' ? 'Moon (1977)' : 'Mars (1985)'}
+                    {era === 'lunar_1977' ? 'Moon 77' : 'Mars 85'}
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">
+                Rival AI Style
+              </span>
+              <select
+                value={aiPersonality}
+                onChange={(e) => setAiPersonality(e.target.value as typeof aiPersonality)}
+                className="w-full py-1.5 px-2 rounded bg-slate-900 border border-slate-700 text-xs text-white"
+              >
+                <option value="historical">Historical</option>
+                <option value="lunar_rush">Lunar Rush</option>
+                <option value="methodical">Methodical</option>
+                <option value="opportunistic">Opportunistic</option>
+              </select>
             </div>
           </div>
 

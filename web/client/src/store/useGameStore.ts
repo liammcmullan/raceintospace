@@ -13,9 +13,12 @@ import {
   resolveFlightDirectorDecision,
   clearActiveMission,
   advanceSeason,
+  setIntelPolicy,
+  executeCovertOp,
   type CampaignSettings,
   type FlightDirectorChoiceId,
   type GameState,
+  type IntelPosture,
   type SkillKey,
   type VehicleStack,
 } from '@ris/engine';
@@ -29,9 +32,11 @@ interface GameStore {
   undoStack: GameState[];
   lastRdToast: string | null;
   aboutOpen: boolean;
+  saveModalOpen: boolean;
 
   setActiveTab: (tab: NavTab) => void;
   setAboutOpen: (open: boolean) => void;
+  setSaveModalOpen: (open: boolean) => void;
   startCampaign: (settings: Partial<CampaignSettings>) => void;
   returnToTitle: () => void;
   undo: () => void;
@@ -50,6 +55,8 @@ interface GameStore {
   decideAnomaly: (choice: FlightDirectorChoiceId) => void;
   closeMissionControl: () => void;
   endSeason: () => void;
+  updateIntelPolicy: (budget: number, posture: IntelPosture) => void;
+  runCovertOp: (op: 'tech_theft' | 'sabotage') => void;
   saveToServer: (slotName?: string) => Promise<boolean>;
   loadFromState: (loaded: GameState) => void;
 }
@@ -81,9 +88,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
   undoStack: [],
   lastRdToast: null,
   aboutOpen: false,
+  saveModalOpen: false,
 
   setActiveTab: (tab) => set({ activeTab: tab }),
   setAboutOpen: (open) => set({ aboutOpen: open }),
+  setSaveModalOpen: (open) => set({ saveModalOpen: open }),
   clearToast: () => set({ lastRdToast: null }),
 
   startCampaign: (settings) => {
@@ -200,6 +209,24 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const next = advanceSeason(game);
     persistAutosave(next);
     set({ game: next, undoStack: [], lastRdToast: `Advanced to ${next.season.toUpperCase()} ${next.year}.` });
+  },
+
+  updateIntelPolicy: (budget, posture) => {
+    const { game } = get();
+    const next = setIntelPolicy(game, game.settings.playerAgency, budget, posture);
+    persistAutosave(next);
+    set({ game: next });
+  },
+
+  runCovertOp: (op) => {
+    const { game } = get();
+    const { state: next, message } = executeCovertOp(game, game.settings.playerAgency, op);
+    if (next === game) {
+      set({ lastRdToast: message });
+      return;
+    }
+    persistAutosave(next);
+    set({ game: next, lastRdToast: message });
   },
 
   saveToServer: async (slotName = 'autosave') => {

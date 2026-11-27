@@ -1,4 +1,5 @@
 import { DOCTRINES, createHardwareCatalog, createInitialMilestones } from './catalog.js';
+import { getNextAiObjective, runRivalAiTurn } from './ai.js';
 import { nextInt, rollPercent } from './rng.js';
 import type {
   ActiveMissionState,
@@ -10,6 +11,7 @@ import type {
   FlightDirectorOption,
   GameState,
   HardwareItem,
+  IntelPosture,
   MissionDefinition,
   MissionOddsSummary,
   MissionStepOdds,
@@ -97,7 +99,9 @@ function createAgencyState(
       { index: 1, name: 'Pad B', built: false, buildCost: 20, damaged: false, scheduledMission: null },
       { index: 2, name: 'Pad C', built: false, buildCost: 25, damaged: false, scheduledMission: null },
     ],
-    intelBudget: 0,
+    intelBudget: 2,
+    intelPosture: 'recon',
+    covertUsedThisSeason: false,
     completedMissionIds: [],
   };
 }
@@ -147,6 +151,18 @@ export function createNewCampaign(partial?: Partial<CampaignSettings>): GameStat
         headline: 'INTERNATIONAL GEOPHYSICAL YEAR BEGINS',
         body: 'Both Washington and Moscow announce ambitious orbital satellite programs. Congress and the Politburo approve initial 60 MB launch budgets.',
         tone: 'historic',
+      },
+    ],
+    intelReports: [
+      {
+        id: 'intel-init-1957',
+        year: 1957,
+        season: 'spring',
+        source: playerAgency === 'usa' ? 'CIA' : 'KGB',
+        category: 'recon',
+        headline: 'INITIAL FOREIGN SPACE PROGRAM ASSESSMENT',
+        details:
+          'Rival superpower has begun orbital satellite assembly and single-stage rocket testing. Allocate Recon budget to track their safety curves and upcoming launch windows.',
       },
     ],
     winner: null,
@@ -798,21 +814,135 @@ export function clearActiveMission(state: GameState): GameState {
   return next;
 }
 
+export function setIntelPolicy(
+  state: GameState,
+  agencyId: AgencyId,
+  budget: number,
+  posture: IntelPosture
+): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  agency.intelBudget = Math.max(0, Math.min(10, Math.round(budget)));
+  agency.intelPosture = posture;
+  return next;
+}
+
+export function executeCovertOp(
+  state: GameState,
+  agencyId: AgencyId,
+  op: 'tech_theft' | 'sabotage'
+): { state: GameState; message: string; success: boolean } {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const rivalId: AgencyId = agencyId === 'usa' ? 'ussr' : 'usa';
+  const rival = next.agencies[rivalId];
+  const cost = op === 'tech_theft' ? 6 : 8;
+
+  if (agency.covertUsedThisSeason || agency.budget < cost) {
+    return { state, message: 'Insufficient funds or covert op already attempted this season.', success: false };
+  }
+
+  agency.budget -= cost;
+  agency.covertUsedThisSeason = true;
+
+  const baseChance = op === 'tech_theft' ? 58 : 48;
+  const postureBonus = agency.intelPosture === 'covert' ? 12 : 0;
+  const budgetBonus = Math.min(15, agency.intelBudget * 2);
+  const chance = Math.min(88, baseChance + postureBonus + budgetBonus);
+
+  const roll = rollPercent(next.rngState);
+  next.rngState = roll.nextState;
+  const success = roll.value <= chance;
+  const source: 'CIA' | 'KGB' = agencyId === 'usa' ? 'CIA' : 'KGB';
+
+  let message = '';
+  if (success) {
+    if (op === 'tech_theft') {
+      const targetHw = agency.hardware.find((h) => h.unlocked && h.safety < h.maxRD);
+      if (targetHw) {
+        const boost = Math.min(targetHw.maxRD - targetHw.safety, 6);
+        targetHw.safety += boost;
+        targetHw.safetyHistory.push(targetHw.safety);
+        message = `${source} acquired rival blueprints! ${targetHw.name} safety increased by +${boost}%.`;
+      } else {
+        message = `${source} acquired rival telemetry schematics (+2 Prestige).`;
+        agency.prestige += 2;
+      }
+    } else {
+      const rivalHw = rival.hardware.find((h) => h.unlocked && h.safety > 25);
+      if (rivalHw) {
+        rivalHw.safety = Math.max(15, rivalHw.safety - 8);
+        message = `${source} covert sabotage degraded rival ${rivalHw.name} reliability by -8%!`;
+      } else {
+        rival.budget = Math.max(0, rival.budget - 6);
+        message = `${source} disrupted rival supply chain (-6 MB to rival).`;
+      }
+    }
+  } else {
+    agency.prestige = Math.max(-50, agency.prestige - 4);
+    message = `${source} operation compromised! Diplomatic scandal costs -4 Prestige.`;
+    next.news.unshift({
+      id: `news-scandal-${next.turnNumber}-${next.news.length}`,
+      year: next.year,
+      season: next.season,
+      headline: `ESPIONAGE SCANDAL ROCKS ${agency.name.toUpperCase()}`,
+      body: `Foreign counter-intelligence exposed a covert ${source} operation, triggering international backlash (-4 Prestige).`,
+      tone: 'negative',
+    });
+  }
+
+  next.intelReports.unshift({
+    id: `intel-op-${next.turnNumber}-${next.intelReports.length}`,
+    year: next.year,
+    season: next.season,
+    source,
+    category: 'covert',
+    headline: success ? `COVERT OP SUCCESS (${op.replace('_', ' ').toUpperCase()})` : 'COVERT OP COMPROMISED',
+    details: message,
+  });
+
+  return { state: next, message, success };
+}
+
 export function advanceSeason(state: GameState): GameState {
   let next = cloneState(state);
 
-  // Simple AI opponent progress on non-player agency
+  // Full Personality-Driven Rival AI turn
   const aiAgencyId: AgencyId = next.settings.playerAgency === 'usa' ? 'ussr' : 'usa';
-  const aiAgency = next.agencies[aiAgencyId];
-  const aiProbe = aiAgency.hardware.find((h) => h.id === 'probe_orbital');
-  const aiRocket = aiAgency.hardware.find((h) => h.id === 'rocket_1stage');
-  if (aiProbe && aiProbe.safety < aiProbe.maxRD && aiAgency.budget >= aiProbe.rdCost * 2) {
-    const res = investRD(next, aiAgencyId, aiProbe.id, 2);
-    next = res.state;
-  }
-  if (aiRocket && aiRocket.safety < aiRocket.maxRD && next.agencies[aiAgencyId].budget >= aiRocket.rdCost * 2) {
-    const res = investRD(next, aiAgencyId, aiRocket.id, 2);
-    next = res.state;
+  next = runRivalAiTurn(next, aiAgencyId, investRD);
+
+  // Deduct player's seasonal Intel budget & generate Recon briefing
+  const playerId = next.settings.playerAgency;
+  const playerAg = next.agencies[playerId];
+  const rivalAg = next.agencies[aiAgencyId];
+  const intelSpend = Math.min(playerAg.budget, playerAg.intelBudget);
+  playerAg.budget -= intelSpend;
+  playerAg.covertUsedThisSeason = false;
+  rivalAg.covertUsedThisSeason = false;
+
+  if (intelSpend > 0) {
+    const nextAiObj = getNextAiObjective(next, aiAgencyId);
+    const unlockedRivalHw = rivalAg.hardware
+      .filter((h) => h.unlocked)
+      .slice(-4)
+      .map((h) => {
+        const margin = playerAg.intelPosture === 'recon' ? 4 : 10;
+        const low = Math.max(5, h.safety - margin);
+        const high = Math.min(99, h.safety + margin);
+        return { name: h.name, safetyRange: `${low}%–${high}%`, unlocked: true };
+      });
+    next.intelReports.unshift({
+      id: `intel-recon-${next.turnNumber}`,
+      year: next.year,
+      season: next.season,
+      source: playerId === 'usa' ? 'CIA' : 'KGB',
+      category: 'recon',
+      headline: `${next.season.toUpperCase()} ${next.year} RIVAL INTELLIGENCE DOSSIER`,
+      details: `${rivalAg.name} is currently preparing for ${nextAiObj.missionName} with an estimated budget of ~${rivalAg.budget} MB and ${rivalAg.prestige} Prestige.`,
+      rivalBudgetEstimate: rivalAg.budget,
+      rivalNextObjective: nextAiObj.missionName,
+      rivalTopHardware: unlockedRivalHw,
+    });
   }
 
   // Advance calendar

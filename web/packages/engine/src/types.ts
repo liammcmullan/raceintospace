@@ -205,6 +205,21 @@ export interface NewsItem {
   tone: 'neutral' | 'positive' | 'negative' | 'historic';
 }
 
+export type IntelPosture = 'recon' | 'counter' | 'covert';
+
+export interface IntelReport {
+  id: string;
+  year: number;
+  season: Season;
+  source: 'CIA' | 'KGB';
+  category: 'recon' | 'covert' | 'counter';
+  headline: string;
+  details: string;
+  rivalBudgetEstimate?: number;
+  rivalNextObjective?: string;
+  rivalTopHardware?: Array<{ name: string; safetyRange: string; unlocked: boolean }>;
+}
+
 export interface AgencyState {
   id: AgencyId;
   name: string;
@@ -218,6 +233,8 @@ export interface AgencyState {
   nextRecruitGroup: number;
   pads: LaunchPad[];
   intelBudget: number;
+  intelPosture: IntelPosture;
+  covertUsedThisSeason: boolean;
   completedMissionIds: number[];
 }
 
@@ -255,6 +272,7 @@ export interface GameState {
   activeMission: ActiveMissionState | null;
   history: MissionHistoryEntry[];
   news: NewsItem[];
+  intelReports: IntelReport[];
   winner: AgencyId | null;
   endReason: string | null;
 }
