@@ -3,6 +3,7 @@ import { Rocket, AlertTriangle, CheckCircle2, Trash2, Play, Sparkles, Plus } fro
 import { calculateMissionOdds, MISSIONS, type VehicleStack } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
+import { VABRocketBlueprint } from './VABRocketBlueprint';
 
 const CURATED_MISSION_IDS = [1, 2, 4, 6, 7, 8, 14, 15, 20, 42, 45, 48, 53];
 
@@ -355,6 +356,11 @@ export function VABView() {
             >
               {odds.fullSuccessChance}% Success
             </span>
+          </div>
+
+          {/* Live Dynamic SVG Rocket Stack Blueprint */}
+          <div className="mt-4">
+            <VABRocketBlueprint agency={player.id} vehicle={vehicle} hardware={player.hardware} />
           </div>
 
           {/* Thrust-to-Weight Bar */}

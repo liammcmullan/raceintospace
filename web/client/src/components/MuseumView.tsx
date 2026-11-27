@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { History, Newspaper } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
+import { NewspaperModal, type NewspaperEdition } from './NewspaperModal';
+import { audioManager } from '../audio/audioManager';
 
 export function MuseumView() {
   const { game } = useGameStore();
+  const [edition, setEdition] = useState<NewspaperEdition | null>(null);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -47,6 +51,34 @@ export function MuseumView() {
                   <div className="text-xs text-slate-300 mt-1">
                     {h.prestigeDelta >= 0 ? `+${h.prestigeDelta}` : h.prestigeDelta} PR
                   </div>
+                  <button
+                    onClick={() => {
+                      audioManager.playClick();
+                      const ag = game.agencies[h.agency];
+                      setEdition({
+                        agency: h.agency,
+                        agencyName: ag.name,
+                        year: h.year,
+                        season: h.season,
+                        headline:
+                          h.outcome === 'catastrophe'
+                            ? `TRAGEDY ON ${h.missionName.toUpperCase()}`
+                            : h.milestonesClaimed.length > 0
+                              ? `${ag.name.toUpperCase()} CLAIMS ${h.milestonesClaimed[0].toUpperCase()}!`
+                              : `${ag.name.toUpperCase()} COMPLETES ${h.missionName.toUpperCase()}`,
+                        subhead: `Archival Front Page from ${h.season.toUpperCase()} ${h.year}.`,
+                        body: `${ag.name} conducted ${h.missionName} with outcome: ${h.outcome.toUpperCase()}. Prestige impact: ${h.prestigeDelta >= 0 ? '+' : ''}${h.prestigeDelta} PR.${h.crewNames.length > 0 ? ` Flight Crew: ${h.crewNames.join(', ')}.` : ''}`,
+                        missionName: h.missionName,
+                        prestigeDelta: h.prestigeDelta,
+                        milestones: h.milestonesClaimed,
+                        isTragedy: h.outcome === 'catastrophe',
+                        isLunar: h.missionName.toLowerCase().includes('lunar'),
+                      });
+                    }}
+                    className="mt-1.5 text-[11px] text-amber-300 hover:text-amber-200 underline cursor-pointer"
+                  >
+                    Front Page
+                  </button>
                 </div>
               </div>
             ))}
@@ -71,6 +103,8 @@ export function MuseumView() {
           ))}
         </div>
       </div>
+
+      <NewspaperModal edition={edition} onClose={() => setEdition(null)} />
     </div>
   );
 }

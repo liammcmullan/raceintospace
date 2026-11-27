@@ -1,11 +1,14 @@
-import { useEffect } from 'react';
-import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy, Newspaper } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
+import { FlightVisualizerCanvas } from './FlightVisualizerCanvas';
+import { NewspaperModal, type NewspaperEdition } from './NewspaperModal';
 
 export function MissionControlModal() {
   const { game, stepMission, decideAnomaly, closeMissionControl } = useGameStore();
   const active = game.activeMission;
+  const [newspaper, setNewspaper] = useState<NewspaperEdition | null>(null);
 
   useEffect(() => {
     if (active?.status === 'awaiting_decision') {
@@ -53,9 +56,11 @@ export function MissionControlModal() {
           </span>
         </div>
 
-        {/* Live Orbital Trajectory Visualizer */}
-        <div className="p-6 blueprint-grid border-b border-slate-800">
-          <div className="relative h-32 rounded-xl bg-[#07101f] border border-slate-800 px-6 flex items-center justify-between overflow-hidden">
+        {/* Live 2D Canvas Flight Stage + Orbital Trajectory Visualizer */}
+        <div className="p-5 blueprint-grid border-b border-slate-800 space-y-4">
+          <FlightVisualizerCanvas active={active} agency={active.agency} />
+
+          <div className="relative h-24 rounded-xl bg-[#07101f] border border-slate-800 px-6 flex items-center justify-between overflow-hidden">
             {/* Orbital Line */}
             <div className="absolute left-12 right-12 top-1/2 h-0.5 bg-slate-800" />
             <div
@@ -218,9 +223,46 @@ export function MissionControlModal() {
                   </div>
                 )}
 
+                {(active.milestonesClaimed.length > 0 || active.status === 'failed') && (
+                  <button
+                    onClick={() => {
+                      audioManager.playClick();
+                      const ag = game.agencies[active.agency];
+                      setNewspaper({
+                        agency: active.agency,
+                        agencyName: ag.name,
+                        year: game.year,
+                        season: game.season,
+                        headline:
+                          active.status === 'failed'
+                            ? `DISASTER ON ${active.missionName.toUpperCase()}`
+                            : `${ag.name.toUpperCase()} CLAIMS ${active.milestonesClaimed[0].toUpperCase()}!`,
+                        subhead:
+                          active.status === 'failed'
+                            ? `Flight controllers mourn setback as ${ag.name} launches immediate board of inquiry.`
+                            : `World watches in awe as ${ag.name} achieves historic milestone in ${game.season.toUpperCase()} ${game.year}.`,
+                        body:
+                          active.status === 'failed'
+                            ? `Telemetry was lost during ${active.missionName}. Engineers at ${ag.name} are reviewing flight recorder logs to strengthen hardware safety before the next launch window.`
+                            : `In a triumph of Cold War aerospace engineering, ${ag.name} successfully executed ${active.missionName}. ${active.milestonesClaimed.join(', ')} earned ${active.prestigeEarned >= 0 ? '+' : ''}${active.prestigeEarned} Prestige.`,
+                        missionName: active.missionName,
+                        prestigeDelta: active.prestigeEarned,
+                        milestones: active.milestonesClaimed,
+                        isTragedy: active.status === 'failed',
+                        isLunar: active.missionName.toLowerCase().includes('lunar'),
+                      });
+                    }}
+                    className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Newspaper className="w-4 h-4" />
+                    Read Special Front Page
+                  </button>
+                )}
+
                 <button
                   onClick={() => {
                     audioManager.playClick();
+                    setNewspaper(null);
                     closeMissionControl();
                   }}
                   className="w-full py-2.5 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-display font-bold text-sm uppercase tracking-wider cursor-pointer"
@@ -232,6 +274,8 @@ export function MissionControlModal() {
           </div>
         </div>
       </div>
+
+      <NewspaperModal edition={newspaper} onClose={() => setNewspaper(null)} />
     </div>
   );
 }
