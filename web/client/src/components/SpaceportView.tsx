@@ -7,6 +7,7 @@ export function SpaceportView() {
   const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
   const player = game.agencies[actingId];
   const isUS = player.id === 'usa';
+  const isFall = game.season === 'fall';
 
   const unlockedCount = player.hardware.filter((h) => h.unlocked).length;
   const activeCrew = player.astronauts.filter((a) => a.status === 'active').length;
@@ -25,45 +26,69 @@ export function SpaceportView() {
               Select any facility to enter, or launch scheduled rockets directly from active pads.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono-tabular text-emerald-400">
-            <Radio className="w-3.5 h-3.5 animate-pulse" />
-            TELEMETRY NOMINAL
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span
+              className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono-tabular font-bold uppercase border ${
+                isFall
+                  ? 'bg-amber-500/15 border-amber-400/40 text-amber-300'
+                  : 'bg-sky-500/15 border-sky-400/40 text-sky-300'
+              }`}
+            >
+              {isFall ? `FALL ${game.year} • AUTUMN DUSK` : `SPRING ${game.year} • CLEAR DAWN`}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono-tabular text-emerald-400">
+              <Radio className="w-3.5 h-3.5 animate-pulse" />
+              NOMINAL
+            </span>
+          </div>
         </div>
 
         {/* Illustrated Vector Spaceport Scene */}
-        <div className="relative h-[430px] w-full bg-gradient-to-b from-[#0a1628] via-[#10203a] to-[#1a2634] overflow-hidden select-none">
+        <div className="relative h-[430px] w-full overflow-hidden select-none">
           {/* Stars & Moon */}
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice">
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={isUS ? '#071226' : '#0b1020'} />
-                <stop offset="65%" stopColor={isUS ? '#122946' : '#1b2638'} />
-                <stop offset="100%" stopColor={isUS ? '#1f3b4d' : '#2b323b'} />
+                <stop offset="0%" stopColor={isFall ? '#1b0e1f' : isUS ? '#07152c' : '#0a1224'} />
+                <stop offset="55%" stopColor={isFall ? '#4c2432' : isUS ? '#143357' : '#1b2b42'} />
+                <stop offset="100%" stopColor={isFall ? '#9c4b2b' : isUS ? '#23516e' : '#2d404f'} />
               </linearGradient>
               <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={isUS ? '#1b2b34' : '#262520'} />
-                <stop offset="100%" stopColor="#0d131c" />
+                <stop offset="0%" stopColor={isFall ? '#33221c' : isUS ? '#193036' : '#232824'} />
+                <stop offset="100%" stopColor={isFall ? '#140c0b' : '#0c141d'} />
               </linearGradient>
             </defs>
             <rect width="900" height="430" fill="url(#sky)" />
+
+            {/* Seasonal Atmospheric Clouds / Sunset Band */}
+            {isFall ? (
+              <g opacity="0.32">
+                <ellipse cx="240" cy="215" rx="140" ry="18" fill="#fb923c" />
+                <ellipse cx="640" cy="235" rx="180" ry="22" fill="#f97316" />
+              </g>
+            ) : (
+              <g opacity="0.18">
+                <ellipse cx="290" cy="180" rx="120" ry="14" fill="#bae6fd" />
+                <ellipse cx="660" cy="195" rx="150" ry="16" fill="#7dd3fc" />
+              </g>
+            )}
 
             {/* Starfield */}
             {[
               [80, 42], [160, 28], [240, 68], [320, 35], [470, 52],
               [590, 24], [710, 60], [820, 38], [640, 88], [130, 96],
             ].map(([cx, cy], i) => (
-              <circle key={i} cx={cx} cy={cy} r={i % 3 === 0 ? 1.6 : 1.1} fill="#e2e8f0" opacity="0.7" />
+              <circle key={i} cx={cx} cy={cy} r={i % 3 === 0 ? 1.6 : 1.1} fill={isFall ? '#fde68a' : '#e2e8f0'} opacity="0.7" />
             ))}
 
-            {/* Glowing Moon */}
-            <circle cx="775" cy="82" r="34" fill="#f8fafc" opacity="0.92" />
-            <circle cx="765" cy="74" r="7" fill="#cbd5e1" opacity="0.55" />
-            <circle cx="786" cy="92" r="9" fill="#cbd5e1" opacity="0.45" />
+            {/* Glowing Moon (Silver in Spring, Harvest Gold in Fall) */}
+            <circle cx="775" cy="82" r="34" fill={isFall ? '#fcd34d' : '#f8fafc'} opacity="0.92" />
+            <circle cx="765" cy="74" r="7" fill={isFall ? '#d97706' : '#cbd5e1'} opacity="0.5" />
+            <circle cx="786" cy="92" r="9" fill={isFall ? '#d97706' : '#cbd5e1'} opacity="0.4" />
 
             {/* Distant Horizon & Ocean / Steppe */}
             <rect y="270" width="900" height="160" fill="url(#ground)" />
-            <line x1="0" y1="270" x2="900" y2="270" stroke="#38bdf8" strokeOpacity="0.22" strokeWidth="1" />
+            <line x1="0" y1="270" x2="900" y2="270" stroke={isFall ? '#fb923c' : '#38bdf8'} strokeOpacity="0.35" strokeWidth="1.5" />
 
             {/* Crawlerway Road */}
             <path d="M 210 350 L 660 295" stroke="#475569" strokeWidth="14" strokeLinecap="round" opacity="0.5" />

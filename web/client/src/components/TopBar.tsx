@@ -235,9 +235,24 @@ export function TopBar() {
               audioManager.playQuindar();
               endSeason();
             }}
-            className="ml-1 flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer"
+            className={`ml-1 flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer ${
+              game.season === 'fall'
+                ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+            }`}
+            title={
+              game.season === 'fall'
+                ? `Conclude ${game.year} and receive Spring ${game.year + 1} budget`
+                : `Advance from Spring ${game.year} to Fall ${game.year}`
+            }
           >
-            <span>End Season</span>
+            <span>
+              {game.settings.playMode === 'hotseat' && game.activePlayer === 'usa'
+                ? 'End USA Turn'
+                : game.season === 'fall'
+                  ? `End Year (${game.year})`
+                  : 'End Season'}
+            </span>
             <FastForward className="w-4 h-4" />
           </button>
         </div>

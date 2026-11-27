@@ -11,6 +11,7 @@ import { IntelView } from './components/IntelView';
 import { MuseumView } from './components/MuseumView';
 import { MissionControlModal } from './components/MissionControlModal';
 import { HotseatHandoffModal } from './components/HotseatHandoffModal';
+import { SeasonTransitionOverlay } from './components/SeasonTransitionOverlay';
 import { AboutModal } from './components/AboutModal';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { audioManager, type MusicTrack } from './audio/audioManager';
@@ -96,6 +97,7 @@ export function App() {
 
           <MissionControlModal />
           <HotseatHandoffModal />
+          <SeasonTransitionOverlay />
         </div>
       )}
 
