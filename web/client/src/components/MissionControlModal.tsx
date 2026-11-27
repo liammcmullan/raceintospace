@@ -90,37 +90,37 @@ export function MissionControlModal() {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 </div>
                 <div className="relative">
-                  <video
-                    key={
-                      active.status === 'failed'
-                        ? 'failure'
-                        : active.currentStepIndex === 0
-                          ? `liftoff_${active.agency}`
-                          : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('lunar')
-                            ? 'lunar_surface'
-                            : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('re-entry')
-                              ? 'recovery'
-                              : 'orbit'
-                    }
-                    src={`/assets/video/mission/${
+                  {(() => {
+                    const isManned = active.crewIds.length > 0;
+                    const stepLabel = (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase();
+                    const clipFile =
                       active.status === 'failed'
                         ? 'failure.mp4'
-                        : active.currentStepIndex === 0
+                        : active.currentStepIndex === 0 && active.status !== 'completed'
                           ? active.agency === 'usa'
                             ? 'liftoff_usa.mp4'
                             : 'liftoff_ussr.mp4'
-                          : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('lunar')
-                            ? 'lunar_surface.mp4'
-                            : (active.steps[active.currentStepIndex]?.label ?? '').toLowerCase().includes('re-entry')
-                              ? 'recovery.mp4'
-                              : 'orbit.mp4'
-                    }`}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-24 object-cover block contrast-110"
-                  />
+                          : !isManned
+                            ? active.agency === 'usa'
+                              ? 'satellite_usa.mp4'
+                              : 'satellite_ussr.mp4'
+                            : stepLabel.includes('lunar')
+                              ? 'lunar_surface.mp4'
+                              : stepLabel.includes('re-entry')
+                                ? 'recovery.mp4'
+                                : 'orbit.mp4';
+                    return (
+                      <video
+                        key={clipFile}
+                        src={`/assets/video/mission/${clipFile}`}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-24 object-cover block contrast-110"
+                      />
+                    );
+                  })()}
                   <div className="absolute inset-0 crt-scanlines pointer-events-none" />
                 </div>
               </div>
@@ -317,6 +317,7 @@ export function MissionControlModal() {
                         milestones: active.milestonesClaimed,
                         isTragedy: active.status === 'failed',
                         isLunar: active.missionName.toLowerCase().includes('lunar'),
+                        isManned: active.crewIds.length > 0,
                       });
                     }}
                     className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"

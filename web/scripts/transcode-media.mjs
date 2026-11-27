@@ -109,9 +109,11 @@ if (existsSync(photosDir)) {
 const videoOut = resolve(publicAssets, 'video/mission');
 mkdirSync(videoOut, { recursive: true });
 const archivalClips = {
-  'atbl_07.ogg': 'liftoff_usa.mp4',
-  'n1la_01.ogg': 'liftoff_ussr.mp4',
-  'burn_01.ogg': 'burn.mp4',
+  'prel_01.ogg': 'liftoff_usa.mp4',
+  'asea_01.ogg': 'liftoff_ussr.mp4',
+  'expl_01.ogg': 'satellite_usa.mp4',
+  'dsat_01.ogg': 'satellite_ussr.mp4',
+  'burn_08.ogg': 'burn.mp4',
   'caps_01.ogg': 'orbit.mp4',
   'apol_01.ogg': 'lunar.mp4',
   'alas_02.ogg': 'lunar_surface.mp4',

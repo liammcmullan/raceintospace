@@ -146,6 +146,7 @@ export function MuseumView() {
                           milestones: h.milestonesClaimed,
                           isTragedy: h.outcome === 'catastrophe',
                           isLunar: h.missionName.toLowerCase().includes('lunar'),
+                          isManned: h.crewNames.length > 0,
                         });
                       }}
                       className="mt-1.5 text-[11px] text-amber-300 hover:text-amber-200 underline cursor-pointer"

@@ -15,6 +15,7 @@ export interface NewspaperEdition {
   milestones: string[];
   isTragedy?: boolean;
   isLunar?: boolean;
+  isManned?: boolean;
 }
 
 interface Props {
@@ -164,13 +165,51 @@ export function NewspaperModal({ edition, onClose }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start pt-2">
             <div className="sm:col-span-5">
-              <img
-                src={photo}
-                alt={edition.missionName}
-                className="w-full h-44 object-cover rounded border-2 border-stone-800 grayscale contrast-125"
-              />
+              {edition.isLunar || edition.isManned ? (
+                <img
+                  src={photo}
+                  alt={edition.missionName}
+                  className="w-full h-44 object-cover rounded border-2 border-stone-800 grayscale contrast-125"
+                />
+              ) : (
+                <svg
+                  viewBox="0 0 320 200"
+                  className="w-full h-44 rounded border-2 border-stone-800 bg-stone-900"
+                  aria-label="Unmanned orbital satellite illustration"
+                >
+                  {/* Starry space + curved Earth limb */}
+                  <circle cx="48" cy="36" r="1.5" fill="#e7e5e4" />
+                  <circle cx="112" cy="24" r="1.2" fill="#e7e5e4" />
+                  <circle cx="255" cy="40" r="1.5" fill="#e7e5e4" />
+                  <circle cx="285" cy="82" r="1.2" fill="#e7e5e4" />
+                  <circle cx="160" cy="310" r="165" fill="#57534e" stroke="#d6d3d1" strokeWidth="2" />
+                  {/* Radio signal arcs */}
+                  <path d="M 192 92 A 28 28 0 0 1 205 128" fill="none" stroke="#d6d3d1" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <path d="M 205 84 A 42 42 0 0 1 222 138" fill="none" stroke="#a8a29e" strokeWidth="1.5" strokeDasharray="4 3" />
+                  {/* Satellite (Sputnik / Explorer retro engraving) */}
+                  {edition.agency === 'ussr' ? (
+                    <g transform="translate(155, 92)">
+                      <line x1="-10" y1="6" x2="-58" y2="34" stroke="#e7e5e4" strokeWidth="2" />
+                      <line x1="-10" y1="-2" x2="-62" y2="12" stroke="#e7e5e4" strokeWidth="2" />
+                      <line x1="10" y1="8" x2="-46" y2="46" stroke="#e7e5e4" strokeWidth="1.5" />
+                      <circle cx="0" cy="0" r="18" fill="#d6d3d1" stroke="#1c1917" strokeWidth="2" />
+                      <circle cx="-5" cy="-5" r="4" fill="#fafaf9" />
+                    </g>
+                  ) : (
+                    <g transform="translate(155, 92) rotate(-25)">
+                      <rect x="-32" y="-7" width="64" height="14" rx="4" fill="#d6d3d1" stroke="#1c1917" strokeWidth="2" />
+                      <rect x="-12" y="-7" width="16" height="14" fill="#44403c" />
+                      <line x1="-4" y1="-7" x2="-4" y2="-32" stroke="#e7e5e4" strokeWidth="1.8" />
+                      <line x1="-4" y1="7" x2="-4" y2="32" stroke="#e7e5e4" strokeWidth="1.8" />
+                      <line x1="32" y1="0" x2="54" y2="0" stroke="#e7e5e4" strokeWidth="1.8" />
+                    </g>
+                  )}
+                </svg>
+              )}
               <div className="text-[11px] italic text-stone-600 mt-1.5 font-editorial">
-                Archival transmission from {edition.missionName}.
+                {edition.isManned || edition.isLunar
+                  ? `Archival transmission from ${edition.missionName}.`
+                  : `Artist's wire engraving of unmanned ${edition.missionName} in Earth orbit.`}
               </div>
             </div>
             <div className="sm:col-span-7 space-y-3">
