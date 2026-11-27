@@ -64,10 +64,24 @@ export interface Astronaut {
   status: AstronautStatus;
   trainingSeasonsLeft: number;
   trainingFocus: SkillKey | null;
+  inBasicTraining: boolean;
+  compat: number; // 1..10 personality compatibility axis
+  programId: string | null; // Assigned manned capsule program (e.g. manned_1man)
+  crewId: string | null; // Assigned FlightCrew id
   morale: number;
   missionsFlown: number;
   skills: Record<SkillKey, number>;
   perks: string[];
+}
+
+export interface FlightCrew {
+  id: string;
+  name: string;
+  programId: string;
+  memberIds: string[];
+  compatibilityScore: number; // 0..100
+  compatibilityLabel: 'High' | 'Nominal' | 'Clash';
+  safetyModifier: number; // +3, 0, or -4
 }
 
 export interface MissionDefinition {
@@ -230,6 +244,7 @@ export interface AgencyState {
   prestigeHistory: number[];
   hardware: HardwareItem[];
   astronauts: Astronaut[];
+  flightCrews: FlightCrew[];
   nextRecruitGroup: number;
   pads: LaunchPad[];
   intelBudget: number;

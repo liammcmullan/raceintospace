@@ -9,6 +9,7 @@ import type {
   CampaignSettings,
   FlightDirectorChoiceId,
   FlightDirectorOption,
+  FlightCrew,
   GameState,
   HardwareItem,
   IntelPosture,
@@ -150,6 +151,41 @@ interface RawRosterGroup {
 const ROSTER = rosterRaw as { usa: RawRosterGroup[]; ussr: RawRosterGroup[] };
 const EVENTS = eventsRaw as Array<{ id: number; text: string }>;
 
+function computeCompatValue(name: string): number {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) % 1000;
+  }
+  return (hash % 10) + 1;
+}
+
+export function evaluateCrewCompatibility(members: Astronaut[]): {
+  score: number;
+  label: 'High' | 'Nominal' | 'Clash';
+  safetyModifier: number;
+} {
+  if (members.length <= 1) {
+    return { score: 90, label: 'High', safetyModifier: 2 };
+  }
+  let totalDiff = 0;
+  let pairs = 0;
+  for (let i = 0; i < members.length; i++) {
+    for (let j = i + 1; j < members.length; j++) {
+      const a = members[i].compat ?? 5;
+      const b = members[j].compat ?? 5;
+      const raw = Math.abs(a - b);
+      const circular = Math.min(raw, 10 - raw); // 0..5
+      totalDiff += circular;
+      pairs++;
+    }
+  }
+  const avgDiff = pairs > 0 ? totalDiff / pairs : 0; // 0 (best) .. 5 (worst)
+  const score = Math.round(Math.max(30, Math.min(100, 100 - avgDiff * 14)));
+  if (score >= 76) return { score, label: 'High', safetyModifier: 3 };
+  if (score >= 54) return { score, label: 'Nominal', safetyModifier: 0 };
+  return { score, label: 'Clash', safetyModifier: -4 };
+}
+
 function buildInitialAstronauts(agency: AgencyId): Astronaut[] {
   const firstGroup = ROSTER[agency]?.[0]?.entries ?? [];
   return firstGroup.slice(0, 7).map((entry) => ({
@@ -159,6 +195,10 @@ function buildInitialAstronauts(agency: AgencyId): Astronaut[] {
     status: 'active',
     trainingSeasonsLeft: 0,
     trainingFocus: null,
+    inBasicTraining: false,
+    compat: computeCompatValue(entry.name),
+    programId: null,
+    crewId: null,
     morale: 82,
     missionsFlown: 0,
     skills: {
@@ -202,6 +242,7 @@ function createAgencyState(
     prestigeHistory: [0],
     hardware,
     astronauts: buildInitialAstronauts(id),
+    flightCrews: [],
     nextRecruitGroup: 2,
     pads: [
       { index: 0, name: 'Pad A', built: true, buildCost: 0, damaged: false, scheduledMission: null },
@@ -372,8 +413,12 @@ export function recruitAstronautGroup(state: GameState, agencyId: AgencyId): Gam
     name: entry.name,
     group: agency.nextRecruitGroup,
     status: 'training',
-    trainingSeasonsLeft: 1,
+    trainingSeasonsLeft: 3, // Classic BARIS 3-Season Basic Training
     trainingFocus: null,
+    inBasicTraining: true,
+    compat: computeCompatValue(entry.name),
+    programId: null,
+    crewId: null,
     morale: 80,
     missionsFlown: 0,
     skills: {
@@ -387,6 +432,62 @@ export function recruitAstronautGroup(state: GameState, agencyId: AgencyId): Gam
   }));
   agency.astronauts.push(...recruits);
   agency.nextRecruitGroup += 1;
+  return next;
+}
+
+export function createFlightCrew(
+  state: GameState,
+  agencyId: AgencyId,
+  programId: string,
+  memberIds: string[]
+): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const hw = agency.hardware.find((h) => h.id === programId && h.category === 'manned' && h.unlocked);
+  if (!hw || !hw.crewCapacity || memberIds.length !== hw.crewCapacity) return state;
+
+  const members = memberIds
+    .map((id) => agency.astronauts.find((a) => a.id === id))
+    .filter(Boolean) as Astronaut[];
+  if (members.length !== hw.crewCapacity) return state;
+  if (members.some((m) => m.status !== 'active' || m.crewId !== null)) return state;
+
+  const compat = evaluateCrewCompatibility(members);
+  const existingForProg = (agency.flightCrews ?? []).filter((c) => c.programId === programId).length;
+  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'][existingForProg] ?? String(existingForProg + 1);
+  const crew: FlightCrew = {
+    id: `crew-${programId}-${Date.now()}-${existingForProg}`,
+    name: `${hw.name} Crew ${roman}`,
+    programId,
+    memberIds: [...memberIds],
+    compatibilityScore: compat.score,
+    compatibilityLabel: compat.label,
+    safetyModifier: compat.safetyModifier,
+  };
+
+  for (const m of members) {
+    m.programId = programId;
+    m.crewId = crew.id;
+  }
+  if (!agency.flightCrews) agency.flightCrews = [];
+  agency.flightCrews.push(crew);
+  return next;
+}
+
+export function disbandFlightCrew(state: GameState, agencyId: AgencyId, crewId: string): GameState {
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+  const idx = (agency.flightCrews ?? []).findIndex((c) => c.id === crewId);
+  if (idx === -1) return state;
+  const crew = agency.flightCrews[idx];
+  for (const mId of crew.memberIds) {
+    const astro = agency.astronauts.find((a) => a.id === mId);
+    if (astro) {
+      astro.crewId = null;
+      astro.programId = null;
+    }
+  }
+  agency.flightCrews.splice(idx, 1);
   return next;
 }
 
@@ -463,10 +564,31 @@ export function calculateMissionOdds(
     .map((id) => agency.astronauts.find((a) => a.id === id))
     .filter(Boolean) as Astronaut[];
 
+  // Crew Compatibility & Program Assignment Modifier
+  let compatBonus = 0;
+  let uncertifiedPenalty = 0;
+  if (mission.minCrew > 0 && crewMembers.length > 0) {
+    const compat = evaluateCrewCompatibility(crewMembers);
+    compatBonus = compat.safetyModifier;
+    if (compat.label === 'Clash') {
+      warnings.push(`Crew Compatibility Clash (${compat.score}%): ${compat.safetyModifier}% teamwork penalty.`);
+    }
+    const matchingCrew = (agency.flightCrews ?? []).find(
+      (c) =>
+        c.programId === vehicle.capsuleId &&
+        c.memberIds.length === crewMembers.length &&
+        c.memberIds.every((id) => crewIds.includes(id))
+    );
+    if (vehicle.capsuleId && !matchingCrew) {
+      uncertifiedPenalty = 3;
+      warnings.push('Ad-Hoc Crew (-3%): Assign a dedicated Flight Crew to this capsule in Astronaut Complex.');
+    }
+  }
+
   const avgSkill = (skill: SkillKey): number => {
     if (crewMembers.length === 0) return 0;
     const sum = crewMembers.reduce((acc, a) => acc + a.skills[skill], 0);
-    let bonus = Math.round((sum / crewMembers.length) * 2); // Up to +8% bonus
+    let bonus = Math.round((sum / crewMembers.length) * 2) + compatBonus;
     if ((skill === 'eva' || skill === 'docking') && crewMembers.some((a) => a.perks.includes('Orbital Ace'))) {
       bonus += 4;
     }
@@ -478,7 +600,7 @@ export function calculateMissionOdds(
 
   // Milestone penalty if skipping Orbital Satellite before manned flight
   const hasOrbital = agency.completedMissionIds.length > 0;
-  const milestonePenalty = mission.minCrew > 0 && !hasOrbital ? 8 : 0;
+  const milestonePenalty = (mission.minCrew > 0 && !hasOrbital ? 8 : 0) + uncertifiedPenalty;
   if (milestonePenalty > 0) {
     warnings.push(`Milestone Penalty (-${milestonePenalty}%): Fly an unmanned satellite first.`);
   }
@@ -1139,7 +1261,11 @@ export function advanceSeason(state: GameState): GameState {
         astro.trainingSeasonsLeft -= 1;
         if (astro.trainingSeasonsLeft <= 0) {
           astro.status = 'active';
-          if (astro.trainingFocus) {
+          if (astro.inBasicTraining) {
+            astro.inBasicTraining = false;
+            // Graduating 3-season Basic Training boosts capsule readiness
+            astro.skills.capsule = Math.min(4, astro.skills.capsule + 1);
+          } else if (astro.trainingFocus) {
             astro.skills[astro.trainingFocus] = Math.min(4, astro.skills[astro.trainingFocus] + 1);
             astro.trainingFocus = null;
           }

@@ -10,6 +10,9 @@ import {
   resolveFlightDirectorDecision,
   advanceSeason,
   confirmHotseatHandoff,
+  recruitAstronautGroup,
+  createFlightCrew,
+  disbandFlightCrew,
   setIntelPolicy,
   executeCovertOp,
   MISSIONS,
@@ -137,5 +140,28 @@ describe('@ris/engine core simulation', () => {
     expect(state.activePlayer).toBe('usa');
     expect(state.season).toBe('fall');
     expect(state.hotseatAwaitingHandoff).toBe(true);
+  });
+
+  it('enforces 3-season Basic Training and capsule Flight Crews with compatibility', () => {
+    let state = createNewCampaign({ playerAgency: 'usa', seed: 2026 });
+    state = purchaseHardware(state, 'usa', 'manned_2man');
+    state = recruitAstronautGroup(state, 'usa');
+
+    const group2 = state.agencies.usa.astronauts.filter((a) => a.group === 2);
+    expect(group2.length).toBe(7);
+    expect(group2[0].inBasicTraining).toBe(true);
+    expect(group2[0].trainingSeasonsLeft).toBe(3);
+
+    // Form a 2-person Gemini Flight Crew from active Group 1 astronauts
+    const g1 = state.agencies.usa.astronauts.filter((a) => a.group === 1).slice(0, 2);
+    state = createFlightCrew(state, 'usa', 'manned_2man', g1.map((a) => a.id));
+    expect(state.agencies.usa.flightCrews.length).toBe(1);
+    expect(state.agencies.usa.flightCrews[0].compatibilityScore).toBeGreaterThanOrEqual(30);
+
+    // Disband crew frees astronauts back to pool
+    const crewId = state.agencies.usa.flightCrews[0].id;
+    state = disbandFlightCrew(state, 'usa', crewId);
+    expect(state.agencies.usa.flightCrews.length).toBe(0);
+    expect(state.agencies.usa.astronauts.find((a) => a.id === g1[0].id)?.crewId).toBeNull();
   });
 });

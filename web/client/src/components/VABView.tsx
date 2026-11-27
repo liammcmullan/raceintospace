@@ -335,10 +335,49 @@ export function VABView() {
 
           {/* Flight Crew Assignment (for manned missions) */}
           {mission.minCrew > 0 && (
-            <div className="pt-2 border-t border-slate-800">
-              <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">
-                Assign Flight Crew ({crewIds.length} / {mission.minCrew} required)
+            <div className="pt-2 border-t border-slate-800 space-y-2.5">
+              <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                Assign Certified Program Flight Crew ({crewIds.length} / {mission.minCrew} required)
               </div>
+
+              {/* One-Click Certified Capsule Crews */}
+              {(player.flightCrews ?? []).filter((c) => !vehicle.capsuleId || c.programId === vehicle.capsuleId).length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {(player.flightCrews ?? [])
+                    .filter((c) => !vehicle.capsuleId || c.programId === vehicle.capsuleId)
+                    .map((crew) => {
+                      const allActive = crew.memberIds.every(
+                        (id) => player.astronauts.find((a) => a.id === id)?.status === 'active'
+                      );
+                      const selected =
+                        crew.memberIds.length === crewIds.length &&
+                        crew.memberIds.every((id) => crewIds.includes(id));
+                      return (
+                        <button
+                          key={crew.id}
+                          disabled={!allActive}
+                          onClick={() => {
+                            audioManager.playClick();
+                            setCrewIds(crew.memberIds);
+                          }}
+                          className={`px-3 py-2 rounded-xl border text-xs font-mono-tabular text-left transition-colors cursor-pointer disabled:opacity-40 ${
+                            selected
+                              ? 'bg-sky-500/20 border-sky-400 text-sky-100'
+                              : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-sky-400/60'
+                          }`}
+                        >
+                          <div className="font-bold">{crew.name}</div>
+                          <div className="text-[10px] text-emerald-300">
+                            {crew.compatibilityScore}% {crew.compatibilityLabel} (
+                            {crew.safetyModifier >= 0 ? `+${crew.safetyModifier}%` : `${crew.safetyModifier}%`})
+                          </div>
+                        </button>
+                      );
+                    })}
+                </div>
+              )}
+
+              <div className="text-[11px] text-slate-500">Or pick individual astronauts (ad-hoc -3%):</div>
               <div className="flex flex-wrap gap-2">
                 {activeAstros.map((a) => {
                   const selected = crewIds.includes(a.id);

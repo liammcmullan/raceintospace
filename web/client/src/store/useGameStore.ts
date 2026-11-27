@@ -6,6 +6,8 @@ import {
   buildLaunchPad,
   recruitAstronautGroup,
   trainAstronaut,
+  createFlightCrew,
+  disbandFlightCrew,
   scheduleMission,
   scrubMission,
   beginPadLaunch,
@@ -61,6 +63,8 @@ interface GameStore {
   buildPad: (padIndex: 0 | 1 | 2) => void;
   recruitCrew: () => void;
   trainCrew: (astroId: string, focus: SkillKey) => void;
+  formFlightCrew: (programId: string, memberIds: string[]) => void;
+  removeFlightCrew: (crewId: string) => void;
   schedulePadMission: (padIndex: 0 | 1 | 2, missionId: number, vehicle: VehicleStack, crewIds: string[]) => void;
   scrubPadMission: (padIndex: 0 | 1 | 2) => void;
   launchPad: (padIndex: 0 | 1 | 2) => void;
@@ -282,6 +286,30 @@ export const useGameStore = create<GameStore>((set, get) => ({
     persistAutosave(next);
     broadcastIfLan(next, ag);
     set({ game: next, undoStack: [...undoStack.slice(-15), game] });
+  },
+
+  formFlightCrew: (programId, memberIds) => {
+    const { game, undoStack } = get();
+    const ag = getActingAgency(game);
+    const next = createFlightCrew(game, ag, programId, memberIds);
+    if (next === game) return;
+    persistAutosave(next);
+    broadcastIfLan(next, ag);
+    set({
+      game: next,
+      undoStack: [...undoStack.slice(-15), game],
+      lastRdToast: 'Flight Crew certified and assigned to capsule program!',
+    });
+  },
+
+  removeFlightCrew: (crewId) => {
+    const { game, undoStack } = get();
+    const ag = getActingAgency(game);
+    const next = disbandFlightCrew(game, ag, crewId);
+    if (next === game) return;
+    persistAutosave(next);
+    broadcastIfLan(next, ag);
+    set({ game: next, undoStack: [...undoStack.slice(-15), game], lastRdToast: 'Flight Crew disbanded.' });
   },
 
   schedulePadMission: (padIndex, missionId, vehicle, crewIds) => {
