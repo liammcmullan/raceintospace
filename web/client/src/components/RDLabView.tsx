@@ -44,7 +44,8 @@ export function RDLabView() {
           ))}
         </div>
         <div className="font-mono-tabular text-xs text-slate-400">
-          Doctrine Max R&amp;D Teams/Season: <strong className="text-amber-300">{doc.maxRdTeams}</strong>
+          Passive R&amp;D: <strong className="text-emerald-300">+1–2% / Season</strong> • Max Active Teams:{' '}
+          <strong className="text-amber-300">{doc.maxRdTeams}</strong>
         </div>
       </div>
 

@@ -62,8 +62,8 @@ export function SeasonTransitionOverlay() {
 
         <p className="text-xs font-mono-tabular text-slate-300 pt-1">
           {isSpring
-            ? `Annual ${player.id === 'usa' ? 'Congressional' : 'Politburo'} budget approved • Treasury: ${player.budget} MB`
-            : `R&D teams refreshed • Prepare final launches before ${game.year + 1}`}
+            ? `Annual ${player.id === 'usa' ? 'Congressional' : 'Politburo'} budget approved • Treasury: ${player.budget} MB • +1–2% passive R&D`
+            : `6-month baseline R&D (+1–2%) applied to active programs • Prepare launches before ${game.year + 1}`}
         </p>
       </div>
     </div>

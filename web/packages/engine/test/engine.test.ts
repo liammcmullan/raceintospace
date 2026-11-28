@@ -164,4 +164,13 @@ describe('@ris/engine core simulation', () => {
     expect(state.agencies.usa.flightCrews.length).toBe(0);
     expect(state.agencies.usa.astronauts.find((a) => a.id === g1[0].id)?.crewId).toBeNull();
   });
+
+  it('applies passive 6-month engineering progress to unlocked hardware each season', () => {
+    const start = createNewCampaign({ playerAgency: 'usa', seed: 555 });
+    const startSafety = start.agencies.usa.hardware.find((h) => h.id === 'probe_orbital')!.safety;
+    const next = advanceSeason(start);
+    const nextSafety = next.agencies.usa.hardware.find((h) => h.id === 'probe_orbital')!.safety;
+    expect(nextSafety).toBeGreaterThanOrEqual(startSafety + 1);
+    expect(nextSafety).toBeLessThanOrEqual(startSafety + 2);
+  });
 });

@@ -1254,6 +1254,16 @@ export function advanceSeason(state: GameState): GameState {
 
     for (const hw of ag.hardware) {
       hw.rdTeamsThisSeason = 0;
+      // Passive 6-month baseline engineering progress on unlocked programs below Max R&D
+      if (hw.unlocked && hw.safety < hw.maxRD) {
+        const passiveRoll = nextInt(next.rngState, 1, 2);
+        next.rngState = passiveRoll.nextState;
+        const passiveGain = Math.min(hw.maxRD - hw.safety, passiveRoll.value);
+        if (passiveGain > 0) {
+          hw.safety += passiveGain;
+          hw.safetyHistory.push(hw.safety);
+        }
+      }
     }
 
     for (const astro of ag.astronauts) {
