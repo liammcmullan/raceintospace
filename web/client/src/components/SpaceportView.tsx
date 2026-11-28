@@ -107,6 +107,23 @@ export function SpaceportView() {
               </g>
             )}
 
+            {/* Era Evolution: Deep Space Tracking Dish (1966+) */}
+            {game.year >= 1966 && (
+              <g transform="translate(525, 226)">
+                <line x1="20" y1="44" x2="20" y2="24" stroke="#94a3b8" strokeWidth="3" />
+                <path d="M 4 14 Q 20 32 36 14" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+                <line x1="20" y1="22" x2="24" y2="8" stroke="#e2e8f0" strokeWidth="1.5" />
+                <circle cx="24" cy="8" r="2" fill="#38bdf8" className="animate-pulse" />
+              </g>
+            )}
+
+            {/* Era Evolution: VAB High-Bay Expansion (1962+) & Floodlights */}
+            {game.year >= 1962 && (
+              <g opacity="0.18">
+                <polygon points="629,295 595,120 665,120" fill="#fde68a" />
+              </g>
+            )}
+
             {/* VAB Building Silhouette + Blinking Roof Beacon */}
             <g transform="translate(105, 215)">
               <rect x="0" y="0" width="115" height="125" rx="4" fill="#1e293b" stroke="#38bdf8" strokeOpacity="0.45" strokeWidth="1.5" />

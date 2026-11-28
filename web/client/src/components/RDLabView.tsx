@@ -3,6 +3,7 @@ import { FlaskConical, ShoppingCart, Lock, CheckCircle2 } from 'lucide-react';
 import { DOCTRINES, type HardwareCategory } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
+import { HardwareBlueprintSvg } from './HardwareBlueprintSvg';
 
 const CATEGORIES: Array<{ id: HardwareCategory; label: string }> = [
   { id: 'probe', label: 'Probes & Satellites' },
@@ -60,10 +61,13 @@ export function RDLabView() {
           return (
             <div key={hw.id} className="console-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
               <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="font-mono-tabular text-[11px] text-sky-400">{hw.code}</span>
-                    <h3 className="font-display font-bold text-lg text-white">{hw.name}</h3>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <HardwareBlueprintSvg hw={hw} agency={player.id} />
+                    <div>
+                      <span className="font-mono-tabular text-[11px] text-sky-400">{hw.code}</span>
+                      <h3 className="font-display font-bold text-lg text-white leading-tight">{hw.name}</h3>
+                    </div>
                   </div>
                   {hw.unlocked ? (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono-tabular">
@@ -100,10 +104,29 @@ export function RDLabView() {
                   </div>
                 </div>
 
-                {/* Safety Progress Bar */}
+                {/* Safety Progress Bar + Reliability History Sparkline */}
                 <div className="mt-4">
                   <div className="flex items-center justify-between text-xs font-mono-tabular mb-1.5">
-                    <span className="text-slate-300">Safety Factor</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-300">Safety Factor</span>
+                      {hw.safetyHistory.length > 1 && (
+                        <svg viewBox="0 0 60 16" className="w-14 h-4 overflow-visible" aria-label="Safety trend">
+                          <polyline
+                            fill="none"
+                            stroke="#38bdf8"
+                            strokeWidth="1.6"
+                            points={hw.safetyHistory
+                              .slice(-10)
+                              .map((val, idx, arr) => {
+                                const x = (idx / Math.max(1, arr.length - 1)) * 58 + 1;
+                                const y = 15 - (val / 100) * 14;
+                                return `${x.toFixed(1)},${y.toFixed(1)}`;
+                              })
+                              .join(' ')}
+                          />
+                        </svg>
+                      )}
+                    </div>
                     <span>
                       <strong
                         className={

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy, Newspaper, Tv } from 'lucide-react';
+import { AlertOctagon, CheckCircle2, Radio, Rocket, XCircle, Trophy, Newspaper, Tv, Play, Pause } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
 import { FlightVisualizerCanvas } from './FlightVisualizerCanvas';
+import { TelemetryOscilloscope } from './TelemetryOscilloscope';
 import { NewspaperModal, type NewspaperEdition } from './NewspaperModal';
 
 export function MissionControlModal() {
@@ -10,6 +11,41 @@ export function MissionControlModal() {
   const active = game.activeMission;
   const [newspaper, setNewspaper] = useState<NewspaperEdition | null>(null);
   const [showArchivalPip, setShowArchivalPip] = useState(true);
+  const [autoRun, setAutoRun] = useState(true);
+  const [countdown, setCountdown] = useState<number>(3);
+
+  // Reset T-3 countdown whenever a brand-new mission launches
+  useEffect(() => {
+    if (active && active.results.length === 0 && active.status === 'in_flight') {
+      setCountdown(3);
+    } else if (!active) {
+      setCountdown(0);
+    }
+  }, [active?.missionId, active?.padIndex, Boolean(active)]);
+
+  // Tick T-3 -> T-2 -> T-1 -> 0 (IGNITION)
+  useEffect(() => {
+    if (!active || active.status !== 'in_flight' || countdown <= 0) return;
+    audioManager.playQuindar();
+    const timer = window.setTimeout(() => {
+      setCountdown((c) => {
+        const next = c - 1;
+        if (next === 0) audioManager.playSfxFile('vthrust');
+        return next;
+      });
+    }, 850);
+    return () => window.clearTimeout(timer);
+  }, [active?.status, countdown]);
+
+  // Auto-Run flight steps cinematically (pauses automatically on Anomaly!)
+  useEffect(() => {
+    if (!active || !autoRun || countdown > 0 || active.status !== 'in_flight') return;
+    const timer = window.setTimeout(() => {
+      audioManager.playQuindar();
+      stepMission();
+    }, 1650);
+    return () => window.clearTimeout(timer);
+  }, [active, autoRun, countdown, stepMission]);
 
   useEffect(() => {
     if (!active) return;
@@ -50,6 +86,21 @@ export function MissionControlModal() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => {
+                audioManager.playClick();
+                setAutoRun((v) => !v);
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono-tabular text-[11px] cursor-pointer ${
+                autoRun
+                  ? 'bg-sky-500/15 border-sky-400/40 text-sky-300'
+                  : 'bg-slate-900 border-slate-700 text-slate-400'
+              }`}
+              title="Automatically advance flight steps every 1.6s (pauses on anomalies)"
+            >
+              {autoRun ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              Auto-Run {autoRun ? 'ON' : 'OFF'}
+            </button>
             <button
               onClick={() => {
                 audioManager.playClick();
@@ -125,7 +176,26 @@ export function MissionControlModal() {
                 </div>
               </div>
             )}
+
+            {/* T-3 Launch Countdown Overlay */}
+            {countdown > 0 && active.status === 'in_flight' && (
+              <div
+                onClick={() => setCountdown(0)}
+                className="absolute inset-0 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer rounded-xl"
+                title="Click to skip countdown"
+              >
+                <div className="font-mono-tabular text-xs uppercase tracking-[0.35em] text-amber-300">
+                  Main Engine Sequence Start
+                </div>
+                <div className="font-display font-bold text-6xl text-white drop-shadow-[0_0_24px_rgba(56,189,248,0.85)] mt-1">
+                  T-{countdown}
+                </div>
+                <div className="text-[11px] font-mono-tabular text-slate-300 mt-2">Click to launch immediately</div>
+              </div>
+            )}
           </div>
+
+          <TelemetryOscilloscope active={active} />
 
           <div className="relative h-24 rounded-xl bg-[#07101f] border border-slate-800 px-6 flex items-center justify-between overflow-hidden">
             {/* Orbital Line */}

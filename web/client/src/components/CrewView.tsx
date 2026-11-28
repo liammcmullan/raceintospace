@@ -3,6 +3,7 @@ import { UserPlus, GraduationCap, Award, Users, Trash2, HeartHandshake } from 'l
 import { evaluateCrewCompatibility, type SkillKey } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
+import { AstronautPortraitSvg } from './AstronautPortraitSvg';
 
 const SKILLS: Array<{ key: SkillKey; label: string }> = [
   { key: 'capsule', label: 'CAP' },
@@ -232,12 +233,15 @@ export function CrewView() {
           const assignedCrew = flightCrews.find((c) => c.id === a.crewId);
           return (
             <div key={a.id} className="console-panel rounded-2xl p-4 space-y-3">
-              <div className="flex items-start justify-between">
-                <div>
-                  <h3 className="font-display font-bold text-base text-white">{a.name}</h3>
-                  <span className="font-mono-tabular text-[11px] text-slate-400">
-                    Group {a.group} • {a.missionsFlown} Flights • Morale {a.morale}%
-                  </span>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-3">
+                  <AstronautPortraitSvg astro={a} agency={player.id} />
+                  <div>
+                    <h3 className="font-display font-bold text-base text-white">{a.name}</h3>
+                    <span className="font-mono-tabular text-[11px] text-slate-400">
+                      Group {a.group} • {a.missionsFlown} Flights • Morale {a.morale}%
+                    </span>
+                  </div>
                 </div>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono-tabular uppercase font-bold ${
