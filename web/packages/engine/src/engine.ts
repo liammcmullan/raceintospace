@@ -7,6 +7,7 @@ import type {
   AgencyState,
   Astronaut,
   CampaignSettings,
+  ExecutiveDecision,
   FlightDirectorChoiceId,
   FlightDirectorOption,
   FlightCrew,
@@ -298,6 +299,7 @@ export function createNewCampaign(partial?: Partial<CampaignSettings>): GameStat
     agencies: { usa, ussr },
     milestones: createInitialMilestones(settings.eraScope),
     activeMission: null,
+    pendingDecision: null,
     history: [],
     news: [
       {
@@ -1178,6 +1180,131 @@ export function executeCovertOp(
   return { state: next, message, success };
 }
 
+const DECISION_DECK: Array<Omit<ExecutiveDecision, 'id' | 'year' | 'season'>> = [
+  {
+    source: 'EXECUTIVE OFFICE',
+    headline: 'EMERGENCY SUPPLEMENTAL SPACE GRANT',
+    body: 'Leadership offers an immediate +12 MB emergency grant — but demands high-profile publicity that puts your Prestige on the line.',
+    options: [
+      {
+        id: 'accept_grant',
+        label: 'Accept Emergency Grant',
+        effectSummary: '+12 MB Budget now, -2 Prestige from political strings',
+        budgetDelta: 12,
+        prestigeDelta: -2,
+      },
+      {
+        id: 'decline_grant',
+        label: 'Maintain Engineering Independence',
+        effectSummary: '+3 Prestige for principled leadership',
+        prestigeDelta: 3,
+      },
+    ],
+  },
+  {
+    source: 'AEROSPACE CONTRACTORS',
+    headline: 'CUT-RATE PROPULSION COMPONENTS OFFERED',
+    body: 'A major subcontractor offers surplus valves and avionics at a steep discount, freeing +10 MB — though QA engineers warn of minor reliability slippage.',
+    options: [
+      {
+        id: 'use_surplus',
+        label: 'Use Discounted Components',
+        effectSummary: '+10 MB Budget, -3% Safety on active programs',
+        budgetDelta: 10,
+        safetyDeltaAll: -3,
+      },
+      {
+        id: 'strict_qa',
+        label: 'Enforce Strict Aerospace QA',
+        effectSummary: '-4 MB Budget, +3% Safety on all unlocked hardware',
+        budgetDelta: -4,
+        safetyDeltaAll: 3,
+      },
+    ],
+  },
+  {
+    source: 'CHIEF SCIENTIST',
+    headline: 'DEFECTING ROCKET ENGINEER SEEKS ASYLUM',
+    body: 'A veteran propulsion specialist has offered classified wind-tunnel data in exchange for relocation funding.',
+    options: [
+      {
+        id: 'fund_defector',
+        label: 'Fund Relocation & Integrate Data',
+        effectSummary: '-6 MB Budget, +4% Safety on all unlocked hardware',
+        budgetDelta: -6,
+        safetyDeltaAll: 4,
+      },
+      {
+        id: 'pass_defector',
+        label: 'Decline — Avoid Diplomatic Incident',
+        effectSummary: '+2 Prestige, keep treasury intact',
+        prestigeDelta: 2,
+      },
+    ],
+  },
+  {
+    source: 'SAFETY REVIEW BOARD',
+    headline: 'MANDATORY PAD & TELEMETRY AUDIT',
+    body: 'Flight directors recommend a 6-month deep audit of launch procedures before your next major milestone.',
+    options: [
+      {
+        id: 'run_audit',
+        label: 'Authorize Full Safety Audit',
+        effectSummary: '-5 MB Budget, +3% Safety on all unlocked hardware',
+        budgetDelta: -5,
+        safetyDeltaAll: 3,
+      },
+      {
+        id: 'waive_audit',
+        label: 'Waive Audit & Keep Momentum',
+        effectSummary: '+4 MB saved, +1 Prestige for bold schedule',
+        budgetDelta: 4,
+        prestigeDelta: 1,
+      },
+    ],
+  },
+];
+
+export function resolveExecutiveDecision(
+  state: GameState,
+  agencyId: AgencyId,
+  optionId: string
+): { state: GameState; summary: string } {
+  if (!state.pendingDecision) return { state, summary: '' };
+  const option = state.pendingDecision.options.find((o) => o.id === optionId);
+  if (!option) return { state, summary: '' };
+
+  const next = cloneState(state);
+  const agency = next.agencies[agencyId];
+
+  if (option.budgetDelta) {
+    agency.budget = Math.max(0, agency.budget + option.budgetDelta);
+  }
+  if (option.prestigeDelta) {
+    agency.prestige = Math.max(-50, agency.prestige + option.prestigeDelta);
+  }
+  if (option.safetyDeltaAll) {
+    for (const hw of agency.hardware) {
+      if (hw.unlocked) {
+        hw.safety = Math.max(10, Math.min(hw.maxRD, hw.safety + option.safetyDeltaAll));
+        hw.safetyHistory.push(hw.safety);
+      }
+    }
+  }
+
+  next.news.unshift({
+    id: `news-dec-${next.turnNumber}-${next.news.length}`,
+    year: next.year,
+    season: next.season,
+    headline: `${agency.name.toUpperCase()}: ${option.label.toUpperCase()}`,
+    body: `${state.pendingDecision.headline} — Director chose "${option.label}" (${option.effectSummary}).`,
+    tone: 'neutral',
+  });
+
+  next.pendingDecision = null;
+  return { state: next, summary: option.effectSummary };
+}
+
 export function confirmHotseatHandoff(state: GameState): GameState {
   if (!state.hotseatAwaitingHandoff) return state;
   const next = cloneState(state);
@@ -1306,6 +1433,19 @@ export function advanceSeason(state: GameState): GameState {
         tone: 'neutral',
       });
     }
+  }
+
+  // Trigger an interactive Executive Decision every even turn (starting turn 2)
+  if (!next.winner && next.turnNumber >= 2 && next.turnNumber % 2 === 0 && DECISION_DECK.length > 0) {
+    const decRoll = nextInt(next.rngState, 0, DECISION_DECK.length - 1);
+    next.rngState = decRoll.nextState;
+    const tpl = DECISION_DECK[decRoll.value];
+    next.pendingDecision = {
+      ...tpl,
+      id: `dec-${next.year}-${next.season}`,
+      year: next.year,
+      season: next.season,
+    };
   }
 
   // Check end-of-era cap

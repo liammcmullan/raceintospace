@@ -12,6 +12,7 @@ import { MuseumView } from './components/MuseumView';
 import { MissionControlModal } from './components/MissionControlModal';
 import { HotseatHandoffModal } from './components/HotseatHandoffModal';
 import { SeasonTransitionOverlay } from './components/SeasonTransitionOverlay';
+import { ExecutiveDecisionModal } from './components/ExecutiveDecisionModal';
 import { AboutModal } from './components/AboutModal';
 import { SettingsModal } from './components/SettingsModal';
 import { SaveLoadModal } from './components/SaveLoadModal';
@@ -99,6 +100,7 @@ export function App() {
           <MissionControlModal />
           <HotseatHandoffModal />
           <SeasonTransitionOverlay />
+          <ExecutiveDecisionModal />
         </div>
       )}
 

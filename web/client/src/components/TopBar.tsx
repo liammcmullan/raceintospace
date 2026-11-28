@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useGameStore, type NavTab } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
+import { PreTurnChecklistModal, type ReadinessWarning } from './PreTurnChecklistModal';
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; keyHint: string }> = [
   { id: 'spaceport', label: 'Spaceport', keyHint: '1' },
@@ -44,6 +45,7 @@ export function TopBar() {
   const [mixerOpen, setMixerOpen] = useState(false);
   const [musicVol, setMusicVol] = useState(Math.round(audioManager.getVolumes().music * 100));
   const [sfxVol, setSfxVol] = useState(Math.round(audioManager.getVolumes().sfx * 100));
+  const [checklistWarnings, setChecklistWarnings] = useState<ReadinessWarning[] | null>(null);
 
   const actingId = game.settings.playMode === 'hotseat' ? game.activePlayer : game.settings.playerAgency;
   const player = game.agencies[actingId];
@@ -52,6 +54,34 @@ export function TopBar() {
   const isUS = player.id === 'usa';
 
   const scheduledPads = player.pads.filter((p) => p.scheduledMission !== null).length;
+
+  const handleEndSeasonClick = () => {
+    const warnings: ReadinessWarning[] = [];
+    if (scheduledPads > 0) {
+      warnings.push({
+        id: 'unlaunched-pad',
+        label: `You have ${scheduledPads} rocket${scheduledPads > 1 ? 's' : ''} fueled on the launch pad waiting to launch!`,
+        actionLabel: 'Go to Spaceport',
+        targetTab: 'spaceport',
+      });
+    }
+    const needsRd = player.hardware.some((h) => h.unlocked && h.safety < h.maxRD && h.rdTeamsThisSeason === 0);
+    if (player.budget >= 12 && needsRd) {
+      warnings.push({
+        id: 'unspent-rd',
+        label: `You still have ${player.budget} MB in treasury and active programs with unused R&D capacity.`,
+        actionLabel: 'Open R&D Lab',
+        targetTab: 'rd',
+      });
+    }
+    if (warnings.length > 0) {
+      audioManager.playClick();
+      setChecklistWarnings(warnings);
+      return;
+    }
+    audioManager.playQuindar();
+    endSeason();
+  };
 
   return (
     <header className="sticky top-0 z-30 bg-[#080d17]/95 backdrop-blur-md border-b border-slate-800/90">
@@ -243,10 +273,7 @@ export function TopBar() {
           </button>
 
           <button
-            onClick={() => {
-              audioManager.playQuindar();
-              endSeason();
-            }}
+            onClick={handleEndSeasonClick}
             className={`ml-1 flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer ${
               game.season === 'fall'
                 ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
@@ -295,6 +322,16 @@ export function TopBar() {
           );
         })}
       </nav>
+
+      <PreTurnChecklistModal
+        open={checklistWarnings !== null}
+        warnings={checklistWarnings ?? []}
+        onClose={() => setChecklistWarnings(null)}
+        onConfirmEnd={() => {
+          setChecklistWarnings(null);
+          endSeason();
+        }}
+      />
     </header>
   );
 }

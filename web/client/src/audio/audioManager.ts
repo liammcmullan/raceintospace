@@ -60,6 +60,7 @@ class AudioManager {
   private musicVolume = 0.55;
   private sfxVolume = 0.7;
   private ambientInterval: number | null = null;
+  private spaceportAmbienceTimer: number | null = null;
 
   constructor() {
     this.loadSettings();
@@ -319,6 +320,29 @@ class AudioManager {
     const audio = new Audio(`/assets/audio/sfx/${fileMap[name]}`);
     audio.volume = this.sfxVolume;
     void audio.play().catch(() => {});
+  }
+
+  public startSpaceportAmbience(agency: 'usa' | 'ussr', hasScheduledRocket: boolean): void {
+    this.stopSpaceportAmbience();
+    const playPulse = () => {
+      if (this.muted || !this.sfxEnabled || this.sfxVolume <= 0.02) return;
+      const clip = hasScheduledRocket && Math.random() < 0.45
+        ? 'crawler.mp3'
+        : agency === 'usa'
+          ? 'radarus.mp3'
+          : 'radarsv.mp3';
+      const audio = new Audio(`/assets/audio/sfx/${clip}`);
+      audio.volume = Math.min(0.22, this.sfxVolume * 0.25);
+      void audio.play().catch(() => {});
+    };
+    this.spaceportAmbienceTimer = window.setInterval(playPulse, 14000);
+  }
+
+  public stopSpaceportAmbience(): void {
+    if (this.spaceportAmbienceTimer !== null) {
+      window.clearInterval(this.spaceportAmbienceTimer);
+      this.spaceportAmbienceTimer = null;
+    }
   }
 }
 

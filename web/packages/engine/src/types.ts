@@ -278,6 +278,26 @@ export interface CampaignSettings {
   seed: number;
 }
 
+export interface ExecutiveDecisionOption {
+  id: string;
+  label: string;
+  effectSummary: string;
+  budgetDelta?: number;
+  prestigeDelta?: number;
+  safetyDeltaAll?: number;
+  intelBoost?: boolean;
+}
+
+export interface ExecutiveDecision {
+  id: string;
+  year: number;
+  season: Season;
+  source: string;
+  headline: string;
+  body: string;
+  options: [ExecutiveDecisionOption, ExecutiveDecisionOption];
+}
+
 export interface GameState {
   version: string;
   settings: CampaignSettings;
@@ -290,6 +310,7 @@ export interface GameState {
   agencies: Record<AgencyId, AgencyState>;
   milestones: MilestoneRecord[];
   activeMission: ActiveMissionState | null;
+  pendingDecision: ExecutiveDecision | null;
   history: MissionHistoryEntry[];
   news: NewsItem[];
   intelReports: IntelReport[];

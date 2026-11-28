@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { FlaskConical, Rocket, Users, Map, Newspaper, Radio, Play } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
@@ -12,6 +13,11 @@ export function SpaceportView() {
   const unlockedCount = player.hardware.filter((h) => h.unlocked).length;
   const activeCrew = player.astronauts.filter((a) => a.status === 'active').length;
   const scheduledPads = player.pads.filter((p) => p.scheduledMission !== null);
+
+  useEffect(() => {
+    audioManager.startSpaceportAmbience(player.id, scheduledPads.length > 0);
+    return () => audioManager.stopSpaceportAmbience();
+  }, [player.id, scheduledPads.length]);
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">

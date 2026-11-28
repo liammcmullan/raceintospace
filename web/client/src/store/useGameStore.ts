@@ -16,6 +16,7 @@ import {
   clearActiveMission,
   advanceSeason,
   confirmHotseatHandoff,
+  resolveExecutiveDecision,
   setIntelPolicy,
   executeCovertOp,
   type AgencyId,
@@ -74,6 +75,7 @@ interface GameStore {
   decideAnomaly: (choice: FlightDirectorChoiceId) => void;
   closeMissionControl: () => void;
   endSeason: () => void;
+  chooseExecutiveDecision: (optionId: string) => void;
   updateIntelPolicy: (budget: number, posture: IntelPosture) => void;
   runCovertOp: (op: 'tech_theft' | 'sabotage') => void;
   saveToServer: (slotName?: string) => Promise<boolean>;
@@ -392,6 +394,16 @@ export const useGameStore = create<GameStore>((set, get) => ({
         ? `Handoff to ${next.agencies[next.activePlayer].name}`
         : `Advanced to ${next.season.toUpperCase()} ${next.year}.`,
     });
+  },
+
+  chooseExecutiveDecision: (optionId) => {
+    const { game } = get();
+    const ag = getActingAgency(game);
+    const { state: next, summary } = resolveExecutiveDecision(game, ag, optionId);
+    if (next === game) return;
+    persistAutosave(next);
+    broadcastIfLan(next, ag);
+    set({ game: next, lastRdToast: `Directive executed: ${summary}` });
   },
 
   updateIntelPolicy: (budget, posture) => {

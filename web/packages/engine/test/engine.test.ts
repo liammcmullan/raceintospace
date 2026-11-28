@@ -13,6 +13,7 @@ import {
   recruitAstronautGroup,
   createFlightCrew,
   disbandFlightCrew,
+  resolveExecutiveDecision,
   setIntelPolicy,
   executeCovertOp,
   MISSIONS,
@@ -172,5 +173,15 @@ describe('@ris/engine core simulation', () => {
     const nextSafety = next.agencies.usa.hardware.find((h) => h.id === 'probe_orbital')!.safety;
     expect(nextSafety).toBeGreaterThanOrEqual(startSafety + 1);
     expect(nextSafety).toBeLessThanOrEqual(startSafety + 2);
+  });
+
+  it('triggers and resolves interactive Seasonal Executive Decisions', () => {
+    const start = createNewCampaign({ playerAgency: 'usa', seed: 9001 });
+    const turn2 = advanceSeason(start);
+    expect(turn2.pendingDecision).not.toBeNull();
+    const chosenId = turn2.pendingDecision!.options[0].id;
+    const resolved = resolveExecutiveDecision(turn2, 'usa', chosenId);
+    expect(resolved.state.pendingDecision).toBeNull();
+    expect(resolved.summary.length).toBeGreaterThan(0);
   });
 });
