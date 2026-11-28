@@ -3,6 +3,7 @@ import { Rocket, Volume2, VolumeX, Info, Play, Shield, Sparkles, Wifi } from 'lu
 import { DOCTRINES, type AgencyId, type DoctrineId, type PlayMode } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
+import { TitleBackdropCanvas } from './TitleBackdropCanvas';
 
 export function TitleScreen() {
   const { startCampaign, setAboutOpen, game } = useGameStore();
@@ -61,13 +62,14 @@ export function TitleScreen() {
       className="min-h-screen relative flex flex-col justify-between overflow-hidden bg-[#060911]"
       onClick={() => audioManager.unlock()}
     >
-      {/* Background Lunar EVA Photo + Atmospheric Gradient */}
+      {/* Background Lunar EVA Photo + Atmospheric Gradient + Live Animated Orbital Canvas */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 scale-105"
+        className="absolute inset-0 bg-cover bg-center opacity-20 transition-all duration-700 scale-105"
         style={{ backgroundImage: `url(${bgPhoto})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#060911]/85 via-[#060911]/70 to-[#060911]" />
-      <div className="absolute inset-0 blueprint-grid opacity-30" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050812]/80 via-[#060911]/65 to-[#060911]/95" />
+      <div className="absolute inset-0 blueprint-grid opacity-25" />
+      <TitleBackdropCanvas agency={agency} />
 
       {/* Top Header */}
       <header className="relative z-10 flex items-center justify-between px-6 py-4 border-b border-slate-800/70 backdrop-blur-md">
