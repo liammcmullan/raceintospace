@@ -8,6 +8,7 @@ import {
   FastForward,
   Save,
   Home,
+  Settings,
 } from 'lucide-react';
 import { useGameStore, type NavTab } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
@@ -31,6 +32,7 @@ export function TopBar() {
     undo,
     endSeason,
     setAboutOpen,
+    setSettingsOpen,
     setSaveModalOpen,
     returnToTitle,
     lanRoomCode,
@@ -209,6 +211,16 @@ export function TopBar() {
               </div>
             )}
           </div>
+          <button
+            onClick={() => {
+              audioManager.playClick();
+              setSettingsOpen(true);
+            }}
+            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-300 cursor-pointer"
+            title="Audio & Console Settings"
+          >
+            <Settings className="w-4 h-4" />
+          </button>
           <button
             onClick={() => {
               audioManager.playClick();

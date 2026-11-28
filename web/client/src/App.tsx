@@ -13,6 +13,7 @@ import { MissionControlModal } from './components/MissionControlModal';
 import { HotseatHandoffModal } from './components/HotseatHandoffModal';
 import { SeasonTransitionOverlay } from './components/SeasonTransitionOverlay';
 import { AboutModal } from './components/AboutModal';
+import { SettingsModal } from './components/SettingsModal';
 import { SaveLoadModal } from './components/SaveLoadModal';
 import { audioManager, type MusicTrack } from './audio/audioManager';
 
@@ -102,6 +103,7 @@ export function App() {
       )}
 
       <AboutModal />
+      <SettingsModal />
       <SaveLoadModal open={saveModalOpen} onClose={() => setSaveModalOpen(false)} />
     </>
   );

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Rocket, Volume2, VolumeX, Info, Play, Shield, Sparkles, Wifi } from 'lucide-react';
+import { Rocket, Volume2, VolumeX, Info, Play, Shield, Sparkles, Wifi, Settings } from 'lucide-react';
 import { DOCTRINES, type AgencyId, type DoctrineId, type PlayMode } from '@ris/engine';
 import { useGameStore } from '../store/useGameStore';
 import { audioManager } from '../audio/audioManager';
 import { TitleBackdropCanvas } from './TitleBackdropCanvas';
 
 export function TitleScreen() {
-  const { startCampaign, setAboutOpen, game } = useGameStore();
+  const { startCampaign, setAboutOpen, setSettingsOpen, game } = useGameStore();
   const [playMode, setPlayMode] = useState<PlayMode>('solo');
   const [roomCode, setRoomCode] = useState('MOON');
   const [agency, setAgency] = useState<AgencyId>('usa');
@@ -91,6 +91,17 @@ export function TitleScreen() {
           >
             {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
             {muted ? 'Music Muted' : 'Intro Music On'}
+          </button>
+          <button
+            onClick={() => {
+              audioManager.unlock();
+              audioManager.playClick();
+              setSettingsOpen(true);
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/80 text-xs text-slate-200 hover:border-sky-400/50 transition-colors cursor-pointer"
+          >
+            <Settings className="w-4 h-4 text-amber-400" />
+            Settings
           </button>
           <button
             onClick={() => {

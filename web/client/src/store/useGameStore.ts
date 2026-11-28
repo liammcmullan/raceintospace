@@ -41,6 +41,7 @@ interface GameStore {
   undoStack: GameState[];
   lastRdToast: string | null;
   aboutOpen: boolean;
+  settingsOpen: boolean;
   saveModalOpen: boolean;
 
   // LAN Multiplayer state
@@ -50,6 +51,7 @@ interface GameStore {
 
   setActiveTab: (tab: NavTab) => void;
   setAboutOpen: (open: boolean) => void;
+  setSettingsOpen: (open: boolean) => void;
   setSaveModalOpen: (open: boolean) => void;
   startCampaign: (settings: Partial<CampaignSettings>, lanRoomCode?: string) => void;
   returnToTitle: () => void;
@@ -127,6 +129,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   undoStack: [],
   lastRdToast: null,
   aboutOpen: false,
+  settingsOpen: false,
   saveModalOpen: false,
   lanRoomCode: null,
   lanConnected: false,
@@ -134,6 +137,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setActiveTab: (tab) => set({ activeTab: tab }),
   setAboutOpen: (open) => set({ aboutOpen: open }),
+  setSettingsOpen: (open) => set({ settingsOpen: open }),
   setSaveModalOpen: (open) => set({ saveModalOpen: open }),
   clearToast: () => set({ lastRdToast: null }),
 
